@@ -1,0 +1,90 @@
+[
+  {
+    "kuerzel": "ANA",
+    "von": "2026-11-25",
+    "datum": "Mi 25.11.2026",
+    "titel": "ANA-Test 1 (Mittwochsgruppe)",
+    "info": "6. Übungseinheit, Stoff Übungen 1–5",
+    "seite": "analysis"
+  },
+  {
+    "kuerzel": "GDS",
+    "von": "2026-11-26",
+    "datum": "Do 26.11.2026, 18:00",
+    "titel": "GDS-Test 1",
+    "info": "18 Uhr, 90 min – Stoff UE1–UE4",
+    "seite": "gds"
+  },
+  {
+    "kuerzel": "ADM",
+    "von": "2026-12-02",
+    "datum": "Mi 02.12.2026",
+    "titel": "ADM-Test 1 (Mittwochsgruppe)",
+    "info": "7. Übungseinheit, Stoff Übungen 1–6",
+    "seite": "adm"
+  },
+  {
+    "kuerzel": "GDS",
+    "von": "2026-12-17",
+    "datum": "Do 17.12.2026, 14:00",
+    "titel": "GDS-Ersatztest 1",
+    "info": "14 Uhr",
+    "seite": "gds"
+  },
+  {
+    "kuerzel": "ANA",
+    "von": "2027-01-20",
+    "datum": "Mi 20.01.2027",
+    "titel": "ANA-Test 2 (Mittwochsgruppe)",
+    "info": "11. Übungseinheit, 45 min",
+    "seite": "analysis"
+  },
+  {
+    "kuerzel": "GDS",
+    "von": "2027-01-21",
+    "datum": "Do 21.01.2027, 18:00",
+    "titel": "GDS-Test 2",
+    "info": "18 Uhr, 90 min – Stoff UE5–UE8",
+    "seite": "gds"
+  },
+  {
+    "kuerzel": "ADM",
+    "von": "2027-01-27",
+    "datum": "Mi 27.01.2027",
+    "titel": "ADM-Test 2 (Mittwochsgruppe)",
+    "info": "Übung 11",
+    "seite": "adm"
+  },
+  {
+    "kuerzel": "ANA",
+    "von": "2027-01-29",
+    "datum": "Fr 29.01.2027, 15:00",
+    "titel": "ANA-Prüfung",
+    "info": "15–17 Uhr, Anmeldung in TISS",
+    "seite": "analysis"
+  },
+  {
+    "kuerzel": "GDS",
+    "von": "2027-02-05",
+    "datum": "Fr 05.02.2027, 12:00",
+    "titel": "GDS-Ersatztest 2",
+    "info": "12 Uhr",
+    "seite": "gds"
+  },
+  {
+    "kuerzel": "ADM",
+    "von": "2027-03-04",
+    "datum": "Do 04.03.2027",
+    "titel": "ADM-Prüfung (Mittwochsgruppe)",
+    "info": "100 min, Anmeldung in TISS",
+    "seite": "adm"
+  },
+  {
+    "kuerzel": "ANA",
+    "von": "2027-04-30",
+    "datum": "Fr 30.04.2027",
+    "titel": "ANA-Prüfung (Wiederholung)",
+    "info": "",
+    "seite": "analysis"
+  }
+]

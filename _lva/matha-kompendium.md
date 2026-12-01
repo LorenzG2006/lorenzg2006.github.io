@@ -1,6 +1,6 @@
 ---
 title: "Mathematisches Arbeiten für Informatik und Wirtschaftsinformatik – Kompendium"
-kuerzel: MathA
+kuerzel: MATHA
 lva_nr: "104.631"
 typ: VU
 semester: 2026W
@@ -8,7 +8,7 @@ ects: 2
 sws: 2.5
 status: laufend
 tiss: "https://tiss.tuwien.ac.at/course/courseDetails.xhtml?courseNr=104631&semester=2026W"
-excerpt: "MathA ausführlich: Organisation, Lernquellen, Lernplan und eine Stoffzusammenfassung der zehn Themen mit vielen eigenen Beispielen."
+excerpt: "MATHA ausführlich: Organisation, Lernquellen, Lernplan und eine Stoffzusammenfassung der zehn Themen mit vielen eigenen Beispielen."
 math: true
 unlisted: true       # Entwurf, parallel zur kurzen LVA-Seite
 ---
@@ -17,7 +17,7 @@ unlisted: true       # Entwurf, parallel zur kurzen LVA-Seite
 
 ## Überblick
 
-MathA ist das Handwerkszeug für alle anderen Mathe-LVAs: mathematische Texte genau lesen, Aussagen formalisieren, Definitionen auf Wohldefiniertheit prüfen, Gleichungen und Ungleichungen sauber umformen und Beweise lesbar aufschreiben. Eine Abschlussprüfung im klassischen Sinn gibt es nicht. Bewertet wird, ob ich regelmäßig in der Übung war und bei den Hausübungen genug Punkte gesammelt habe.
+MATHA ist das Handwerkszeug für alle anderen Mathe-LVAs: mathematische Texte genau lesen, Aussagen formalisieren, Definitionen auf Wohldefiniertheit prüfen, Gleichungen und Ungleichungen sauber umformen und Beweise lesbar aufschreiben. Eine Abschlussprüfung im klassischen Sinn gibt es nicht. Bewertet wird, ob ich regelmäßig in der Übung war und bei den Hausübungen genug Punkte gesammelt habe.
 
 ### Organisation (laut LVA-Information)
 

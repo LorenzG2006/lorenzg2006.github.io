@@ -173,6 +173,8 @@ exclude:
   - assets/js/vendor
   - CHANGELOG
   - DATA
+  - Alttests
+  - "ADM Cheat Sheet*.pdf"
   - Capfile
   - config
   - Dockerfile

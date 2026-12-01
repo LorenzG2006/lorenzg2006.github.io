@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernanleitung: ANA – Test 1 (Rückblick und Wiederholung) · Rechenweg</title>
+<script>try{var d=document.documentElement,t=localStorage.getItem('rw-theme'),y=localStorage.getItem('rw-style'),q=/[?&]style=([a-z]+)/.exec(location.search);if(q)y=q[1]==='modern'?null:q[1];if(t)d.dataset.theme=t;if(y)d.dataset.style=y;if(localStorage.getItem('rw-hide')==='1')d.classList.add('hide-solutions')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/katex/katex.min.css"><link rel="stylesheet" href="../assets/style.css?v=6ae4f5f5">
+<style>html.rw-locked body>*:not(#rw-gate){display:none!important}</style>
+</head><body class="page-guide" style="--accent:#0d9488" data-up="../" data-lang="de">
+<script>/* Rechenweg – Zugangssperre per Passwort (clientseitig; echter Schutz online: Cloudflare Access).
+   Gespeichert wird nur der SHA-256-Hash, nie das Passwort. Wird als Inline-Skript direkt nach <body> eingesetzt. */
+(function () {
+  var H = '6d834025ae8bc0ab5beaf2b1a6257139224e51d5e8e8109d544aa450e8515bfd';
+  var d = document.documentElement;
+  function ok() { try { return localStorage.getItem('rw-auth') === H || sessionStorage.getItem('rw-auth') === H; } catch (e) { return false; } }
+  if (ok()) return;
+  d.classList.add('rw-locked');
+  // kompaktes SHA-256 (für Kontexte ohne crypto.subtle, z. B. manche file://-Aufrufe)
+  function sha256(s) {
+    function r(n, x) { return (x >>> n) | (x << (32 - n)); }
+    var K = [], Hs = [], p = 2, i, j;
+    for (var c = 0; c < 64; p++) { var isP = true; for (j = 2; j * j <= p; j++) if (p % j === 0) { isP = false; break; } if (isP) { if (c < 8) Hs[c] = (Math.pow(p, 1 / 2) * 4294967296) | 0; K[c++] = (Math.pow(p, 1 / 3) * 4294967296) | 0; } }
+    var b = unescape(encodeURIComponent(s)), w = [], l = b.length * 8;
+    for (i = 0; i < b.length; i++) w[i >> 2] |= b.charCodeAt(i) << ((3 - i) % 4) * 8;
+    w[l >> 5] |= 0x80 << (24 - l % 32); w[((l + 64 >> 9) << 4) + 15] = l;
+    for (j = 0; j < w.length; j += 16) {
+      var a = Hs.slice(0), W = [];
+      for (i = 0; i < 64; i++) {
+        if (i < 16) W[i] = w[i + j] | 0;
+        else W[i] = (r(17, W[i - 2]) ^ r(19, W[i - 2]) ^ (W[i - 2] >>> 10)) + W[i - 7] + (r(7, W[i - 15]) ^ r(18, W[i - 15]) ^ (W[i - 15] >>> 3)) + W[i - 16] | 0;
+        var t1 = a[7] + (r(6, a[4]) ^ r(11, a[4]) ^ r(25, a[4])) + ((a[4] & a[5]) ^ (~a[4] & a[6])) + K[i] + W[i];
+        var t2 = (r(2, a[0]) ^ r(13, a[0]) ^ r(22, a[0])) + ((a[0] & a[1]) ^ (a[0] & a[2]) ^ (a[1] & a[2]));
+        a = [(t1 + t2) | 0].concat(a); a[4] = (a[4] + t1) | 0; a.pop();
+      }
+      for (i = 0; i < 8; i++) Hs[i] = (Hs[i] + a[i]) | 0;
+    }
+    return Hs.map(function (x) { return ('00000000' + (x >>> 0).toString(16)).slice(-8); }).join('');
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    var g = document.createElement('div'); g.id = 'rw-gate';
+    g.innerHTML = '<form class="rw-gate-box"><div class="rw-gate-logo">R</div><h1>Rechenweg</h1><p>Passwort eingeben</p>' +
+      '<input type="password" id="rw-pw" autocomplete="current-password" placeholder="Passwort" autofocus>' +
+      '<button type="submit">Öffnen</button><p class="rw-gate-err" hidden>Falsches Passwort.</p></form>';
+    document.body.appendChild(g);
+    var pw = document.getElementById('rw-pw'), err = g.querySelector('.rw-gate-err');
+    // Groß-/Kleinschreibung und Leerzeichen egal; öffnet sofort, sobald das Passwort stimmt
+    function check() { if (sha256(pw.value.trim().toUpperCase()) !== H) return false; try { localStorage.setItem('rw-auth', H); } catch (x) { } d.classList.remove('rw-locked'); g.remove(); return true; }
+    pw.addEventListener('input', function () { err.hidden = true; check(); });
+    g.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); if (!check()) { err.hidden = false; pw.select(); } });
+    setTimeout(function () { var i = document.getElementById('rw-pw'); if (i) i.focus(); }, 50);
+  });
+})();
+</script>
+<a class="skip" href="#main">Skip</a>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8 23 L13 17 L17 20 L24 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="9" r="2.4" fill="#fff"/></svg><span class="brand-text"><b>Rechenweg</b><small>WS 2026/27</small></span></a>
+<nav class="topnav"><div class="menuwrap"><button class="topnav-link active" type="button" data-menu="faecher" style="--c:#0d9488">ANA ▾</button><div class="menu menu-left" id="menu-faecher" hidden><div class="menu-title">Fächer</div><a href="../adm/index.html"><b><span class="course-badge" style="--c:#4f46e5">ADM</span> Algebra und Diskrete Mathematik für Informatik und Wirtschaftsinformatik</b></a><a href="../analysis/index.html" class="on"><b><span class="course-badge" style="--c:#0d9488">ANA</span> Analysis für Informatik und Wirtschaftsinformatik</b></a><a href="../gds/index.html"><b><span class="course-badge" style="--c:#c2410c">GDS</span> Grundzüge digitaler Systeme</b></a><a href="../ep1/index.html"><b><span class="course-badge" style="--c:#b45309">EP1</span> Einführung in die Programmierung 1</b></a><a href="../ori/index.html"><b><span class="course-badge" style="--c:#475569">ORI</span> Orientierung Informatik und Wirtschaftsinformatik</b></a><a href="../eima/index.html"><b><span class="course-badge" style="--c:#7c3aed">EIMA</span> Einführung in das mathematische Arbeiten</b></a></div></div><div class="menuwrap"><button class="topnav-link" type="button" data-menu="lernen">Lernen ▾</button><div class="menu menu-left" id="menu-lernen" hidden><div class="menu-title">Lernen</div><a href="../lernen.html"><b>Lernanleitungen</b><small>Tests, Prüfungen, Quizze</small></a><a href="../lernapp/index.html"><b>Lern-App „Beweis und Bit“</b><small>Stoff, Quiz, Werkzeuge</small></a><a href="../karten.html"><b>Karteikarten</b><small>Sätze und Definitionen</small></a><a href="../pruefung.html"><b>Prüfung</b><small>Zufallsbeispiele mit Timer</small></a></div></div><a class="topnav-link" href="../termine.html">Termine</a></nav>
+<button class="searchbtn" type="button" data-open-search aria-label="Beispiel suchen …"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Beispiel suchen …</span><kbd>/</kbd></button>
+<div class="menuwrap"><button class="iconbtn" type="button" data-menu="style" aria-label="Darstellung" title="Darstellung"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg></button>
+<div class="menu" id="menu-style" hidden><div class="menu-title">Darstellung</div>
+<button type="button" data-set-style="modern"><b>Modern</b><small>klar, ruhig</small></button>
+<button type="button" data-set-style="lexikon"><b>Lexikon</b><small>Serifen, Steckbrief, wie ein Nachschlagewerk</small></button>
+<button type="button" data-set-style="tafel"><b>Tafel</b><small>Kreide auf Grün – zum Präsentieren</small></button>
+<div class="menu-sep"></div><button type="button" data-theme-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg> Hell/Dunkel</button></div></div>
+
+</div></header>
+<main id="main"><div class="wrap ex-wrap"><div class="ex-main">
+<nav class="crumbs"><a href="../index.html">Start</a><span>›</span><a href="../lernen.html">Lernanleitungen</a><span>›</span><a href="../analysis/index.html">ANA</a><span>›</span><span>ANA – Test 1 (Rückblick und Wiederholung)</span></nav>
+<div class="printhead">Rechenweg · Lernanleitung · Analysis für Informatik und Wirtschaftsinformatik</div>
+<header class="ex-head"><div class="ex-kicker"><span class="course-badge">ANA</span><span>Lernanleitung · Test</span></div>
+<h1>ANA – Test 1 (Rückblick und Wiederholung)</h1>
+<div class="ex-actions"><a class="btn primary" href="../pruefung.html?kurs=analysis&amp;nr=2,10,16,33,23,38,59,62,65,73,81,83,70,85,100,117,105,123,132,E5.2&amp;n=3&amp;min=45"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg> Probetest starten</a><a class="btn" href="../analysis/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg> Zum Kurs</a><button class="btn" type="button" onclick="window.print()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg> Drucken / PDF</button></div></header>
+<table class="org-table guide-facts"><tr><th>Art</th><td>Test</td></tr><tr><th>Termin</th><td>Mi 25.11.2026 <span class="cd-inline" data-countdown="2026-11-25T00:00"></span></td></tr><tr><th>Dauer</th><td>45 min</td></tr><tr><th>Punkte</th><td>8 Punkte im Musterübungstest; besserer der beiden Tests zählt bis zu 8 Übungspunkte</td></tr><tr><th>Stoff</th><td>Übungen 1–5 und dazugehörender VO-Stoff – Folgen, Grenzwerte, ε-N, rekursive Folgen, Reihen, Potenzreihen, Landau-Symbole, Exponentialfunktion, Stetigkeit</td></tr></table>
+<article class="ex-article guide"><section class="extra" id="ueberblick"><h2 class="sec-h">Überblick</h2><p>Test 1 lief im Rahmen der <strong>6. Übungseinheit</strong> (<strong>Mi 25.11.2026</strong>, Mittwochsgruppe) und ist damit <strong>vorbei</strong>. Teststoff war der Stoff der Übungen 1–5 sowie der dazugehörende Stoff der VO. Diese Anleitung dient der Wiederholung, denn der Stoff kommt in der <strong>Prüfung am 29.01.2027</strong> wieder. Wer verbessern will: Es zählt der bessere der beiden Tests (Test 2 im Jänner). Format laut Musterübungstest: 45 Minuten, keine Hilfsmittel, 3 Aufgaben mit 8 Punkten, alle Rechenschritte begründen.</p>
+<div class="box box-merke"><div class="box-title">Die drei wichtigsten Punkte</div><div class="box-body"><ol>
+<li>Das Format ist bekannt: <strong>Wahr/Falsch mit Begründung</strong> (2 P.), <strong>Konvergenzradius mit Randpunkten</strong> (3 P.) und <strong>rekursive Folge</strong> (3 P.: Glieder berechnen, Monotonie und Schranke per Induktion, Grenzwert).</li>
+<li>Bei Wahr/Falsch zählt das Gegenbeispiel bzw. der kurze Beweis. Ein Kreuz allein bringt nichts.</li>
+<li>Bei der rekursiven Folge erst Wohldefiniertheit und Beschränktheit, dann Monotonie, dann den Grenzwert aus der Fixpunktgleichung bestimmen. Die passende Lösung der Fixpunktgleichung wählst du über die Schranke.</li>
+</ol>
+</div></div>
+</section><section class="extra" id="teststoff-laut-tuwel"><h2 class="sec-h">Teststoff laut TUWEL</h2><p><strong>ACHTUNG:</strong> Der erste Test fand im Rahmen der <strong>6. Übungseinheit</strong> statt. <strong>Teststoff:</strong> Stoff der Übungen 1–5 sowie der dazugehörende Stoff der VO. Am 13.11. gab es eine freiwillige Testvorbereitung.</p>
+<table>
+<thead>
+<tr>
+<th>Übung</th>
+<th>Termin (Mittwochsgruppe)</th>
+<th>Angesagte Aufgaben</th>
+<th>Hinweis</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Übung 1</td>
+<td>Mi 21.10. (Mo 19.10.)</td>
+<td><a href="../analysis/beispiel-002.html">2</a>, <a href="../analysis/beispiel-010.html">10</a>, <a href="../analysis/beispiel-016.html">16</a>, <a href="../analysis/beispiel-033.html">33</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Übung 2</td>
+<td>Mi 28.10. (Mo 26.10. (Ersatz Di 27.10. oder Fr 30.10.))</td>
+<td><a href="../analysis/beispiel-023.html">23</a>, <a href="../analysis/beispiel-038.html">38</a>, <a href="../analysis/beispiel-059.html">59</a>, <a href="../analysis/beispiel-062.html">62</a></td>
+<td>Bonusaufgabe zu 62 (nicht Teil der Bewertung)</td>
+</tr>
+<tr>
+<td>Übung 3</td>
+<td>Mi 04.11. (Mo 02.11. (Ersatz Di 03.11. oder Mi 04.11.))</td>
+<td><a href="../analysis/beispiel-065.html">65</a>, <a href="../analysis/beispiel-073.html">73</a>, <a href="../analysis/beispiel-081.html">81</a>, <a href="../analysis/beispiel-083.html">83</a></td>
+<td>Grenzwert (1+1/n)^n → e darf ohne Beweis verwendet werden</td>
+</tr>
+<tr>
+<td><strong>Übung 4</strong></td>
+<td>Mi 11.11. (Mo 09.11.)</td>
+<td><a href="../analysis/beispiel-070.html">70</a>, <a href="../analysis/beispiel-085.html">85</a>, <a href="../analysis/beispiel-100.html">100</a>, <a href="../analysis/beispiel-117.html">117</a></td>
+<td>Fr 13.11.: freiwillige Testvorbereitung</td>
+</tr>
+<tr>
+<td>Übung 5</td>
+<td>Mi 18.11. (Mo 16.11.)</td>
+<td><a href="../analysis/beispiel-105.html">105</a>, <a href="../analysis/beispiel-123.html">123</a>, <a href="../analysis/beispiel-132.html">132</a>, <a href="../analysis/beispiel-E5-2.html">E5.2</a></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Übung 6</strong></td>
+<td>Mi 25.11. (Mo 23.11.)</td>
+<td><a href="../analysis/beispiel-139.html">139</a>, <a href="../analysis/beispiel-E6-2.html">E6.2</a></td>
+<td>Test 1 in dieser Einheit – Stoff: Übungen 1–5 und dazugehörender VO-Stoff</td>
+</tr>
+</tbody></table>
+<p><a href="../pruefung.html?kurs=analysis&nr=2,10,16,33,23,38,59,62,65,73,81,83,70,85,100,117,105,123,132,E5.2&n=4&min=45">Probetest nur aus den angesagten Aufgaben der Übungen 1–5 starten</a></p>
+</section><section class="extra" id="stoff-und-gewichtung"><h2 class="sec-h">Stoff und Gewichtung</h2><p>Grundlage ist der offizielle Musterübungstest WS 2026/27.</p>
+<table>
+<thead>
+<tr>
+<th>Aufgabentyp</th>
+<th>Beispiel</th>
+<th>Punkte</th>
+<th>Priorität</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Aussagen über Folgen/Funktionen prüfen</td>
+<td>beschränkte Folgen mit <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>n</mi></msub><msub><mi>b</mi><mi>n</mi></msub><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a_n b_n \to 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>; Bijektivität von <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">x + 1/x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mord mathnormal">x</span></span></span></span></td>
+<td>2</td>
+<td>hoch</td>
+</tr>
+<tr>
+<td>Potenzreihe: Konvergenzradius, Randpunkte, absolute Konvergenz</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msup><mi>x</mi><mrow><mn>2</mn><mi>n</mi></mrow></msup><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\sum x^{2n}/(n(n+1))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span><span class="mord">/</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">))</span></span></span></span></td>
+<td>3</td>
+<td>hoch</td>
+</tr>
+<tr>
+<td>Rekursive Folge</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>3</mn><mo>−</mo><mn>2</mn><mi mathvariant="normal">/</mi><msub><mi>a</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">a_{n+1} = 3 - 2/a_n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6389em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2/</span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>: Glieder, Monotonie, Schranke, Grenzwert</td>
+<td>3</td>
+<td>hoch</td>
+</tr>
+<tr>
+<td>Grenzwerte, Häufungspunkte, ε-N</td>
+<td>Häufungspunkte bestimmen, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false">(</mo><mi>ε</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">N(\varepsilon)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mopen">(</span><span class="mord mathnormal">ε</span><span class="mclose">)</span></span></span></span> angeben</td>
+<td>–</td>
+<td>mittel</td>
+</tr>
+<tr>
+<td>Reihen, Konvergenzkriterien</td>
+<td>Quotienten-, Wurzel-, Leibniz-, Vergleichskriterium (Ü3–Ü4)</td>
+<td>–</td>
+<td>hoch</td>
+</tr>
+<tr>
+<td>Exponentialfunktion, Landau, Stetigkeit</td>
+<td>Cauchy-Produkt, Eulersche Formeln, Stirling, Stetigkeit stückweise definierter Funktionen (Ü4–Ü5: 117, 105, 123, 132, E5.2)</td>
+<td>–</td>
+<td>mittel</td>
+</tr>
+</tbody></table>
+</section><section class="extra" id="lernplan"><h2 class="sec-h">Lernplan</h2><p>Zur Wiederholung vor der Prüfung bzw. vor Test 2:</p>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Was</th>
+<th>Aufgaben</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Musterübungstest unter 45 min rechnen, dann vergleichen</td>
+<td>M1–M3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>rekursive Folgen (Monotonie und Schranke per Induktion)</td>
+<td>21–30</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Reihen: Kriterien sicher anwenden</td>
+<td>74–96</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Potenzreihen mit Randpunkten</td>
+<td>97–106</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Folgen, Häufungspunkte, ε-N</td>
+<td>1–20, 31–62 (Auswahl)</td>
+</tr>
+</tbody></table>
+</section><section class="extra" id="aufgaben-zum-ueben"><h2 class="sec-h">Aufgaben zum Üben</h2><h3 id="aufgaben-zum-angesagte-aufgaben-der-uebungen-1-5-1">Angesagte Aufgaben der Übungen 1–5</h3>
+<ul>
+<li><a href="../analysis/beispiel-002.html">ANA 2</a> – Folge mit allen ganzen Zahlen als Häufungspunkten <em>(Folgen (Häufungspunkte, Konstruktion))</em></li>
+<li><a href="../analysis/beispiel-010.html">ANA 10</a> – ε-N-Beweis für sin(n)/∜n → 0 <em>(Folgen (Konvergenz, ε-N-Beweis))</em></li>
+<li><a href="../analysis/beispiel-016.html">ANA 16</a> – ε-N-Beweis: lim (3aₙ − bₙ) = 3a − b <em>(Folgen (Grenzwertsätze, ε-N-Beweis))</em></li>
+<li><a href="../analysis/beispiel-033.html">ANA 33</a> – Grenzwert von (3n² − 5n + 7)/(3n³ − 5n + 7) <em>(Folgen (Grenzwertsätze, rationale Folgen))</em></li>
+<li><a href="../analysis/beispiel-023.html">ANA 23</a> – Rekursive Folge a₀ = 2, aₙ₊₁ = √(4aₙ − 3) <em>(Rekursive Folgen (Monotonie, Beschränktheit, Induktion))</em></li>
+<li><a href="../analysis/beispiel-038.html">ANA 38</a> – Grenzwert von √(n + √n) − √n <em>(Folgen (Grenzwertsätze, Erweitern mit dem Konjugierten))</em></li>
+<li><a href="../analysis/beispiel-059.html">ANA 59</a> – (n³+1)/(n−1) → +∞ mit explizitem N(A) <em>(Folgen (uneigentliche Konvergenz, Abschätzen))</em></li>
+<li><a href="../analysis/beispiel-062.html">ANA 62</a> – Folgen → ∞ mit aₙ/bₙ → 0 und aₙ²/bₙ → ∞ <em>(Folgen (uneigentliche Konvergenz, Konstruktion von Beispielen))</em></li>
+<li><a href="../analysis/beispiel-065.html">ANA 65</a> – Teleskopreihe Σ n/(n+1)! <em>(Reihen (Teleskopsumme mit Fakultäten))</em></li>
+<li><a href="../analysis/beispiel-073.html">ANA 73</a> – Reihen A, B, C, D – Teleskop, Vergleich, harmonische Reihe <em>(Reihen (Teleskopsumme, Majorantenkriterium, Divergenz))</em></li>
+<li><a href="../analysis/beispiel-081.html">ANA 81</a> – Divergenz von Σ nⁿ⁻¹/n! <em>(Reihen (Quotientenkriterium, notwendiges Kriterium))</em></li>
+<li><a href="../analysis/beispiel-083.html">ANA 83</a> – Divergenz von Σ 3^(n²)/nⁿ <em>(Reihen (Wurzelkriterium, notwendiges Kriterium))</em></li>
+<li><a href="../analysis/beispiel-070.html">ANA 70</a> – Σ sin(nπ/3)/2ⁿ über die komplexe geometrische Reihe <em>(Reihen (komplexe geometrische Reihe, de Moivre))</em></li>
+<li><a href="../analysis/beispiel-085.html">ANA 85</a> – Σ (−1)ⁿ/(n^(3/2)+5n): absolut konvergent <em>(Reihen (absolute Konvergenz, Majorantenkriterium))</em></li>
+<li><a href="../analysis/beispiel-100.html">ANA 100</a> – Σ (3n über n) xⁿ konvergiert für |x| &lt; 4/27 <em>(Potenzreihen (Quotientenkriterium, Binomialkoeffizienten))</em></li>
+<li><a href="../analysis/beispiel-117.html">ANA 117</a> – (3n über n) ∼ (27/4)ⁿ·√(3/(4πn)) mit Stirling <em>(Landau-Symbole (Stirlingsche Formel))</em></li>
+<li><a href="../analysis/beispiel-105.html">ANA 105</a> – Cauchy-Produkt: e^a · e^b = e^(a+b) <em>(Reihen (Cauchy-Produkt, binomischer Lehrsatz))</em></li>
+<li><a href="../analysis/beispiel-123.html">ANA 123</a> – cos(u+v) = cos u cos v − sin u sin v mit den Eulerschen Formeln <em>(Exponentialfunktion (Eulersche Formeln, Additionstheoreme))</em></li>
+<li><a href="../analysis/beispiel-132.html">ANA 132</a> – Stetigkeit von f(x) = x·sin((π/3)·sgn(x)) <em>(Stetigkeit (Signumfunktion, Betragsfunktion))</em></li>
+<li><a href="../analysis/beispiel-E5-2.html">ANA E5.2</a> – Verschachtelte Wurzeln (fallend) – Bild und Umkehrfunktion <em>(Reelle Funktionen (Definitionsbereich, Bijektivität, Umkehrfunktion))</em></li>
+</ul>
+<h3 id="aufgaben-zum-musteruebungstest-pflicht-2">Musterübungstest (Pflicht)</h3>
+<ul>
+<li><a href="../analysis/beispiel-M1.html">ANA M1</a> – Wahr oder falsch – Nullfolgenprodukt und Bijektivität <em>(Folgen (Gegenbeispiel), Funktionen (Bijektivität))</em></li>
+<li><a href="../analysis/beispiel-M2.html">ANA M2</a> – Konvergenzradius und Randpunkte einer Potenzreihe <em>(Potenzreihen (Konvergenzradius, Randverhalten))</em></li>
+<li><a href="../analysis/beispiel-M3.html">ANA M3</a> – Rekursive Folge – Monotonie, Schranke, Grenzwert <em>(Folgen (Monotonie- und Beschränktheitsprinzip))</em></li>
+</ul>
+<h3 id="aufgaben-zum-rekursive-folgen-3">Rekursive Folgen</h3>
+<ul>
+<li><a href="../analysis/beispiel-021.html">ANA 21</a> – Rekursive Folge a₀ = 3, aₙ₊₁ = √(2aₙ − 1) <em>(Rekursive Folgen (Monotonie, Beschränktheit, Induktion))</em></li>
+<li><a href="../analysis/beispiel-022.html">ANA 22</a> – Rekursive Folge a₀ = 4, aₙ₊₁ = √(6aₙ − 9) <em>(Rekursive Folgen (Monotonie, Beschränktheit, Induktion))</em></li>
+<li><a href="../analysis/beispiel-023.html">ANA 23</a> – Rekursive Folge a₀ = 2, aₙ₊₁ = √(4aₙ − 3) <em>(Rekursive Folgen (Monotonie, Beschränktheit, Induktion))</em></li>
+<li><a href="../analysis/beispiel-024.html">ANA 24</a> – Rekursive Folge a₀ = 2, aₙ₊₁ = √(4√aₙ − 3) <em>(Rekursive Folgen (Monotonie, Beschränktheit, Polynomfaktorisierung))</em></li>
+<li><a href="../analysis/beispiel-025.html">ANA 25</a> – Rekursive Folge a₀ = 2, aₙ₊₁ = √(2√aₙ − 1) <em>(Rekursive Folgen (Monotonie, Beschränktheit, Polynomfaktorisierung))</em></li>
+<li><a href="../analysis/beispiel-026.html">ANA 26</a> – Rekursive Folge a₀ = 2, aₙ₊₁ = ∛(2aₙ − 1) <em>(Rekursive Folgen (Monotonie, Beschränktheit, Kubikwurzel))</em></li>
+<li><a href="../analysis/beispiel-027.html">ANA 27</a> – Rekursive Folge a₀ = 1/2, aₙ₊₁ = ∛(2aₙ − 1) <em>(Rekursive Folgen (Monotonie, Beschränktheit, Kubikwurzel))</em></li>
+<li><a href="../analysis/beispiel-028.html">ANA 28</a> – Drei Folgen: Monotonie, Beschränktheit, Grenzwerte <em>(Folgen (Monotonie, Beschränktheit, Häufungspunkte))</em></li>
+<li><a href="../analysis/beispiel-029.html">ANA 29</a> – Rekursive Folge aₙ₊₁ = √(aₙc) mit 0 &lt; a₀ &lt; c <em>(Rekursive Folgen (Induktion, Monotonie, geometrisches Mittel))</em></li>
+<li><a href="../analysis/beispiel-030.html">ANA 30</a> – Heron-Folge aₙ₊₁ = (aₙ + 6/aₙ)/2 mit a₀ = 3 <em>(Rekursive Folgen (Heron-Verfahren, Monotonie, Konvergenz))</em></li>
+</ul>
+<h3 id="aufgaben-zum-reihen-und-konvergenzkriterien-4">Reihen und Konvergenzkriterien</h3>
+<ul>
+<li><a href="../analysis/beispiel-063.html">ANA 63</a> – Teleskopreihe Σ 3/(n(n+2)) <em>(Reihen (Partialbruchzerlegung, Teleskopsumme))</em></li>
+<li><a href="../analysis/beispiel-064.html">ANA 64</a> – Teleskopreihe Σ 1/(n(n+1)) <em>(Reihen (Partialbruchzerlegung, Teleskopsumme))</em></li>
+<li><a href="../analysis/beispiel-065.html">ANA 65</a> – Teleskopreihe Σ n/(n+1)! <em>(Reihen (Teleskopsumme mit Fakultäten))</em></li>
+<li><a href="../analysis/beispiel-066.html">ANA 66</a> – Teleskopreihe Σ (n+1)/(n+2)! <em>(Reihen (Teleskopsumme mit Fakultäten))</em></li>
+<li><a href="../analysis/beispiel-067.html">ANA 67</a> – Alternierende Teleskopreihe Σ (−1)ⁿ(2n+1)/(n(n+1)) <em>(Reihen (Partialbruchzerlegung, alternierende Teleskopsumme))</em></li>
+<li><a href="../analysis/beispiel-068.html">ANA 68</a> – Alternierende Teleskopreihe Σ (−1)ⁿ(2n+5)/((n+2)(n+3)) <em>(Reihen (Partialbruchzerlegung, alternierende Teleskopsumme))</em></li>
+<li><a href="../analysis/beispiel-069.html">ANA 69</a> – Fortgesetzte Streckenhalbierung auf der Zahlengeraden <em>(Reihen (rekursive Folge, geometrische Reihe))</em></li>
+<li><a href="../analysis/beispiel-070.html">ANA 70</a> – Σ sin(nπ/3)/2ⁿ über die komplexe geometrische Reihe <em>(Reihen (komplexe geometrische Reihe, de Moivre))</em></li>
+<li><a href="../analysis/beispiel-071.html">ANA 71</a> – Σ cos(nπ/3)/2ⁿ über die komplexe geometrische Reihe <em>(Reihen (komplexe geometrische Reihe, de Moivre))</em></li>
+<li><a href="../analysis/beispiel-072.html">ANA 72</a> – Aus Σ 1/n² = π²/6 folgt Σ 1/(2n−1)² = π²/8 <em>(Reihen (Partialsummen, gerade und ungerade Glieder))</em></li>
+<li><a href="../analysis/beispiel-073.html">ANA 73</a> – Reihen A, B, C, D – Teleskop, Vergleich, harmonische Reihe <em>(Reihen (Teleskopsumme, Majorantenkriterium, Divergenz))</em></li>
+<li><a href="../analysis/beispiel-074.html">ANA 74</a> – Divergenz von Σ (3n²+1)/(5n³−2) <em>(Reihen (Minorantenkriterium, harmonische Reihe))</em></li>
+<li><a href="../analysis/beispiel-075.html">ANA 75</a> – Konvergenz von Σ (n−2)/(2n³+5n−3) <em>(Reihen (Majorantenkriterium, absolute Konvergenz))</em></li>
+<li><a href="../analysis/beispiel-076.html">ANA 76</a> – Konvergenz von Σ (n+2)/6ⁿ <em>(Reihen (Quotientenkriterium, geometrische Reihe))</em></li>
+<li><a href="../analysis/beispiel-077.html">ANA 77</a> – Konvergenz von Σ n!/nⁿ <em>(Reihen (Quotientenkriterium, Eulersche Zahl))</em></li>
+<li><a href="../analysis/beispiel-078.html">ANA 78</a> – Konvergenz von Σ (2n²+1)/(n⁴+2) <em>(Reihen (Majorantenkriterium, Σ 1/n²))</em></li>
+<li><a href="../analysis/beispiel-079.html">ANA 79</a> – Divergenz von Σ (n+3)/(7n²−2n+1) <em>(Reihen (Minorantenkriterium, harmonische Reihe))</em></li>
+<li><a href="../analysis/beispiel-080.html">ANA 80</a> – Konvergenz von Σ (n−1)/3ⁿ <em>(Reihen (Quotientenkriterium, Reihenwert))</em></li>
+<li><a href="../analysis/beispiel-081.html">ANA 81</a> – Divergenz von Σ nⁿ⁻¹/n! <em>(Reihen (Quotientenkriterium, notwendiges Kriterium))</em></li>
+<li><a href="../analysis/beispiel-082.html">ANA 82</a> – Konvergenz von Σ (n²+1)ⁿ/√n^(n²) <em>(Reihen (Wurzelkriterium))</em></li>
+<li><a href="../analysis/beispiel-083.html">ANA 83</a> – Divergenz von Σ 3^(n²)/nⁿ <em>(Reihen (Wurzelkriterium, notwendiges Kriterium))</em></li>
+<li><a href="../analysis/beispiel-084.html">ANA 84</a> – Σ (−1)ⁿ/√(n²+2): bedingt konvergent <em>(Reihen (Leibniz-Kriterium, absolute Konvergenz))</em></li>
+<li><a href="../analysis/beispiel-085.html">ANA 85</a> – Σ (−1)ⁿ/(n^(3/2)+5n): absolut konvergent <em>(Reihen (absolute Konvergenz, Majorantenkriterium))</em></li>
+<li><a href="../analysis/beispiel-086.html">ANA 86</a> – Σ (−1)ⁿ/∛(n+2): bedingt konvergent <em>(Reihen (Leibniz-Kriterium, absolute Konvergenz))</em></li>
+<li><a href="../analysis/beispiel-087.html">ANA 87</a> – Σ (−1)ⁿ/(n+3)^(4/3): absolut konvergent <em>(Reihen (absolute Konvergenz, Indexverschiebung))</em></li>
+<li><a href="../analysis/beispiel-088.html">ANA 88</a> – Aus Σ aₙ konvergent (aₙ ≥ 0) folgt Σ aₙ² konvergent <em>(Reihen (Majorantenkriterium, Beweis))</em></li>
+<li><a href="../analysis/beispiel-089.html">ANA 89</a> – Σ aₙ konvergent ⇒ Σ aₙ² konvergent? (ohne aₙ ≥ 0) <em>(Reihen (Gegenbeispiel, Leibniz-Kriterium))</em></li>
+<li><a href="../analysis/beispiel-090.html">ANA 90</a> – Aus Σ aₙ konvergent (aₙ ≥ 0) folgt Σ aₙ³ konvergent <em>(Reihen (Majorantenkriterium, Beweis))</em></li>
+<li><a href="../analysis/beispiel-091.html">ANA 91</a> – Teleskopreihe Σ (aₙ₊₁ − aₙ) <em>(Reihen (Teleskopsumme, Partialsummen))</em></li>
+<li><a href="../analysis/beispiel-092.html">ANA 92</a> – Teleskopreihe Σ (aₙ₊₂ − aₙ) <em>(Reihen (Teleskopsumme mit Abstand 2))</em></li>
+<li><a href="../analysis/beispiel-093.html">ANA 93</a> – Reihe Σ (−1)ⁿ(aₙ₊₁ + aₙ) bei aₙ → 0 <em>(Reihen (alternierende Teleskopsumme))</em></li>
+<li><a href="../analysis/beispiel-094.html">ANA 94</a> – Umordnung einer bedingt konvergenten Reihe (1 → −1) <em>(Reihen (Partialsummen, Umordnung, Riemannscher Umordnungssatz))</em></li>
+<li><a href="../analysis/beispiel-095.html">ANA 95</a> – Σ aₙ und Σ 1/(n²aₙ) beide konvergent? <em>(Reihen (Leibniz-Kriterium, AM-GM-Ungleichung, Widerspruchsbeweis))</em></li>
+<li><a href="../analysis/beispiel-096.html">ANA 96</a> – Cauchysches Verdichtungskriterium <em>(Reihen (Monotonie, Partialsummenabschätzung, Beweis))</em></li>
+</ul>
+<h3 id="aufgaben-zum-potenzreihen-5">Potenzreihen</h3>
+<ul>
+<li><a href="../analysis/beispiel-097.html">ANA 97</a> – Binomialreihe Σ (1/2 über n) xⁿ für |x| &lt; 1 <em>(Potenzreihen (Quotientenkriterium, verallgemeinerter Binomialkoeffizient))</em></li>
+<li><a href="../analysis/beispiel-098.html">ANA 98</a> – Σ (2n über n) xⁿ konvergiert für |x| &lt; 1/4 <em>(Potenzreihen (Quotientenkriterium, zentrale Binomialkoeffizienten))</em></li>
+<li><a href="../analysis/beispiel-099.html">ANA 99</a> – Σ (2n über n) x²ⁿ konvergiert für |x| &lt; 1/2 <em>(Potenzreihen (Quotientenkriterium, Lückenreihe))</em></li>
+<li><a href="../analysis/beispiel-100.html">ANA 100</a> – Σ (3n über n) xⁿ konvergiert für |x| &lt; 4/27 <em>(Potenzreihen (Quotientenkriterium, Binomialkoeffizienten))</em></li>
+<li><a href="../analysis/beispiel-101.html">ANA 101</a> – Σ z²ⁿ⁺¹/(2n+1)! konvergiert für alle z ∈ ℂ <em>(Potenzreihen (Quotientenkriterium, komplexe Reihen))</em></li>
+<li><a href="../analysis/beispiel-102.html">ANA 102</a> – Σ z²ⁿ/(2n)! konvergiert für alle z ∈ ℂ <em>(Potenzreihen (Quotientenkriterium, komplexe Reihen))</em></li>
+<li><a href="../analysis/beispiel-103.html">ANA 103</a> – Konvergenzbereich von Σ (x−1)ⁿ/(2n−1) <em>(Potenzreihen (Konvergenzradius, Randpunkte))</em></li>
+<li><a href="../analysis/beispiel-104.html">ANA 104</a> – Konvergenzbereich von Σ n/(n²+1)·(x+1)ⁿ <em>(Potenzreihen (Konvergenzradius, Randpunkte))</em></li>
+<li><a href="../analysis/beispiel-105.html">ANA 105</a> – Cauchy-Produkt: e^a · e^b = e^(a+b) <em>(Reihen (Cauchy-Produkt, binomischer Lehrsatz))</em></li>
+<li><a href="../analysis/beispiel-106.html">ANA 106</a> – Cauchy-Produkt: e^a · e^(−b) = e^(a−b) <em>(Reihen (Cauchy-Produkt, binomischer Lehrsatz))</em></li>
+</ul>
+<h3 id="aufgaben-zum-folgen-grenzwerte-haeufungspunkte-6">Folgen, Grenzwerte, Häufungspunkte</h3>
+<ul>
+<li><a href="../analysis/beispiel-001.html">ANA 1</a> – Folge mit allen natürlichen Zahlen als Häufungspunkten <em>(Folgen (Häufungspunkte, Konstruktion))</em></li>
+<li><a href="../analysis/beispiel-002.html">ANA 2</a> – Folge mit allen ganzen Zahlen als Häufungspunkten <em>(Folgen (Häufungspunkte, Konstruktion))</em></li>
+<li><a href="../analysis/beispiel-003.html">ANA 3</a> – Gibt es eine Folge mit genau ℚ als Häufungspunkten? <em>(Folgen (Häufungspunkte, Abgeschlossenheit))</em></li>
+<li><a href="../analysis/beispiel-004.html">ANA 4</a> – Häufungspunkte von (−1)ⁿ + cos(nπ/2) <em>(Folgen (Häufungspunkte, periodische Folgen))</em></li>
+<li><a href="../analysis/beispiel-005.html">ANA 5</a> – Häufungspunkte von sin(nπ/2) + (−1)^(n(n+1)/2) <em>(Folgen (Häufungspunkte, periodische Folgen))</em></li>
+<li><a href="../analysis/beispiel-006.html">ANA 6</a> – Häufungspunkte von √n·cos(nπ/2)/(√n + sin(nπ/2)) <em>(Folgen (Häufungspunkte, Fallunterscheidung))</em></li>
+<li><a href="../analysis/beispiel-007.html">ANA 7</a> – sin(n)/n hat nur den Häufungspunkt 0 <em>(Folgen (Häufungspunkte, Abschätzung))</em></li>
+<li><a href="../analysis/beispiel-008.html">ANA 8</a> – (sin n + cos n)/√n hat nur den Häufungspunkt 0 <em>(Folgen (Häufungspunkte, Abschätzung))</em></li>
+<li><a href="../analysis/beispiel-009.html">ANA 9</a> – ε-N-Beweis für (sin n + cos n)/√n → 0 <em>(Folgen (Konvergenz, ε-N-Beweis))</em></li>
+<li><a href="../analysis/beispiel-010.html">ANA 10</a> – ε-N-Beweis für sin(n)/∜n → 0 <em>(Folgen (Konvergenz, ε-N-Beweis))</em></li>
+<li><a href="../analysis/beispiel-011.html">ANA 11</a> – ε-N-Beweis für ln(n)/n → 0 <em>(Folgen (Konvergenz, ε-N-Beweis, Logarithmus))</em></li>
+<li><a href="../analysis/beispiel-012.html">ANA 12</a> – ε-N-Beweis für n/4ⁿ → 0 <em>(Folgen (Konvergenz, ε-N-Beweis, Induktion))</em></li>
+<li><a href="../analysis/beispiel-013.html">ANA 13</a> – Jede Folge ist Quotient zweier beschränkter Folgen <em>(Folgen (Beschränktheit, Konstruktion))</em></li>
+<li><a href="../analysis/beispiel-014.html">ANA 14</a> – Jede Folge ist Quotient zweier Nullfolgen <em>(Folgen (Nullfolgen, Konstruktion))</em></li>
+<li><a href="../analysis/beispiel-015.html">ANA 15</a> – ε-N-Beweis: lim (aₙ + 2bₙ) = a + 2b <em>(Folgen (Grenzwertsätze, ε-N-Beweis))</em></li>
+<li><a href="../analysis/beispiel-016.html">ANA 16</a> – ε-N-Beweis: lim (3aₙ − bₙ) = 3a − b <em>(Folgen (Grenzwertsätze, ε-N-Beweis))</em></li>
+<li><a href="../analysis/beispiel-017.html">ANA 17</a> – Quotientenregel lim aₙ/bₙ = a/b mit ε-N-Beweis <em>(Folgen (Grenzwertsätze, Quotientenregel))</em></li>
+<li><a href="../analysis/beispiel-018.html">ANA 18</a> – Aus aₙ → a folgt |aₙ| → |a| <em>(Folgen (Grenzwertsätze, Betrag))</em></li>
+<li><a href="../analysis/beispiel-019.html">ANA 19</a> – Aus aₙ &lt; bₙ folgt lim aₙ ≤ lim bₙ <em>(Folgen (Grenzwertsätze, Ungleichungen))</em></li>
+<li><a href="../analysis/beispiel-020.html">ANA 20</a> – Umgebungen, Häufungspunkte und monotone Teilfolgen <em>(Folgen (Häufungspunkte, Teilfolgen, Monotoniekriterium))</em></li>
+<li><a href="../analysis/beispiel-031.html">ANA 31</a> – Grenzwert von (2n³ + 2n − 3)/(4n³ + n² + 5) <em>(Folgen (Grenzwertsätze, rationale Folgen))</em></li>
+<li><a href="../analysis/beispiel-032.html">ANA 32</a> – Grenzwert von (4n² + 5n − 3)/(2n³ + 3n² − n + 7) <em>(Folgen (Grenzwertsätze, rationale Folgen))</em></li>
+<li><a href="../analysis/beispiel-033.html">ANA 33</a> – Grenzwert von (3n² − 5n + 7)/(3n³ − 5n + 7) <em>(Folgen (Grenzwertsätze, rationale Folgen))</em></li>
+<li><a href="../analysis/beispiel-034.html">ANA 34</a> – Grenzwert von (2n³ − 5n² + 7)/(2n³ − 5n + 7) <em>(Folgen (Grenzwertsätze, rationale Folgen))</em></li>
+<li><a href="../analysis/beispiel-035.html">ANA 35</a> – Grenzwert mit gebrochenen Exponenten (2n² − 5n^(9/4) + 7)/(7n³ + …) <em>(Folgen (Grenzwertsätze, gebrochene Potenzen))</em></li>
+<li><a href="../analysis/beispiel-036.html">ANA 36</a> – Grenzwert mit gebrochenen Exponenten (3n² − 4n^(11/3) + n⁻¹)/(2n⁴ + …) <em>(Folgen (Grenzwertsätze, gebrochene Potenzen))</em></li>
+<li><a href="../analysis/beispiel-037.html">ANA 37</a> – Grenzwert von √(n+1) − √n <em>(Folgen (Grenzwertsätze, Erweitern mit dem Konjugierten))</em></li>
+<li><a href="../analysis/beispiel-038.html">ANA 38</a> – Grenzwert von √(n + √n) − √n <em>(Folgen (Grenzwertsätze, Erweitern mit dem Konjugierten))</em></li>
+<li><a href="../analysis/beispiel-039.html">ANA 39</a> – Grenzwert von n!/nⁿ <em>(Folgen (Abschätzung, Einschließungsprinzip))</em></li>
+<li><a href="../analysis/beispiel-040.html">ANA 40</a> – Grenzwert von (√(n+2) − √n)/∛(1/n) <em>(Folgen (Erweitern mit dem Konjugierten, gebrochene Potenzen))</em></li>
+<li><a href="../analysis/beispiel-041.html">ANA 41</a> – Doppelbruch mit sin n – Grenzwert 1/3 <em>(Folgen (Grenzwertsätze, beschränkt mal Nullfolge))</em></li>
+<li><a href="../analysis/beispiel-042.html">ANA 42</a> – Doppelbruch mit cos n – Grenzwert 1/12 <em>(Folgen (Grenzwertsätze, beschränkt mal Nullfolge))</em></li>
+<li><a href="../analysis/beispiel-043.html">ANA 43</a> – n·qⁿ für −1 &lt; q &lt; 0 ist eine Nullfolge <em>(Folgen (Binomischer Lehrsatz, Einschließung))</em></li>
+<li><a href="../analysis/beispiel-044.html">ANA 44</a> – qⁿ/n für q &gt; 1 divergiert gegen +∞ <em>(Folgen (Binomischer Lehrsatz, uneigentliche Konvergenz))</em></li>
+<li><a href="../analysis/beispiel-045.html">ANA 45</a> – n²-te Wurzel aus n⁵ + 1 <em>(Folgen (Einschließung, Grenzwert der n-ten Wurzel))</em></li>
+<li><a href="../analysis/beispiel-046.html">ANA 46</a> – n²-te Wurzel aus n³ + n² <em>(Folgen (Einschließung, Grenzwert der n-ten Wurzel))</em></li>
+<li><a href="../analysis/beispiel-047.html">ANA 47</a> – c/nᵏ → 0 mit explizitem N(ε) <em>(Folgen (ε-N-Definition der Konvergenz))</em></li>
+<li><a href="../analysis/beispiel-048.html">ANA 48</a> – Drei Grenzwerte rationaler Folgen <em>(Folgen (Grenzwertsätze, höchste Potenz, uneigentliche Grenzwerte))</em></li>
+<li><a href="../analysis/beispiel-049.html">ANA 49</a> – Summe 1/(n²+k) für k = 1 … n <em>(Folgen (Einschließungskriterium, Summen mit n Summanden))</em></li>
+<li><a href="../analysis/beispiel-050.html">ANA 50</a> – Summe 1/(n+k)² für k = 1 … n <em>(Folgen (Einschließungskriterium, Summen mit n Summanden))</em></li>
+<li><a href="../analysis/beispiel-051.html">ANA 51</a> – Summe 1/√(n²+k) für k = 1 … n <em>(Folgen (Einschließungskriterium, Wurzelausdrücke))</em></li>
+<li><a href="../analysis/beispiel-052.html">ANA 52</a> – Summe (n²+k)/(n³+k) für k = 1 … n <em>(Folgen (Einschließungskriterium, Summen mit n Summanden))</em></li>
+<li><a href="../analysis/beispiel-053.html">ANA 53</a> – n-te Wurzel aus a₁ⁿ + … + aₘⁿ strebt gegen das Maximum <em>(Folgen (Einschließungskriterium, n-te Wurzel))</em></li>
+<li><a href="../analysis/beispiel-054.html">ANA 54</a> – Rekursion aₙ = aₙ₋₁ + 1/(n(n+1)) per Induktion <em>(Folgen (vollständige Induktion, rekursive Folgen, Teleskopsumme))</em></li>
+<li><a href="../analysis/beispiel-055.html">ANA 55</a> – Rekursion aₙ₊₁ = aₙ + n/(n+1)! per Induktion <em>(Folgen (vollständige Induktion, rekursive Folgen, Fakultät))</em></li>
+<li><a href="../analysis/beispiel-056.html">ANA 56</a> – Grenzwert von 1/n² + 2/n² + … + n/n² <em>(Folgen (Gaußsche Summenformel, Grenzwertsätze))</em></li>
+<li><a href="../analysis/beispiel-057.html">ANA 57</a> – Häufungspunkte mit Exponent (−1)^(n(n+1)/2) + 1 <em>(Folgen (Häufungspunkte, lim sup, lim inf, Teilfolgen))</em></li>
+<li><a href="../analysis/beispiel-058.html">ANA 58</a> – Häufungspunkte von (n²cos(nπ/2)+1)/(n+1) + sin((2n+1)π/2) <em>(Folgen (Häufungspunkte, lim sup, lim inf, Teilfolgen))</em></li>
+<li><a href="../analysis/beispiel-059.html">ANA 59</a> – (n³+1)/(n−1) → +∞ mit explizitem N(A) <em>(Folgen (uneigentliche Konvergenz, Abschätzen))</em></li>
+<li><a href="../analysis/beispiel-060.html">ANA 60</a> – (2n⁴+n)/(n³+n) → +∞ mit explizitem N(A) <em>(Folgen (uneigentliche Konvergenz, Abschätzen))</em></li>
+<li><a href="../analysis/beispiel-061.html">ANA 61</a> – Nullfolgen mit aₙ/bₙ → 0 und aₙ/bₙ² → ∞ <em>(Folgen (Nullfolgen, Konstruktion von Beispielen))</em></li>
+<li><a href="../analysis/beispiel-062.html">ANA 62</a> – Folgen → ∞ mit aₙ/bₙ → 0 und aₙ²/bₙ → ∞ <em>(Folgen (uneigentliche Konvergenz, Konstruktion von Beispielen))</em></li>
+</ul>
+<h3 id="aufgaben-zum-exponentialfunktion-landau-symbole-steti-7">Exponentialfunktion, Landau-Symbole, Stetigkeit</h3>
+<ul>
+<li><a href="../analysis/beispiel-107.html">ANA 107</a> – (x + y)² ≤ C(x² + y²) – eine O-Abschätzung <em>(Landau-Symbole (Abschätzung, Ungleichung))</em></li>
+<li><a href="../analysis/beispiel-108.html">ANA 108</a> – o-, O- und ∼-Beziehungen (2n, n²/2, 3n⁴/(6n²+1)) <em>(Landau-Symbole (Vergleich von Folgen über Quotienten))</em></li>
+<li><a href="../analysis/beispiel-109.html">ANA 109</a> – o-, O- und ∼-Beziehungen (2/n, 1/n², 8n²/(4n³+1)) <em>(Landau-Symbole (Vergleich von Nullfolgen über Quotienten))</em></li>
+<li><a href="../analysis/beispiel-110.html">ANA 110</a> – o-, O- und ∼-Beziehungen (42n, n/2, 3n⁴/(6n²+1)) <em>(Landau-Symbole (Vergleich von Folgen über Quotienten))</em></li>
+<li><a href="../analysis/beispiel-111.html">ANA 111</a> – o-, O- und ∼-Beziehungen (2n, n²/2, 6n³/(3n²+1)) <em>(Landau-Symbole (Vergleich von Folgen über Quotienten))</em></li>
+<li><a href="../analysis/beispiel-112.html">ANA 112</a> – Binomialkoeffizient (n über k) ∼ nᵏ/k! für festes k <em>(Landau-Symbole (asymptotische Äquivalenz, Kombinationen))</em></li>
+<li><a href="../analysis/beispiel-113.html">ANA 113</a> – Kombinationen mit Wiederholung (n+k−1 über k) ∼ nᵏ/k! <em>(Landau-Symbole (asymptotische Äquivalenz, Kombinationen))</em></li>
+<li><a href="../analysis/beispiel-114.html">ANA 114</a> – Fallende Faktorielle [n]ₖ = nᵏ + O(nᵏ⁻¹) <em>(Landau-Symbole (O-Restglied, Variationen))</em></li>
+<li><a href="../analysis/beispiel-115.html">ANA 115</a> – Summe n/(n+k)·(n über k)·2ᵏ = O(3ⁿ) <em>(Landau-Symbole (Abschätzung mit dem binomischen Lehrsatz))</em></li>
+<li><a href="../analysis/beispiel-116.html">ANA 116</a> – Zentraler Binomialkoeffizient (2n über n) ∼ 4ⁿ/√(πn) <em>(Landau-Symbole (Stirlingsche Formel))</em></li>
+<li><a href="../analysis/beispiel-117.html">ANA 117</a> – (3n über n) ∼ (27/4)ⁿ·√(3/(4πn)) mit Stirling <em>(Landau-Symbole (Stirlingsche Formel))</em></li>
+<li><a href="../analysis/beispiel-118.html">ANA 118</a> – Größenordnungen von Polynom, Exponential- und Wurzelausdruck <em>(Landau-Symbole (Größenordnung, dominanter Term))</em></li>
+<li><a href="../analysis/beispiel-119.html">ANA 119</a> – O(1) heißt beschränkt, o(1) heißt Nullfolge <em>(Landau-Symbole (Definitionen, Beschränktheit, Nullfolgen))</em></li>
+<li><a href="../analysis/beispiel-120.html">ANA 120</a> – e auf ½·10⁻³ genau durch Partialsummen von Σ 1/n! <em>(Exponentialfunktion (Reihenrest, Fehlerabschätzung))</em></li>
+<li><a href="../analysis/beispiel-121.html">ANA 121</a> – sin(2x) = 2 sin(x) cos(x) mit den Eulerschen Formeln <em>(Exponentialfunktion (Eulersche Formeln, Additionstheoreme))</em></li>
+<li><a href="../analysis/beispiel-122.html">ANA 122</a> – cos(2x) = cos²(x) − sin²(x) mit den Eulerschen Formeln <em>(Exponentialfunktion (Eulersche Formeln, Additionstheoreme))</em></li>
+<li><a href="../analysis/beispiel-123.html">ANA 123</a> – cos(u+v) = cos u cos v − sin u sin v mit den Eulerschen Formeln <em>(Exponentialfunktion (Eulersche Formeln, Additionstheoreme))</em></li>
+<li><a href="../analysis/beispiel-124.html">ANA 124</a> – cos(u−v) = cos u cos v + sin u sin v mit den Eulerschen Formeln <em>(Exponentialfunktion (Eulersche Formeln, Additionstheoreme))</em></li>
+<li><a href="../analysis/beispiel-125.html">ANA 125</a> – sin(u−v) = sin u cos v − cos u sin v mit den Eulerschen Formeln <em>(Exponentialfunktion (Eulersche Formeln, Additionstheoreme))</em></li>
+<li><a href="../analysis/beispiel-126.html">ANA 126</a> – sin(u+v) = sin u cos v + cos u sin v mit den Eulerschen Formeln <em>(Exponentialfunktion (Eulersche Formeln, Additionstheoreme))</em></li>
+<li><a href="../analysis/beispiel-127.html">ANA 127</a> – ln(xy) = ln x + ln y und ln(x^y) = y ln x <em>(Exponentialfunktion (Logarithmus als Umkehrfunktion))</em></li>
+<li><a href="../analysis/beispiel-128.html">ANA 128</a> – a^x = e^(x ln a) und log_a(x) = ln(x)/ln(a) <em>(Exponentialfunktion (allgemeine Potenz, Logarithmus zur Basis a))</em></li>
+<li><a href="../analysis/beispiel-129.html">ANA 129</a> – Stetigkeit von f(x) = (x − π/2)·sgn(cos x) <em>(Stetigkeit (Signumfunktion, einseitige Grenzwerte))</em></li>
+<li><a href="../analysis/beispiel-130.html">ANA 130</a> – Stetigkeit von f(x) = (x² − 1)·sgn(sin(πx)) <em>(Stetigkeit (Signumfunktion, einseitige Grenzwerte))</em></li>
+<li><a href="../analysis/beispiel-131.html">ANA 131</a> – Stetigkeit von f(x) = x·sgn(sin x) <em>(Stetigkeit (Signumfunktion, einseitige Grenzwerte))</em></li>
+<li><a href="../analysis/beispiel-132.html">ANA 132</a> – Stetigkeit von f(x) = x·sin((π/3)·sgn(x)) <em>(Stetigkeit (Signumfunktion, Betragsfunktion))</em></li>
+<li><a href="../analysis/beispiel-133.html">ANA 133</a> – sin(1/x) besitzt bei x = 0 keinen Grenzwert <em>(Grenzwerte von Funktionen (Folgenkriterium))</em></li>
+<li><a href="../analysis/beispiel-134.html">ANA 134</a> – Umkehrfunktion von f(x) = (1 − x³)/x³ auf (1, ∞) <em>(Stetigkeit (Umkehrfunktion, Monotonie))</em></li>
+<li><a href="../analysis/beispiel-135.html">ANA 135</a> – Umkehrfunktion von g(x) = (1 + √x)⁷ auf (0, ∞) <em>(Stetigkeit (Umkehrfunktion, Monotonie))</em></li>
+<li><a href="../analysis/beispiel-136.html">ANA 136</a> – Umkehrfunktion von f(x) = (1 − x⁷)/x⁷ auf (1, ∞) <em>(Stetigkeit (Umkehrfunktion, Monotonie))</em></li>
+</ul>
+</section><section class="extra" id="checkliste"><h2 class="sec-h">Checkliste</h2><ul>
+<li>Ich widerlege falsche Aussagen über Folgen mit einem konkreten Gegenbeispiel.</li>
+<li>Ich bestimme Häufungspunkte über Teilfolgen.</li>
+<li>Ich gebe zu <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon &gt; 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">ε</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> ein explizites <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false">(</mo><mi>ε</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">N(\varepsilon)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mopen">(</span><span class="mord mathnormal">ε</span><span class="mclose">)</span></span></span></span> an.</li>
+<li>Ich zeige Monotonie und Beschränktheit einer rekursiven Folge per Induktion.</li>
+<li>Ich bestimme den Grenzwert über die Fixpunktgleichung und wähle die richtige Lösung.</li>
+<li>Ich wähle das passende Konvergenzkriterium (Quotient, Wurzel, Vergleich, Leibniz, Integral).</li>
+<li>Ich berechne den Konvergenzradius und untersuche beide Randpunkte getrennt auf Konvergenz und absolute Konvergenz.</li>
+</ul>
+</section><section class="extra" id="typische-fehler"><h2 class="sec-h">Typische Fehler</h2><div class="box box-achtung"><div class="box-title">Häufige Punktverluste</div><div class="box-body"><ul>
+<li>Grenzwert einer rekursiven Folge berechnet, ohne vorher die Konvergenz zu zeigen.</li>
+<li>Bei der Fixpunktgleichung beide Lösungen angegeben, ohne mit der Schranke zu begründen, welche es ist.</li>
+<li>Randpunkte der Potenzreihe vergessen, oder dort das Quotientenkriterium verwendet (es liefert dort keine Entscheidung).</li>
+<li>Quotientenkriterium mit <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>lim</mi><mo>⁡</mo><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lim \le 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8304em;vertical-align:-0.136em;"></span><span class="mop">lim</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> statt <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">&lt; 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> angewendet.</li>
+<li>Wahr/Falsch ohne Begründung.</li>
+</ul>
+</div></div>
+</section><section class="extra" id="am-tag-davor-und-im-test"><h2 class="sec-h">Am Tag davor und im Test</h2><ul>
+<li><strong>Im Test:</strong> zuerst die rekursive Folge (Routine), dann die Potenzreihe, zuletzt Wahr/Falsch. Etwa 15 Minuten pro Aufgabe.</li>
+<li>Jede Behauptung mit einem Satz begründen, das verlangt die Angabe ausdrücklich.</li>
+</ul>
+</section></article></div>
+<aside class="ex-rail"><nav class="toc"><div class="rail-title">Auf dieser Seite</div><ol><li><a href="#ueberblick">Überblick</a></li><li><a href="#teststoff-laut-tuwel">Teststoff laut TUWEL</a></li><li><a href="#stoff-und-gewichtung">Stoff und Gewichtung</a></li><li><a href="#lernplan">Lernplan</a></li><li><a href="#aufgaben-zum-ueben">Aufgaben zum Üben</a></li><li><a href="#checkliste">Checkliste</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#am-tag-davor-und-im-test">Am Tag davor und im Test</a></li></ol></nav>
+<div class="rail-box"><div class="rail-title">Weitere Anleitungen ANA</div><ol class="guide-list"><li><a href="analysis-test2.html">ANA – Test 2</a></li><li><a href="analysis-pruefung.html">ANA – Prüfung (Vorlesung)</a></li></ol></div></aside></div></main>
+<footer class="sitefoot"><div class="sitefoot-inner"><span><b>Rechenweg</b> – selbst gerechnete Lösungsvorschläge zu den Übungsaufgaben WS 2026/27. Ohne Gewähr.</span><span class="keys"><kbd>/</kbd> Suche · <kbd>←</kbd><kbd>→</kbd> blättern · <kbd>L</kbd> Lösung · <kbd>S</kbd> Schritt · <kbd>V</kbd> verstanden</span></div></footer>
+<div class="search" id="search" hidden><div class="search-backdrop" data-close-search></div>
+<div class="search-panel" role="dialog"><div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search-input" type="search" placeholder="Nummer („171“, „ana 63“) oder Stichwort („Dijkstra“, „Induktion“) …" autocomplete="off"><kbd data-close-search>Esc</kbd></div>
+<ol class="search-results" id="search-results"></ol><div class="search-hint">↑ ↓ auswählen · Enter öffnen · Esc schließen</div></div></div>
+<script src="../assets/index.js?v=6ae4f5f5"></script><script src="../assets/app.js?v=6ae4f5f5"></script>
+</body></html>

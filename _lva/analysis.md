@@ -1,6 +1,6 @@
 ---
 title: "Analysis für Informatik und Wirtschaftsinformatik"
-kuerzel: Analysis
+kuerzel: ANA
 lva_nr: "104.634"
 typ: VU
 semester: 2026W
@@ -8,7 +8,7 @@ ects: 6
 sws: 4.0
 status: laufend      # laufend | abgeschlossen
 tiss: "https://tiss.tuwien.ac.at/course/courseDetails.xhtml?courseNr=104634&semester=2026W"
-excerpt: "Analysis im Wintersemester 2026: Inhalt, was ich gelernt habe, eigene Übungen."
+excerpt: "ANA im Wintersemester 2026: Inhalt, was ich gelernt habe, eigene Übungen."
 ---
 
 ## Worum geht's
@@ -17,33 +17,54 @@ Folgen, Reihen und Funktionen, Grenzwerte und Stetigkeit, Differential- und Inte
 
 <!-- AUTO:START (erzeugt von lva_seiten.py – nicht von Hand ändern) -->
 
-## Auf einen Blick
+<nav class="lva-nav"><a href="#blick">Auf einen Blick</a><a href="#termine">Termine</a><a href="#uebungsplan">Übungsplan</a><a href="#material">Lernmaterial</a><a href="#stoff">Stoff</a><a href="#stand">Übungen & Tests</a><a href="#was-ich-gelernt-habe">Gelernt</a></nav>
 
-| | |
-|---|---|
-| **1. Test (45 min)** | in Übungseinheit 6, Woche 23.–27.11.2026 – Kollision mit GDS-Test 1 am Do 26.11. beachten; Probeangabe: Musterübungstest (3 Aufgaben, 8 Punkte) |
-| **2. Test (45 min)** | in Übungseinheit 11, Woche 18.–22.01.2027 |
-| **Prüfung** | Fr 29.01.2027, 15–17 Uhr; Wiederholung 30.04.2027; 100 min, meist 3 praktische und 2 theoretische Aufgaben, keine Hilfsmittel |
-| **Punkte** | VO 40 + UE max. 12 (Kreuzerl 2, Tafel 2, besserer Test 8) |
+## Auf einen Blick {#blick}
 
-## Termine
+<dl class="lva-facts">
+<dt>Gruppe</dt><dd>Mittwochsgruppe – alle Termine hier gelten für Mittwoch</dd>
+<dt>1. Test (45 min)</dt><dd>in der 6. Übungseinheit: Mi 25.11.2026 (Mittwochsgruppe, vorbei) – Stoff der Übungen 1–5 und der dazugehörende VO-Stoff; Probeangabe: Musterübungstest – angesagte Aufgaben siehe Übungsplan</dd>
+<dt>2. Test (45 min)</dt><dd>in der 11. Übungseinheit: voraussichtlich Mi 20.01.2027 (Mittwochsgruppe, Woche 18.–22.01.)</dd>
+<dt>Prüfung</dt><dd>Fr 29.01.2027, 15–17 Uhr; Wiederholung 30.04.2027; 100 min, meist 3 praktische und 2 theoretische Aufgaben, keine Hilfsmittel</dd>
+<dt>Punkte</dt><dd>VO 40 + UE max. 12 (Kreuzerl 2, Tafel 2, besserer Test 8)</dd>
+</dl>
+
+## Termine {#termine}
 
 | Datum | Was | Hinweis |
 |---|---|---|
-| Mo 23.11.2026 – Fr 27.11. | **Analysis-Test 1** | Übungseinheit 6, 45 min – Musterübungstest rechnen! |
-| Mo 18.01.2027 – Fr 22.01. | **Analysis-Test 2** | Übungseinheit 11, 45 min |
-| Fr 29.01.2027, 15:00 | **Analysis-Prüfung** | 15–17 Uhr, Anmeldung in TISS |
-| Fr 30.04.2027 | **Analysis-Prüfung (Wiederholung)** |  |
+| Mi 25.11.2026 | **ANA-Test 1 (Mittwochsgruppe)** | 6. Übungseinheit, Stoff Übungen 1–5 |
+| Mi 20.01.2027 | **ANA-Test 2 (Mittwochsgruppe)** | 11. Übungseinheit, 45 min |
+| Fr 29.01.2027, 15:00 | **ANA-Prüfung** | 15–17 Uhr, Anmeldung in TISS |
+| Fr 30.04.2027 | **ANA-Prüfung (Wiederholung)** |  |
 
 Alle Termine aller Fächer mit Countdown und Kalender-Export: [Rechenweg → Termine](/rechenweg/termine.html) (Login).
 
-## Lernmaterial
+## Übungsplan und Teststoff {#uebungsplan}
 
-- **Kompendium:** [Analysis-Kompendium](/tuwien/analysis-kompendium/) – Stoffzusammenfassung mit Beweisen und Lernplan
+**Test 1 fand im Rahmen der 6. Übungseinheit statt: Mi 25.11.2026 (Mittwochsgruppe). Teststoff: Stoff der Übungen 1–5 sowie der dazugehörende Stoff der VO.**
+{: .notice--danger}
+
+| Übung | Termin (Mittwochsgruppe) | Angesagte Aufgaben | Hinweis |
+|---|---|---|---|
+| Übung 1 | Mi 21.10. (Mo 19.10.) | [2](/rechenweg/analysis/beispiel-002.html), [10](/rechenweg/analysis/beispiel-010.html), [16](/rechenweg/analysis/beispiel-016.html), [33](/rechenweg/analysis/beispiel-033.html) |  |
+| Übung 2 | Mi 28.10. (Mo 26.10. (Ersatz Di 27.10. oder Fr 30.10.)) | [23](/rechenweg/analysis/beispiel-023.html), [38](/rechenweg/analysis/beispiel-038.html), [59](/rechenweg/analysis/beispiel-059.html), [62](/rechenweg/analysis/beispiel-062.html) | Bonusaufgabe zu 62 (nicht Teil der Bewertung) |
+| Übung 3 | Mi 04.11. (Mo 02.11. (Ersatz Di 03.11. oder Mi 04.11.)) | [65](/rechenweg/analysis/beispiel-065.html), [73](/rechenweg/analysis/beispiel-073.html), [81](/rechenweg/analysis/beispiel-081.html), [83](/rechenweg/analysis/beispiel-083.html) | Grenzwert (1+1/n)^n → e darf ohne Beweis verwendet werden |
+| **Übung 4** | Mi 11.11. (Mo 09.11.) | [70](/rechenweg/analysis/beispiel-070.html), [85](/rechenweg/analysis/beispiel-085.html), [100](/rechenweg/analysis/beispiel-100.html), [117](/rechenweg/analysis/beispiel-117.html) | Fr 13.11.: freiwillige Testvorbereitung |
+| Übung 5 | Mi 18.11. (Mo 16.11.) | [105](/rechenweg/analysis/beispiel-105.html), [123](/rechenweg/analysis/beispiel-123.html), [132](/rechenweg/analysis/beispiel-132.html), [E5.2](/rechenweg/analysis/beispiel-E5-2.html) |  |
+| **Übung 6** | Mi 25.11. (Mo 23.11.) | [139](/rechenweg/analysis/beispiel-139.html), [E6.2](/rechenweg/analysis/beispiel-E6-2.html) | Test 1 in dieser Einheit – Stoff: Übungen 1–5 und dazugehörender VO-Stoff |
+| Übung 7 | Mi 02.12. (Mo 30.11.) | [137](/rechenweg/analysis/beispiel-137.html), [145](/rechenweg/analysis/beispiel-145.html), [151](/rechenweg/analysis/beispiel-151.html), [154](/rechenweg/analysis/beispiel-154.html) |  |
+
+Die Links führen zur ausführlichen Lösung in Rechenweg (Login).
+
+## Lernmaterial {#material}
+
+- **Lernanleitungen** (Stoff, Lernplan, Übungsreihenfolge, Checkliste): [ANA – Prüfung (Vorlesung)](/rechenweg/lernen/analysis-pruefung.html) · [ANA – Test 1 (Rückblick und Wiederholung)](/rechenweg/lernen/analysis-test1.html) · [ANA – Test 2](/rechenweg/lernen/analysis-test2.html)
+- **Kompendium:** [ANA-Kompendium](/tuwien/analysis-kompendium/) – Stoffzusammenfassung mit Beweisen und Lernplan
 - **Rechenweg:** [441 ausführlich gerechnete Lösungen](/rechenweg/analysis/index.html) mit eigenem PDF pro Aufgabe, Karteikarten und Prüfungsmodus (Login nötig – Angaben und Lösungen laufender Übungen sind nicht öffentlich), inklusive Ergänzungsbeispielen und Musterübungstest
 - **Satz der Woche, Spickzettel, Animation Folgenstetigkeit:** in TUWEL bzw. auf der Seite von M. Wallner
 
-## Stoff und Stand
+## Stoff und Stand {#stoff}
 
 | Kapitel | Übungsaufgaben | Lösungen in Rechenweg |
 |---|---|---|
@@ -63,7 +84,7 @@ Alle Termine aller Fächer mit Countdown und Kalender-Export: [Rechenweg → Ter
 
 Neue Ergänzungsbeispiele der Übungen kommen als eigene Zeile in den Abschnitt „Ergänzungsbeispiele“.
 
-## Tests und Prüfung
+## Tests und Prüfung {#stand}
 
 | Was | Stand | Notiz |
 |---|---|---|

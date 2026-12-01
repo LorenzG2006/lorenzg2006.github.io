@@ -34,7 +34,7 @@ Werden ergänzt, sobald sie in TISS/TUWEL feststehen.
 
 ## Lernmaterial {#material}
 
-- **Kompendium:** [Denkweisen-Kompendium](/tuwien/dwi-kompendium/) – Denkweisen, Schlussformen, Wissenschaftstheorie, Gütekriterien
+- **Kompendium:** [DWI-Kompendium](/tuwien/dwi-kompendium/) – Denkweisen, Schlussformen, Wissenschaftstheorie, Gütekriterien
 - **Miniprojekt 1:** [Überwachung in Filmen](/tuwien/denkweisen/ueberwachung-in-filmen/) – interaktive Auswertung von 14 Filmen (Gruppenarbeit mit M.)
 
 ## Abgaben und Reflexionen {#stand}

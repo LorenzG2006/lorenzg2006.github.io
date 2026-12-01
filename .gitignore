@@ -27,3 +27,6 @@ vendor/
 # Lokales Startskript für die Vorschau
 /serve.ps1
 /serve.cmd
+# Rohdateien alter Tests (liegen geordnet in DATA/05_tu-wien/studium/adm/alttests)
+Alttests/
+ADM Cheat Sheet*.pdf

@@ -17,45 +17,49 @@ Wie Computer Information darstellen und verarbeiten: Zahlendarstellung und Gleit
 
 <!-- AUTO:START (erzeugt von lva_seiten.py – nicht von Hand ändern) -->
 
-## Auf einen Blick
+<nav class="lva-nav"><a href="#blick">Auf einen Blick</a><a href="#termine">Termine</a><a href="#material">Lernmaterial</a><a href="#stoff">Stoff</a><a href="#stand">Übungen & Tests</a><a href="#was-ich-gelernt-habe">Gelernt</a></nav>
 
-| | |
-|---|---|
-| **Übungen 1–4** | Großraumübung (nicht bewertet) + TUWEL-Übung (Pflicht, je 9 Pkt., beliebig viele Versuche, der beste zählt) |
-| **Einstiegstest** | TUWEL-Übungen 1 + 2 (Zahlendarstellung, Numerik): mindestens 12 von 18 Punkten, Voraussetzung für alles Weitere |
-| **Übungen 5–8** | Kreuzerlübungen in Gruppen (Anwesenheitspflicht); Lösungen als eine PDF hochladen und ankreuzen bis Fr 23:59 vor der Übungswoche, je 9 Pkt. |
-| **Test 1** | Do 26.11.2026, 18 Uhr (Ersatztest Do 17.12.2026, 14 Uhr) – Zahlendarstellung, Numerik, Codierungs- und Informationstheorie, Aussagenlogik, Darstellungen Boolescher Funktionen (UE1–UE4) |
-| **Test 2** | Do 21.01.2027, 18 Uhr (Ersatztest Fr 05.02.2027, 12 Uhr) – Digitalschaltungen, Automaten, Prädikatenlogik, reguläre Sprachen, kontextfreie Grammatiken, Petri-Netze (UE5–UE8) |
-| **Anmeldung** | für jeden Test gesondert in TISS |
-| **Testformat** | schriftlich, 90 min, 100 Pkt., keine Hilfsmittel; Theorie + Praxis |
-| **Mindestanforderungen** | Einstiegstest positiv; Übungen ≥ 48 von 72 Pkt. und Kreuze UE5–8 ≥ 18 von 36; jeder Test ≥ 50 von 100 Pkt. (bei Ersatztest zählt der bessere) |
-| **Note** | Übungspunkte + Testpunkte (max. 272); Sehr gut ab 240 |
+## Auf einen Blick {#blick}
 
-## Termine
+<dl class="lva-facts">
+<dt>Gruppe</dt><dd>Mittwochsgruppe (Übungen 5–8 am Mittwoch)</dd>
+<dt>Übungen 1–4</dt><dd>Großraumübung (nicht bewertet) + TUWEL-Übung (Pflicht, je 9 Pkt., beliebig viele Versuche, der beste zählt)</dd>
+<dt>Einstiegstest</dt><dd>TUWEL-Übungen 1 + 2 (Zahlendarstellung, Numerik): mindestens 12 von 18 Punkten, Voraussetzung für alles Weitere</dd>
+<dt>Übungen 5–8</dt><dd>Kreuzerlübungen in Gruppen (Anwesenheitspflicht); Lösungen als eine PDF hochladen und ankreuzen bis Fr 23:59 vor der Übungswoche, je 9 Pkt.</dd>
+<dt>Test 1</dt><dd>Do 26.11.2026, 18 Uhr (Ersatztest Do 17.12.2026, 14 Uhr) – Zahlendarstellung, Numerik, Codierungs- und Informationstheorie, Aussagenlogik, Darstellungen Boolescher Funktionen (abgedeckt durch UE1–UE4, einige Themen werden in UE5 wiederholt); Ergebnisse von Test 1 und E-Test 1 als Abgaben in TUWEL</dd>
+<dt>Test 2</dt><dd>Do 21.01.2027, 18 Uhr (Ersatztest Fr 05.02.2027, 12 Uhr) – Digitalschaltungen, Automaten, Prädikatenlogik, reguläre Sprachen, kontextfreie Grammatiken, Petri-Netze (UE5–UE8)</dd>
+<dt>Anmeldung</dt><dd>für jeden Test (und Ersatztest) gesondert in TISS – ohne Anmeldung keine Teilnahme</dd>
+<dt>Testformat</dt><dd>schriftlich, 90 min, 100 Pkt., keine Hilfsmittel; Theorie + Praxis</dd>
+<dt>Mindestanforderungen</dt><dd>Einstiegstest positiv; Übungen ≥ 48 von 72 Pkt. und Kreuze UE5–8 ≥ 18 von 36; jeder Test ≥ 50 von 100 Pkt. (bei Ersatztest zählt der bessere)</dd>
+<dt>Note</dt><dd>Übungspunkte + Testpunkte (max. 272); Sehr gut ab 240</dd>
+</dl>
+
+## Termine {#termine}
 
 | Datum | Was | Hinweis |
 |---|---|---|
-| Mo 23.11.2026 – Mi 25.11. | GDS Übung 5 | Kreuzerlübung laut Gruppeneinteilung |
+| Mi 25.11.2026 | GDS Übung 5 | Kreuzerlübung, Mittwochsgruppe |
 | Do 26.11.2026, 18:00 | **GDS-Test 1** | 18 Uhr, 90 min – Stoff UE1–UE4 |
 | Fr 04.12.2026, 23:59 | GDS Übung 6: Abgabe + Ankreuzen | PDF hochladen und ankreuzen |
-| Mo 07.12.2026 – Mi 09.12. | GDS Übung 6 | laut Gruppeneinteilung |
+| Mi 09.12.2026 | GDS Übung 6 | Kreuzerlübung, Mittwochsgruppe |
 | Fr 11.12.2026, 23:59 | GDS Übung 7: Abgabe + Ankreuzen | Blatt ab 03.12. verfügbar |
-| Mo 14.12.2026 – Mi 16.12. | GDS Übung 7 | laut Gruppeneinteilung |
+| Mi 16.12.2026 | GDS Übung 7 | Kreuzerlübung, Mittwochsgruppe |
 | Do 17.12.2026, 14:00 | **GDS-Ersatztest 1** | 14 Uhr |
 | Fr 08.01.2027, 23:59 | GDS Übung 8: Abgabe + Ankreuzen | Blatt ab 10.12. verfügbar |
-| Mo 11.01.2027 – Mi 13.01. | GDS Übung 8 | laut Gruppeneinteilung |
+| Mi 13.01.2027 | GDS Übung 8 | Kreuzerlübung, Mittwochsgruppe |
 | Do 21.01.2027, 18:00 | **GDS-Test 2** | 18 Uhr, 90 min – Stoff UE5–UE8 |
 | Fr 05.02.2027, 12:00 | **GDS-Ersatztest 2** | 12 Uhr |
 
 Alle Termine aller Fächer mit Countdown und Kalender-Export: [Rechenweg → Termine](/rechenweg/termine.html) (Login).
 
-## Lernmaterial
+## Lernmaterial {#material}
 
+- **Lernanleitungen** (Stoff, Lernplan, Übungsreihenfolge, Checkliste): [GDS – Einstiegstest (TUWEL-Übungen UE1 + UE2)](/rechenweg/lernen/gds-einstiegstest.html) · [GDS – Test 1 und Ersatztest 1](/rechenweg/lernen/gds-test1.html) · [GDS – Test 2 und Ersatztest 2](/rechenweg/lernen/gds-test2.html) · [GDS – TUWEL-Übung UE1: Darstellung negativer Zahlen (Einstiegstest)](/rechenweg/lernen/gds-tuwel-ue1-negative-zahlen.html) · [GDS – TUWEL-Übung UE1: Zahlendarstellung (Einstiegstest)](/rechenweg/lernen/gds-tuwel-ue1-zahlendarstellung.html) · [GDS – TUWEL-Übung UE2: Fest- und Gleitkommadarstellung (Einstiegstest)](/rechenweg/lernen/gds-tuwel-ue2-fest-gleitkomma.html) · [GDS – TUWEL-Übung UE2: Rechnen im IEEE-Gleitkommaformat (Einstiegstest)](/rechenweg/lernen/gds-tuwel-ue2-ieee.html) · [GDS – TUWEL-Übung UE3: Codierungs- und Informationstheorie](/rechenweg/lernen/gds-tuwel-ue3-codierung.html) · [GDS – TUWEL-Übung UE3: Hammingcode](/rechenweg/lernen/gds-tuwel-ue3-hammingcode.html) · [GDS – TUWEL-Übung UE3: Huffmancode und mehr](/rechenweg/lernen/gds-tuwel-ue3-huffman.html) · [GDS – TUWEL-Übung UE4: Grundlagen Aussagenlogik](/rechenweg/lernen/gds-tuwel-ue4-aussagenlogik.html) · [GDS – TUWEL-Übung UE4: Darstellung Boolescher Funktionen](/rechenweg/lernen/gds-tuwel-ue4-boolesche-funktionen.html) · [GDS – TUWEL-Übung UE4: Interpretation, Modell, Konsequenz](/rechenweg/lernen/gds-tuwel-ue4-interpretation.html)
 - **Kompendium:** [GDS-Kompendium](/tuwien/gds-kompendium/) – Stoffzusammenfassung, Lernplan, Mindestanforderungen
 - **Rechenweg:** [96 ausführlich gerechnete Lösungen](/rechenweg/gds/index.html) mit eigenem PDF pro Aufgabe, Karteikarten und Prüfungsmodus (Login nötig – Angaben und Lösungen laufender Übungen sind nicht öffentlich): Großraumübungen 1–4 und alte Tests 2022W–2025W (Test 1 und Test 2)
 - **TUWEL:** Folien, LectureTube-Aufzeichnungen, TUWEL-Übungen und alte Testangaben
 
-## Stoff und Stand
+## Stoff und Stand {#stoff}
 
 | Kapitel | Übungsaufgaben | Lösungen in Rechenweg |
 |---|---|---|
@@ -70,7 +74,7 @@ Alle Termine aller Fächer mit Countdown und Kalender-Export: [Rechenweg → Ter
 | Test 1 – alte Testangaben | Zahlendarstellung, Numerik, Codierung, Aussagenlogik, Boolesche Funktionen | [25 Lösungen](/rechenweg/gds/index.html#kap-9) |
 | Test 2 – alte Testangaben | Schaltungen, Automaten, Prädikatenlogik, Sprachen, Grammatiken, Petri-Netze | [30 Lösungen](/rechenweg/gds/index.html#kap-10) |
 
-## Übungen und Tests
+## Übungen und Tests {#stand}
 
 | Was | Stand | Notiz |
 |---|---|---|

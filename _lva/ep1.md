@@ -17,32 +17,35 @@ Der Einstieg ins Programmieren an der TU, in Java: Variablen, Datentypen, Verzwe
 
 <!-- AUTO:START (erzeugt von lva_seiten.py – nicht von Hand ändern) -->
 
-## Auf einen Blick
+<nav class="lva-nav"><a href="#blick">Auf einen Blick</a><a href="#termine">Termine</a><a href="#material">Lernmaterial</a><a href="#stoff">Stoff</a><a href="#stand">Übungen & Tests</a><a href="#was-ich-gelernt-habe">Gelernt</a></nav>
 
-| | |
-|---|---|
-| **Kompetenzstufen** | K1 (alle zu Beginn, 10 Übungswochen), K2 (nach bestandenem Einstufungstest, 6 Übungswochen), K3 (zweiter Einstufungstest, LVA damit abgeschlossen) |
-| **K2-Einstufungstest** | 45 min am Rechner im Inflab, 3–4 Methoden in IntelliJ, bestanden ab 80 %; Hilfsmittel nur EP1-Unterlagen aus TUWEL |
-| **K3-Einstufungstest** | 100 min, Theorie in TUWEL + Programmieraufgaben; nur nach bestandenem K2-Test |
+## Auf einen Blick {#blick}
 
-## Termine
+<dl class="lva-facts">
+<dt>Kompetenzstufen</dt><dd>K1 (alle zu Beginn, 10 Übungswochen), K2 (nach bestandenem Einstufungstest, 6 Übungswochen), K3 (zweiter Einstufungstest, LVA damit abgeschlossen)</dd>
+<dt>K2-Einstufungstest</dt><dd>45 min am Rechner im Inflab, 3–4 Methoden in IntelliJ, bestanden ab 80 %; Hilfsmittel nur EP1-Unterlagen aus TUWEL</dd>
+<dt>K3-Einstufungstest</dt><dd>100 min, Theorie in TUWEL + Programmieraufgaben; nur nach bestandenem K2-Test</dd>
+</dl>
+
+## Termine {#termine}
 
 Werden ergänzt, sobald sie in TISS/TUWEL feststehen.
 
-## Lernmaterial
+## Lernmaterial {#material}
 
+- **Lernanleitungen** (Stoff, Lernplan, Übungsreihenfolge, Checkliste): [EP1 – K2-Einstufungstest](/rechenweg/lernen/ep1-k2-einstufungstest.html) · [EP1 – K3-Einstufungstest](/rechenweg/lernen/ep1-k3-einstufungstest.html)
 - **Kompendium:** [EP1-Kompendium](/tuwien/ep1-kompendium/) – Java-Grundlagen, Kompetenzstufen, Einstufungstests
 - **Rechenweg:** [15 ausführlich gerechnete Lösungen](/rechenweg/ep1/index.html) mit eigenem PDF pro Aufgabe, Karteikarten und Prüfungsmodus (Login nötig – Angaben und Lösungen laufender Übungen sind nicht öffentlich): K2-Einstufungstest-Beispiele mit getesteter Java-Lösung
 - **Übungen:** Aufgabenblätter, Quiz und Zusatzaufgaben in TUWEL
 
-## Stoff und Stand
+## Stoff und Stand {#stoff}
 
 | Kapitel | Übungsaufgaben | Lösungen in Rechenweg |
 |---|---|---|
 | K2-Einstufungstest – Beispieltests | 45 min, Methoden in Java unter Testbedingungen | [15 Lösungen](/rechenweg/ep1/index.html#kap-1) |
 | Übungswochen | Aufgabenblätter aus TUWEL – Lösungen folgen | [0 Lösungen](/rechenweg/ep1/index.html#kap-2) |
 
-## Übungswochen
+## Übungswochen {#stand}
 
 | Woche | Stand | Thema / Notiz |
 |---|---|---|

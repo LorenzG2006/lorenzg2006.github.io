@@ -113,7 +113,7 @@ Der Plan gilt ab 16.11.2026 bis Ende Jänner 2027. Er geht vom Standardstoff in 
 | 07.–13.12. | Kapitel 8: Arrays, Referenzen, 2D-Arrays | Array-1, Array-2 auf CodingBat | Aufgabenblatt |
 | 14.–20.12. | Kapitel 9: Suchen und Sortieren | alle drei Sortierverfahren aus dem Kopf schreiben, Durchläufe von Hand tabellieren | Aufgabenblatt |
 | Weihnachtsferien | Kapitel 10–11: Rekursion, O-Notation; Kapitel 1–9 wiederholen | Recursion-1 komplett, Aufrufbäume zeichnen | – |
-| 07.–17.01. | Kapitel 13 (Testen), Wiederholung aller Kapitel | Beispieltests aus TUWEL unter Zeitdruck | Aufgabenblatt; Analysis-Test 2 (18.–22.01.) beachten |
+| 07.–17.01. | Kapitel 13 (Testen), Wiederholung aller Kapitel | Beispieltests aus TUWEL unter Zeitdruck | Aufgabenblatt; ANA-Test 2 (18.–22.01.) beachten |
 | 18.–31.01. | Schwachstellen aus der Fehlerliste | 2 komplette Probetests, Theoriefragen-Checkliste | Abschluss laut TUWEL (Termine prüfen) |
 
 **Wochenroutine**

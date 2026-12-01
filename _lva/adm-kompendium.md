@@ -23,15 +23,16 @@ ADM ist die große Mathe-LVA im ersten Semester: Zahlentheorie, Logik und Beweis
 | **Vortragender** | Gittenberger; [LVA-Seite](https://dmg.tuwien.ac.at/gittenberger/adm.html) |
 | **Vorlesung** | Di/Do 8:15–9:45, Fr 8:15–9:00, AudiMax; Tafelvortrag gestreamt und aufgezeichnet (Link in TUWEL); letzte VO ca. Di 19.01. |
 | **Buch** | Drmota, Gittenberger, Karigl, Panholzer: *Mathematik für Informatik*, Heldermann, 4. Aufl. 2014. ADM = Kapitel 1–3 (ohne Linearcodes, Tensoren) und Abschnitte 7.1–7.2 |
-| **1. Test (45 min)** | im Rahmen der 7. Übungseinheit: Mi 02.12. bzw. Mo 07.12.2026; Stoff der Übungen 1–6 sowie der dazugehörende VO-Stoff |
-| **2. Test (45 min)** | Übung 11: Mo 25.01. bzw. Mi 27.01.2027, Stoff der Übungen 7–10 und Grundlagen |
-| **Prüfung** | 03.02.2027 (Montagsgruppen) bzw. 04.03.2027 (Mittwochsgruppen); TISS-Anmeldung im Jänner. 100 min, meist 3 praktische und 2 theoretische Aufgaben, keine Hilfsmittel |
+| **Gruppe** | Mittwochsgruppe |
+| **1. Test (45 min)** | im Rahmen der 7. Übungseinheit: **Mi 02.12.2026** (Montagsgruppen Mo 07.12.); Stoff der Übungen 1–6 sowie der dazugehörende VO-Stoff. Angesagte Aufgaben: Ü1 1, 14, 19, 27 · Ü2 37, 48, 58, 70 · Ü3 66, 87, 100, 111 · Ü4 134, 139+140, 167, 172 · Ü5 185, 193, 198, 211 · Ü6 297, 315+318, 332, 358 |
+| **2. Test (45 min)** | Übung 11: **Mi 27.01.2027** (Montagsgruppen Mo 25.01.), Stoff der Übungen 7–10 und Grundlagen |
+| **Prüfung** | **Do 04.03.2027** (Mittwochsgruppe; Montagsgruppen 03.02.2027); TISS-Anmeldung im Jänner. 100 min, meist 3 praktische und 2 theoretische Aufgaben, keine Hilfsmittel |
 | **Punkte** | VO 50 + UE max. 12 (Kreuzerl 1, Tafel 2, besserer Test 9) |
 | **Zulassung zur Prüfung** | mindestens 60 % angekreuzt, Tafelleistung positiv, UE mindestens 5 Punkte |
 | **Genügend** | ab 30 Gesamtpunkten |
 | **Übungsabgabe** | angesagte Aufgaben in TUWEL bis 06:55 Uhr am Übungstag |
 
-Der Prüfungsstoff umfasst ausdrücklich auch Themen, die in der Übung nicht drankommen, etwa die letzte Vorlesungswoche. Ob ich in einer Montags- oder Mittwochsgruppe bin, bestimmt Test- und Prüfungstermin.
+Der Prüfungsstoff umfasst ausdrücklich auch Themen, die in der Übung nicht drankommen, etwa die letzte Vorlesungswoche. Ich bin in einer Mittwochsgruppe, das bestimmt Test- und Prüfungstermin.
 {: .notice--info}
 
 Die Stoffzusammenfassung ist nicht mit den Vorlesungsfolien abgeglichen. Gesichert ist die Buchzuordnung oben; Unterabschnittsnummern und Notation können abweichen. Offenes steht unter [Offene Punkte](#offene-punkte).

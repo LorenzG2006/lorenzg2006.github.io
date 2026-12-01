@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernanleitung: GDS – Test 2 und Ersatztest 2 · Rechenweg</title>
+<script>try{var d=document.documentElement,t=localStorage.getItem('rw-theme'),y=localStorage.getItem('rw-style'),q=/[?&]style=([a-z]+)/.exec(location.search);if(q)y=q[1]==='modern'?null:q[1];if(t)d.dataset.theme=t;if(y)d.dataset.style=y;if(localStorage.getItem('rw-hide')==='1')d.classList.add('hide-solutions')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/katex/katex.min.css"><link rel="stylesheet" href="../assets/style.css?v=6ae4f5f5">
+<style>html.rw-locked body>*:not(#rw-gate){display:none!important}</style>
+</head><body class="page-guide" style="--accent:#c2410c" data-up="../" data-lang="de">
+<script>/* Rechenweg – Zugangssperre per Passwort (clientseitig; echter Schutz online: Cloudflare Access).
+   Gespeichert wird nur der SHA-256-Hash, nie das Passwort. Wird als Inline-Skript direkt nach <body> eingesetzt. */
+(function () {
+  var H = '6d834025ae8bc0ab5beaf2b1a6257139224e51d5e8e8109d544aa450e8515bfd';
+  var d = document.documentElement;
+  function ok() { try { return localStorage.getItem('rw-auth') === H || sessionStorage.getItem('rw-auth') === H; } catch (e) { return false; } }
+  if (ok()) return;
+  d.classList.add('rw-locked');
+  // kompaktes SHA-256 (für Kontexte ohne crypto.subtle, z. B. manche file://-Aufrufe)
+  function sha256(s) {
+    function r(n, x) { return (x >>> n) | (x << (32 - n)); }
+    var K = [], Hs = [], p = 2, i, j;
+    for (var c = 0; c < 64; p++) { var isP = true; for (j = 2; j * j <= p; j++) if (p % j === 0) { isP = false; break; } if (isP) { if (c < 8) Hs[c] = (Math.pow(p, 1 / 2) * 4294967296) | 0; K[c++] = (Math.pow(p, 1 / 3) * 4294967296) | 0; } }
+    var b = unescape(encodeURIComponent(s)), w = [], l = b.length * 8;
+    for (i = 0; i < b.length; i++) w[i >> 2] |= b.charCodeAt(i) << ((3 - i) % 4) * 8;
+    w[l >> 5] |= 0x80 << (24 - l % 32); w[((l + 64 >> 9) << 4) + 15] = l;
+    for (j = 0; j < w.length; j += 16) {
+      var a = Hs.slice(0), W = [];
+      for (i = 0; i < 64; i++) {
+        if (i < 16) W[i] = w[i + j] | 0;
+        else W[i] = (r(17, W[i - 2]) ^ r(19, W[i - 2]) ^ (W[i - 2] >>> 10)) + W[i - 7] + (r(7, W[i - 15]) ^ r(18, W[i - 15]) ^ (W[i - 15] >>> 3)) + W[i - 16] | 0;
+        var t1 = a[7] + (r(6, a[4]) ^ r(11, a[4]) ^ r(25, a[4])) + ((a[4] & a[5]) ^ (~a[4] & a[6])) + K[i] + W[i];
+        var t2 = (r(2, a[0]) ^ r(13, a[0]) ^ r(22, a[0])) + ((a[0] & a[1]) ^ (a[0] & a[2]) ^ (a[1] & a[2]));
+        a = [(t1 + t2) | 0].concat(a); a[4] = (a[4] + t1) | 0; a.pop();
+      }
+      for (i = 0; i < 8; i++) Hs[i] = (Hs[i] + a[i]) | 0;
+    }
+    return Hs.map(function (x) { return ('00000000' + (x >>> 0).toString(16)).slice(-8); }).join('');
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    var g = document.createElement('div'); g.id = 'rw-gate';
+    g.innerHTML = '<form class="rw-gate-box"><div class="rw-gate-logo">R</div><h1>Rechenweg</h1><p>Passwort eingeben</p>' +
+      '<input type="password" id="rw-pw" autocomplete="current-password" placeholder="Passwort" autofocus>' +
+      '<button type="submit">Öffnen</button><p class="rw-gate-err" hidden>Falsches Passwort.</p></form>';
+    document.body.appendChild(g);
+    var pw = document.getElementById('rw-pw'), err = g.querySelector('.rw-gate-err');
+    // Groß-/Kleinschreibung und Leerzeichen egal; öffnet sofort, sobald das Passwort stimmt
+    function check() { if (sha256(pw.value.trim().toUpperCase()) !== H) return false; try { localStorage.setItem('rw-auth', H); } catch (x) { } d.classList.remove('rw-locked'); g.remove(); return true; }
+    pw.addEventListener('input', function () { err.hidden = true; check(); });
+    g.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); if (!check()) { err.hidden = false; pw.select(); } });
+    setTimeout(function () { var i = document.getElementById('rw-pw'); if (i) i.focus(); }, 50);
+  });
+})();
+</script>
+<a class="skip" href="#main">Skip</a>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8 23 L13 17 L17 20 L24 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="9" r="2.4" fill="#fff"/></svg><span class="brand-text"><b>Rechenweg</b><small>WS 2026/27</small></span></a>
+<nav class="topnav"><div class="menuwrap"><button class="topnav-link active" type="button" data-menu="faecher" style="--c:#c2410c">GDS ▾</button><div class="menu menu-left" id="menu-faecher" hidden><div class="menu-title">Fächer</div><a href="../adm/index.html"><b><span class="course-badge" style="--c:#4f46e5">ADM</span> Algebra und Diskrete Mathematik für Informatik und Wirtschaftsinformatik</b></a><a href="../analysis/index.html"><b><span class="course-badge" style="--c:#0d9488">ANA</span> Analysis für Informatik und Wirtschaftsinformatik</b></a><a href="../gds/index.html" class="on"><b><span class="course-badge" style="--c:#c2410c">GDS</span> Grundzüge digitaler Systeme</b></a><a href="../ep1/index.html"><b><span class="course-badge" style="--c:#b45309">EP1</span> Einführung in die Programmierung 1</b></a><a href="../ori/index.html"><b><span class="course-badge" style="--c:#475569">ORI</span> Orientierung Informatik und Wirtschaftsinformatik</b></a><a href="../eima/index.html"><b><span class="course-badge" style="--c:#7c3aed">EIMA</span> Einführung in das mathematische Arbeiten</b></a></div></div><div class="menuwrap"><button class="topnav-link" type="button" data-menu="lernen">Lernen ▾</button><div class="menu menu-left" id="menu-lernen" hidden><div class="menu-title">Lernen</div><a href="../lernen.html"><b>Lernanleitungen</b><small>Tests, Prüfungen, Quizze</small></a><a href="../lernapp/index.html"><b>Lern-App „Beweis und Bit“</b><small>Stoff, Quiz, Werkzeuge</small></a><a href="../karten.html"><b>Karteikarten</b><small>Sätze und Definitionen</small></a><a href="../pruefung.html"><b>Prüfung</b><small>Zufallsbeispiele mit Timer</small></a></div></div><a class="topnav-link" href="../termine.html">Termine</a></nav>
+<button class="searchbtn" type="button" data-open-search aria-label="Beispiel suchen …"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Beispiel suchen …</span><kbd>/</kbd></button>
+<div class="menuwrap"><button class="iconbtn" type="button" data-menu="style" aria-label="Darstellung" title="Darstellung"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg></button>
+<div class="menu" id="menu-style" hidden><div class="menu-title">Darstellung</div>
+<button type="button" data-set-style="modern"><b>Modern</b><small>klar, ruhig</small></button>
+<button type="button" data-set-style="lexikon"><b>Lexikon</b><small>Serifen, Steckbrief, wie ein Nachschlagewerk</small></button>
+<button type="button" data-set-style="tafel"><b>Tafel</b><small>Kreide auf Grün – zum Präsentieren</small></button>
+<div class="menu-sep"></div><button type="button" data-theme-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg> Hell/Dunkel</button></div></div>
+
+</div></header>
+<main id="main"><div class="wrap ex-wrap"><div class="ex-main">
+<nav class="crumbs"><a href="../index.html">Start</a><span>›</span><a href="../lernen.html">Lernanleitungen</a><span>›</span><a href="../gds/index.html">GDS</a><span>›</span><span>GDS – Test 2 und Ersatztest 2</span></nav>
+<div class="printhead">Rechenweg · Lernanleitung · Grundzüge digitaler Systeme</div>
+<header class="ex-head"><div class="ex-kicker"><span class="course-badge">GDS</span><span>Lernanleitung · Test</span></div>
+<h1>GDS – Test 2 und Ersatztest 2</h1>
+<div class="ex-actions"><a class="btn primary" href="../pruefung.html?kurs=gds&amp;kap=9&amp;n=5&amp;min=90"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg> Probetest starten</a><a class="btn" href="../gds/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg> Zum Kurs</a><button class="btn" type="button" onclick="window.print()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg> Drucken / PDF</button></div></header>
+<table class="org-table guide-facts"><tr><th>Art</th><td>Test</td></tr><tr><th>Termin</th><td>Do 21.1.2027, 18:00 Uhr <span class="cd-inline" data-countdown="2027-01-21T18:00"></span></td></tr><tr><th>Dauer</th><td>90 min</td></tr><tr><th>Punkte</th><td>100 (bestanden ab 50)</td></tr><tr><th>Stoff</th><td>Digitalschaltungen, Automaten, Prädikatenlogik, reguläre Sprachen, kontextfreie Grammatiken, Petri-Netze (UE5–UE8)</td></tr></table>
+<article class="ex-article guide"><section class="extra" id="ueberblick"><h2 class="sec-h">Überblick</h2><p>Test 2 findet am <strong>Do 21.01.2027 um 18 Uhr</strong> statt, der Ersatztest am Fr 05.02.2027 um 12 Uhr. Für jeden Termin musst du dich eigens in TISS anmelden. Der Test dauert 90 Minuten, Hilfsmittel sind keine erlaubt. Es gibt 100 Punkte auf fünf Aufgaben, bestanden ist er ab 50 Punkten. Der Stoff kommt aus den Kreuzerlübungen 5–8 und den zugehörigen Folien.</p>
+<div class="box box-merke"><div class="box-title">Die drei wichtigsten Punkte</div><div class="box-body"><ol>
+<li>Fester Aufbau seit 2023: <strong>A1 Schaltnetz oder Aussagenlogik-Modellierung</strong>, <strong>A2 Prädikatenlogik</strong>, <strong>A3 Automaten</strong>, <strong>A4 Formale Sprachen</strong>, <strong>A5 Petri-Netze</strong>.</li>
+<li>Prädikatenlogik (A2) bringt die meisten Punkte, nämlich 22. Übersetzen in beide Richtungen und Interpretationen angeben, das muss sitzen.</li>
+<li>Petri-Netze (A5) sind mit 15–16 Punkten der kürzeste Block, aber leicht verdientes Geld. Schaltregel und Modellieren üben.</li>
+</ol>
+</div></div>
+</section><section class="extra" id="stoff-und-gewichtung"><h2 class="sec-h">Stoff und Gewichtung</h2><p>Ausgewertet sind die Tests 2023W–2025W (Gruppe A), dazu Test 2 und 3 aus 2022W.</p>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>typische Aufgabe</th>
+<th>Gewicht</th>
+<th>Priorität</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A1 Schaltnetze / Aussagenlogik</td>
+<td>Schaltnetz auf Grundgatter umformen, Halbaddierer, NAND-only; oder Text modellieren mit SAT-Begriffen</td>
+<td>20–22 P.</td>
+<td>hoch</td>
+</tr>
+<tr>
+<td>A2 Prädikatenlogik</td>
+<td>Sätze in Formeln übersetzen und zurück, Interpretation angeben, unter der eine Formel wahr oder falsch ist</td>
+<td>22 P., jedes Jahr</td>
+<td>sehr hoch</td>
+</tr>
+<tr>
+<td>A3 Automaten</td>
+<td>DEA/NEA, Potenzmengenkonstruktion, ε-Elimination, Moore/Mealy entwerfen, Büchi-Automaten, Wahr/Falsch-Aussagen</td>
+<td>20–22 P.</td>
+<td>hoch</td>
+</tr>
+<tr>
+<td>A4 Formale Sprachen</td>
+<td>POSIX-Regex, Sprachoperationen, Sprachgleichungen, Zustandselimination, EBNF/Syntaxdiagramm, Ableitungen</td>
+<td>20–21 P.</td>
+<td>hoch</td>
+</tr>
+<tr>
+<td>A5 Petri-Netze</td>
+<td>Schaltregel anwenden, erreichbare Markierungen, ein Netz modellieren (Verpacken, Ressourcen)</td>
+<td>15–16 P.</td>
+<td>mittel</td>
+</tr>
+</tbody></table>
+</section><section class="extra" id="lernplan"><h2 class="sec-h">Lernplan</h2><p>Der Stoff wird bis Mitte Jänner noch in der VO behandelt. Lerne parallel zur Übung und plane ab 7.1. eine Intensivphase.</p>
+<table>
+<thead>
+<tr>
+<th>Zeitraum</th>
+<th>Was</th>
+<th>Aufgaben</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Dezember, je Übungswoche</td>
+<td>den Stoff der Kreuzerlübung gleich mitlernen (UE6 Schaltungen/Prädikatenlogik, UE7 Automaten, UE8 Sprachen/Petri-Netze)</td>
+<td>Übungsblatt + passende Test-2-Aufgabe</td>
+</tr>
+<tr>
+<td>7.–9.1.</td>
+<td>A2 Prädikatenlogik intensiv</td>
+<td>alle A2 2023–2025</td>
+</tr>
+<tr>
+<td>10.–12.1.</td>
+<td>A3 Automaten</td>
+<td>alle A3 2023–2025, 2022W Test 3</td>
+</tr>
+<tr>
+<td>13.–14.1.</td>
+<td>A4 Sprachen, Regex, Zustandselimination</td>
+<td>alle A4 2023–2025</td>
+</tr>
+<tr>
+<td>15.1.</td>
+<td>A5 Petri-Netze + A1 Schaltnetze</td>
+<td>A5 + A1 2023–2025</td>
+</tr>
+<tr>
+<td>16.1.</td>
+<td><strong>Probetest 2025W</strong> unter 90 min</td>
+<td>Test 2 2025W komplett</td>
+</tr>
+<tr>
+<td>17.–18.1.</td>
+<td>Fehlerliste</td>
+<td>gezielt</td>
+</tr>
+<tr>
+<td>19.1.</td>
+<td><strong>Probetest 2024W</strong> unter 90 min</td>
+<td>Test 2 2024W komplett</td>
+</tr>
+<tr>
+<td>20.1.</td>
+<td>nur Checkliste, früh schlafen</td>
+<td>–</td>
+</tr>
+</tbody></table>
+</section><section class="extra" id="aufgaben-zum-ueben"><h2 class="sec-h">Aufgaben zum Üben</h2><h3 id="aufgaben-zum-a1-schaltnetze-und-aussagenlogik-modelli-1">A1 – Schaltnetze und Aussagenlogik-Modellierung</h3>
+<ul>
+<li><a href="../gds/beispiel-U5-5.html">GDS U5.5</a> – Schaltnetz auf AND/OR/NOT mit zwei Eingängen umbauen <em>(Digitalschaltungen (Gatterumwandlung, XOR auflösen))</em></li>
+<li><a href="../gds/beispiel-U5-6.html">GDS U5.6</a> – Schaltnetz nur aus 1-Bit-Halbaddierern aufbauen <em>(Digitalschaltungen (Standardbaugruppen, Halbaddierer))</em></li>
+<li><a href="../gds/beispiel-U5-7.html">GDS U5.7</a> – Schaltnetz mit zwei Ausgängen analysieren und vereinfachen <em>(Digitalschaltungen (Analyse, algebraische Vereinfachung))</em></li>
+<li><a href="../gds/beispiel-U5-8.html">GDS U5.8</a> – Dreistellige Funktion mit einem 4-zu-1-Multiplexer <em>(Digitalschaltungen (Multiplexer, Wahrheitstabelle))</em></li>
+<li><a href="../gds/beispiel-U5-9.html">GDS U5.9</a> – Spezielle ALU – Steuersignale und berechnete Funktion <em>(Digitalschaltungen (ALU, Addierer, Zweierkomplement))</em></li>
+<li><a href="../gds/beispiel-T2-2025-1.html">GDS T2-2025.1</a> – Test 2 2025W, A1: Schaltnetze umformen, Halbaddierer, NAND <em>(Digitalschaltungen (Umformungen, Halbaddierer, Wahrheitstabelle, NAND-Realisierung))</em></li>
+<li><a href="../gds/beispiel-T2-2024-1.html">GDS T2-2024.1</a> – Test 2 2024W, A1: Aussagenlogik – Wien-Tour modellieren, SAT-Begriffe <em>(Aussagenlogik (Modellierung, Wahrheitstabelle, erfüllbar/widerlegbar/gültig))</em></li>
+<li><a href="../gds/beispiel-T2-2023-1.html">GDS T2-2023.1</a> – Test 2 2023W, A1: Farbschema modellieren, Gültigkeit und Erfüllbarkeit <em>(Aussagenlogik (Modellierung, Wahrheitstabelle, Erfüllbarkeit))</em></li>
+</ul>
+<h3 id="aufgaben-zum-a2-praedikatenlogik-2">A2 – Prädikatenlogik</h3>
+<p>Pflicht: Test 2 2025W A2 und 2024W A2.</p>
+<ul>
+<li><a href="../gds/beispiel-T2-2025-2.html">GDS T2-2025.2</a> – Test 2 2025W, A2: Prädikatenlogik – Übersetzen und Interpretationen <em>(Prädikatenlogik (Formalisieren, Interpretationen ergänzen))</em></li>
+<li><a href="../gds/beispiel-T2-2024-2.html">GDS T2-2024.2</a> – Test 2 2024W, A2: Prädikatenlogik – Autos, Menschen, Interpretationen <em>(Prädikatenlogik (Übersetzen, Interpretationen, Signatur mit Funktionssymbol))</em></li>
+<li><a href="../gds/beispiel-T2-2023-2.html">GDS T2-2023.2</a> – Test 2 2023W, A2: Events übersetzen, Funktion ergänzen, Äquivalenz <em>(Prädikatenlogik (Übersetzen, Interpretation, semantische Äquivalenz))</em></li>
+</ul>
+<h3 id="aufgaben-zum-a3-automaten-3">A3 – Automaten</h3>
+<p>Pflicht: Test 2 2025W A3 (Potenzmenge, ε-Elimination).</p>
+<ul>
+<li><a href="../gds/beispiel-T2-2025-3.html">GDS T2-2025.3</a> – Test 2 2025W, A3: Automaten – Büchi, ε-Elimination, Potenzmenge <em>(Endliche Automaten (Büchi-Automat, δ</em>, Potenzmengenkonstruktion))*</li>
+<li><a href="../gds/beispiel-T2-2024-3.html">GDS T2-2024.3</a> – Test 2 2024W, A3: Automaten – Wahr/Falsch, Mealy-Automat Mini-Enigma <em>(Endliche Automaten (DEA/NEA, Transducer, Mealy-Automat))</em></li>
+<li><a href="../gds/beispiel-T2-2023-3.html">GDS T2-2023.3</a> – Test 2 2023W, A3: Moore-Automat für Parität, NEA-Aussagen <em>(Endliche Automaten (Moore-Automat, NEA, Akzeptor))</em></li>
+</ul>
+<h3 id="aufgaben-zum-a4-formale-sprachen-4">A4 – Formale Sprachen</h3>
+<ul>
+<li><a href="../gds/beispiel-T2-2025-4.html">GDS T2-2025.4</a> – Test 2 2025W, A4: Sprachgleichungen, Ableitungsrelationen, Zustandselimination <em>(Formale Sprachen (Sprachoperationen, Ableitbarkeit, verallgemeinerter Automat))</em></li>
+<li><a href="../gds/beispiel-T2-2024-4.html">GDS T2-2024.4</a> – Test 2 2024W, A4: Formale Sprachen – POSIX, EBNF, Sprachoperationen, Zustandselimination <em>(Formale Sprachen (reguläre Ausdrücke, EBNF, verallgemeinerte Automaten))</em></li>
+<li><a href="../gds/beispiel-T2-2023-4.html">GDS T2-2023.4</a> – Test 2 2023W, A4: POSIX-Regex, Sprachoperationen, Syntaxdiagramm <em>(Formale Sprachen (POSIX ERE, Operationen auf Sprachen, Syntaxdiagramme))</em></li>
+</ul>
+<h3 id="aufgaben-zum-a5-petri-netze-5">A5 – Petri-Netze</h3>
+<ul>
+<li><a href="../gds/beispiel-T2-2025-5.html">GDS T2-2025.5</a> – Test 2 2025W, A5: Petri-Netze – Schalten und Eierverpackung <em>(Petri-Netze (Schaltregel, Modellierung))</em></li>
+<li><a href="../gds/beispiel-T2-2024-5.html">GDS T2-2024.5</a> – Test 2 2024W, A5: Petri-Netze – Schaltregel, Orangen verpacken <em>(Petri-Netze (Schaltregel mit Gewichten, Modellierung))</em></li>
+<li><a href="../gds/beispiel-T2-2023-5.html">GDS T2-2023.5</a> – Test 2 2023W, A5: Schaltregel und Großglockner-Petri-Netz <em>(Petri-Netze (Schaltregel, Modellierung mit Ressourcen))</em></li>
+</ul>
+<h3 id="aufgaben-zum-aeltere-tests-2022w-test-2-und-test-3-6">Ältere Tests 2022W (Test 2 und Test 3)</h3>
+<ul>
+<li><a href="../gds/beispiel-T2-2022-1.html">GDS T2-2022.1</a> – Test 2 2022W, Aufgabe 1: Aussagen über einen NEA mit ε-Kante <em>(Endliche Automaten (Determinismus, akzeptierte Sprache))</em></li>
+<li><a href="../gds/beispiel-T2-2022-2.html">GDS T2-2022.2</a> – Test 2 2022W, Aufgabe 2: Normalformen erkennen, KDNF und KKNF <em>(Aussagenlogik (NNF, DNF, KNF, kanonische Normalformen))</em></li>
+<li><a href="../gds/beispiel-T2-2022-3.html">GDS T2-2022.3</a> – Test 2 2022W, Aufgabe 3: BDD aus Bead mit Don&#39;t-Cares (gierig), ITE <em>(Binäre Entscheidungsdiagramme (Bead-Methode, Don&#39;t-Cares, ITE))</em></li>
+<li><a href="../gds/beispiel-T2-2022-4.html">GDS T2-2022.4</a> – Test 2 2022W, Aufgabe 4: Schaltnetz-Umformungen, DMUX-Dekoder mit NAND <em>(Digitalschaltungen (Äquivalenz von Schaltnetzen, Demultiplexer))</em></li>
+<li><a href="../gds/beispiel-T2-2022-5.html">GDS T2-2022.5</a> – Test 2 2022W, Aufgabe 5: NEA determinisieren (Potenzmengenkonstruktion) <em>(Endliche Automaten (δ</em>, Potenzmengenkonstruktion, DEA))*</li>
+<li><a href="../gds/beispiel-T2-2022-6.html">GDS T2-2022.6</a> – Test 2 2022W, Aufgabe 6: Inferenzregeln prüfen, Äquivalenz von Formeln <em>(Logik (Gültigkeit von Inferenzregeln, semantische Äquivalenz))</em></li>
+<li><a href="../gds/beispiel-T2-2022-7.html">GDS T2-2022.7</a> – Test 2 2022W, Aufgabe 7: Wer war im Wohnzimmer? (Modellierung) <em>(Aussagenlogik (Modellierung, Wahrheitstabelle, Modelle bestimmen))</em></li>
+<li><a href="../gds/beispiel-T2-2022-8.html">GDS T2-2022.8</a> – Test 2 2022W, Aufgabe 8: Regulärer Ausdruck für Kleinfahrzeugkennzeichen <em>(Formale Sprachen (reguläre Ausdrücke, POSIX, Endlichkeit))</em></li>
+<li><a href="../gds/beispiel-T2-2022-9.html">GDS T2-2022.9</a> – Test 2 2022W, Aufgabe 9: Sprachoperationen, NEA zur Regex, DEA mod 4 <em>(Formale Sprachen und Automaten (Konkatenation, Potenz, NEA, DEA))</em></li>
+</ul>
+</section><section class="extra" id="checkliste"><h2 class="sec-h">Checkliste</h2><ul>
+<li>Ich forme ein Schaltnetz in NAND-only bzw. Grundgatter mit 2 Eingängen um und kann einen Halb- und Volladdierer zeichnen.</li>
+<li>Ich übersetze umgangssprachliche Sätze mit Quantoren korrekt in Prädikatenlogik und unterscheide „alle … die …“ (Implikation) von „es gibt … das …“ (Konjunktion).</li>
+<li>Ich gebe zu einer Formel eine Interpretation (Universum, Prädikate, Funktionen) an, unter der sie wahr bzw. falsch ist.</li>
+<li>Ich entwerfe DEA, NEA, Moore- und Mealy-Automaten für eine Beschreibung.</li>
+<li>Ich mache aus einem NEA mit der Potenzmengenkonstruktion einen DEA und kann ε-Übergänge eliminieren.</li>
+<li>Ich beurteile Wahr/Falsch-Aussagen über Automaten mit Begründung.</li>
+<li>Ich schreibe POSIX-Regex und bestimme Sprachen aus Operationen (Verkettung, Stern, Schnitt).</li>
+<li>Ich wandle einen Automaten mit Zustandselimination in einen regulären Ausdruck um.</li>
+<li>Ich lese und schreibe Grammatiken bzw. EBNF und gebe Ableitungen an.</li>
+<li>Ich wende die Schaltregel von Petri-Netzen an und modelliere einen Ablauf als Netz.</li>
+</ul>
+</section><section class="extra" id="typische-fehler"><h2 class="sec-h">Typische Fehler</h2><div class="box box-achtung"><div class="box-title">Häufige Punktverluste</div><div class="box-body"><ul>
+<li>Prädikatenlogik: „Alle A sind B“ als <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∀</mi><mi>x</mi><mtext> </mtext><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>∧</mo><mi>B</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\forall x\,(A(x) \land B(x))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∀</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∧</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">))</span></span></span></span> statt <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∀</mi><mi>x</mi><mtext> </mtext><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>→</mo><mi>B</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\forall x\,(A(x) \to B(x))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∀</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">))</span></span></span></span>.</li>
+<li>Interpretationen ohne explizites Universum oder mit unvollständig definierten Prädikaten.</li>
+<li>Potenzmengenkonstruktion: der leere Zustand vergessen, oder Endzustände falsch gewählt. Endzustand ist jede Menge, die einen alten Endzustand enthält.</li>
+<li>Moore und Mealy verwechselt: Bei Moore hängt die Ausgabe am Zustand, bei Mealy am Übergang.</li>
+<li>Zustandselimination: Schleifen am eliminierten Zustand als Stern vergessen.</li>
+<li>Petri-Netz: Kantengewichte nicht beachtet, oder eine Transition „halb“ geschaltet.</li>
+</ul>
+</div></div>
+</section><section class="extra" id="am-tag-davor-und-im-test"><h2 class="sec-h">Am Tag davor und im Test</h2><ul>
+<li><strong>Am Tag davor:</strong> Checkliste, je eine Aufgabe A2 und A3 kurz durchrechnen.</li>
+<li><strong>Mitnehmen:</strong> Ausweise und Stifte. Ein Lineal hilft beim Zeichnen von Automaten und Netzen.</li>
+<li><strong>Im Test:</strong> Erst A2 und A3, dort liegen die meisten Punkte. Automaten sauber zeichnen, Start- und Endzustände markieren. Bei Petri-Netzen die Markierung nach jedem Schaltschritt hinschreiben. Zeit: etwa 17 Minuten pro Aufgabe, für A5 etwa 12 Minuten.</li>
+</ul>
+</section></article></div>
+<aside class="ex-rail"><nav class="toc"><div class="rail-title">Auf dieser Seite</div><ol><li><a href="#ueberblick">Überblick</a></li><li><a href="#stoff-und-gewichtung">Stoff und Gewichtung</a></li><li><a href="#lernplan">Lernplan</a></li><li><a href="#aufgaben-zum-ueben">Aufgaben zum Üben</a></li><li><a href="#checkliste">Checkliste</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#am-tag-davor-und-im-test">Am Tag davor und im Test</a></li></ol></nav>
+<div class="rail-box"><div class="rail-title">Weitere Anleitungen GDS</div><ol class="guide-list"><li><a href="gds-einstiegstest.html">GDS – Einstiegstest (TUWEL-Übungen UE1 + UE2)</a></li><li><a href="gds-test1.html">GDS – Test 1 und Ersatztest 1</a></li><li><a href="gds-tuwel-ue1-negative-zahlen.html">GDS – TUWEL-Übung UE1: Darstellung negativer Zahlen (Einstiegstest)</a></li><li><a href="gds-tuwel-ue1-zahlendarstellung.html">GDS – TUWEL-Übung UE1: Zahlendarstellung (Einstiegstest)</a></li><li><a href="gds-tuwel-ue2-fest-gleitkomma.html">GDS – TUWEL-Übung UE2: Fest- und Gleitkommadarstellung (Einstiegstest)</a></li><li><a href="gds-tuwel-ue2-ieee.html">GDS – TUWEL-Übung UE2: Rechnen im IEEE-Gleitkommaformat (Einstiegstest)</a></li><li><a href="gds-tuwel-ue3-codierung.html">GDS – TUWEL-Übung UE3: Codierungs- und Informationstheorie</a></li><li><a href="gds-tuwel-ue3-hammingcode.html">GDS – TUWEL-Übung UE3: Hammingcode</a></li><li><a href="gds-tuwel-ue3-huffman.html">GDS – TUWEL-Übung UE3: Huffmancode und mehr</a></li><li><a href="gds-tuwel-ue4-boolesche-funktionen.html">GDS – TUWEL-Übung UE4: Darstellung Boolescher Funktionen</a></li><li><a href="gds-tuwel-ue4-aussagenlogik.html">GDS – TUWEL-Übung UE4: Grundlagen Aussagenlogik</a></li><li><a href="gds-tuwel-ue4-interpretation.html">GDS – TUWEL-Übung UE4: Interpretation, Modell, Konsequenz</a></li></ol></div></aside></div></main>
+<footer class="sitefoot"><div class="sitefoot-inner"><span><b>Rechenweg</b> – selbst gerechnete Lösungsvorschläge zu den Übungsaufgaben WS 2026/27. Ohne Gewähr.</span><span class="keys"><kbd>/</kbd> Suche · <kbd>←</kbd><kbd>→</kbd> blättern · <kbd>L</kbd> Lösung · <kbd>S</kbd> Schritt · <kbd>V</kbd> verstanden</span></div></footer>
+<div class="search" id="search" hidden><div class="search-backdrop" data-close-search></div>
+<div class="search-panel" role="dialog"><div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search-input" type="search" placeholder="Nummer („171“, „ana 63“) oder Stichwort („Dijkstra“, „Induktion“) …" autocomplete="off"><kbd data-close-search>Esc</kbd></div>
+<ol class="search-results" id="search-results"></ol><div class="search-hint">↑ ↓ auswählen · Enter öffnen · Esc schließen</div></div></div>
+<script src="../assets/index.js?v=6ae4f5f5"></script><script src="../assets/app.js?v=6ae4f5f5"></script>
+</body></html>

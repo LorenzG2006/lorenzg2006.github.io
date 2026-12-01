@@ -21,7 +21,7 @@ EIMA ist das Fundament für die Theoriefragen in **ADM** und **Analysis**: Was i
 Für das Wintersemester 2026/27 gibt es keine eigene LVA-Seite. Der Block (Anfang Oktober) ist vermutlich schon vorbei. Ob EIMA formal belegt ist oder das Skript nur im Selbststudium für ADM und Analysis dient, ist offen. Der Lernplan unten ist deshalb als Selbststudium parallel zu ADM und Analysis angelegt.
 {: .notice--warning}
 
-| **LVA** | VU 101.672 Einführung ins Mathematische Arbeiten, 1 SWS |
+| **LVA** | VU 101.672 Einführung in das mathematische Arbeiten, 1 SWS |
 | **Zuletzt dokumentiert** | WS 2025/26, Praetorius/Hilbert: tägliche Vorlesung 02.–14.10., 2 Pflichtübungen in den Slots von LinAlg 1 und Analysis 1 |
 | **Prüfung** | laut LVA-Seite keine Abschlussprüfung |
 | **Skript zur LVA 2025W** | eigenes Skript Praetorius (Abschnitte 1–9); Woracek-Skript als Zusatzskript |
@@ -69,7 +69,7 @@ Primärquelle ist das Woracek-Skript selbst: Es zerlegt jede Definition und jede
 
 ## Teil A2 – Lernplan
 
-Das Skript empfiehlt selbst, es **dreimal** zu lesen: jetzt parallel zur Vorlesung, in den Weihnachtsferien und in den ersten Sommerferien. Der Plan legt den ersten Durchgang so, dass er vor den ADM- und Analysis-Tests fertig ist. Richtwert: **30–45 Minuten pro Werktag**, Beweise immer erst selbst versuchen, dann mit dem Skript vergleichen.
+Das Skript empfiehlt selbst, es **dreimal** zu lesen: jetzt parallel zur Vorlesung, in den Weihnachtsferien und in den ersten Sommerferien. Der Plan legt den ersten Durchgang so, dass er vor den ADM- und ANA-Tests fertig ist. Richtwert: **30–45 Minuten pro Werktag**, Beweise immer erst selbst versuchen, dann mit dem Skript vergleichen.
 
 | Woche | Skript | Üben | Nutzen für |
 |---|---|---|---|

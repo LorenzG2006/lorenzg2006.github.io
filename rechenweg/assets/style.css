@@ -217,6 +217,9 @@ figcaption { font-size: .86rem; color: var(--muted); margin-top: 6px; }
 .minimap { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 4px; }
 .minimap a { display: grid; place-items: center; height: 30px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); color: var(--ink-2); font-size: .78rem; font-weight: 600; text-decoration: none !important; }
 .minimap a:hover { border-color: var(--accent); color: var(--accent); }
+.minimap .mm-group { grid-column: 1 / -1; margin-top: 6px; font-size: .72rem; font-weight: 600; color: var(--ink-3, var(--ink-2)); }
+.minimap .mm-group:first-child { margin-top: 0; }
+.minimap a { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 0 2px; }
 .minimap a.is-done { background: var(--ok-bg); border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); color: var(--ok); }
 .minimap a.cur { background: var(--accent); border-color: var(--accent); color: #fff; }
 
@@ -407,3 +410,96 @@ figcaption { font-size: .86rem; color: var(--muted); margin-top: 6px; }
 .chk { display: inline-flex; gap: 6px; align-items: center; font-size: .9rem; color: var(--ink-2); }
 [data-tfilter] { cursor: pointer; font: inherit; font-size: .86rem; }
 @media (max-width: 860px) { .org-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Lernanleitungen ---------- */
+.guide-facts { margin: 0 0 24px; }
+.guide h3 { margin-top: 1.4em; }
+.guide ul li, .guide ol li { margin: .25em 0; }
+.guide input[type=checkbox] { margin-right: 6px; }
+.guide-list { margin: 0; padding-left: 1.1em; font-size: .9rem; }
+.guide-tile .tile-nr { font-size: .9rem; text-transform: uppercase; letter-spacing: .06em; }
+.wide-tool { max-width: 1180px; }
+.exam-setup.preset { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 10px; }
+.cd-inline .cd, .tile-topic .cd { font-size: .72rem; padding: 1px 7px; margin-left: 4px; }
+.t-guide { font-size: .8rem; font-weight: 600; margin-left: 6px; }
+#rw-gate{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#0f172a;font-family:system-ui,"Segoe UI",sans-serif}
+.rw-gate-box{width:min(360px,calc(100% - 32px));background:#fff;color:#1c1f24;border-radius:16px;padding:28px 24px;box-shadow:0 20px 60px rgba(0,0,0,.4);text-align:center}
+.rw-gate-logo{width:46px;height:46px;margin:0 auto 10px;border-radius:12px;background:#334155;color:#fff;display:grid;place-items:center;font:800 22px system-ui}
+.rw-gate-box h1{margin:0 0 6px;font:800 22px system-ui}.rw-gate-box p{margin:0 0 14px;color:#555;font-size:14px}
+.rw-gate-box input[type=password]{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:16px;margin-bottom:10px}
+.rw-gate-box label{display:flex;gap:6px;align-items:center;justify-content:center;font-size:13px;color:#555;margin-bottom:14px}
+.rw-gate-box button{width:100%;padding:10px;border:0;border-radius:10px;background:#334155;color:#fff;font:700 15px system-ui;cursor:pointer}
+.rw-gate-err{color:#b91c1c!important;margin:12px 0 0!important}
+
+/* Kopfzeile kompakt mit Aufklappmenüs */
+.topnav .menuwrap { position: relative; }
+.topnav button.topnav-link { border: 0; background: transparent; font: inherit; font-weight: 600; font-size: .9rem; cursor: pointer; }
+.menu-left { left: 0; right: auto; top: 40px; width: 300px; }
+.menu a { display: flex; flex-direction: column; gap: 1px; padding: 8px 10px; border-radius: 8px; color: var(--ink); text-decoration: none !important; font-size: .9rem; }
+.menu a:hover, .menu a.on { background: var(--soft); }
+.menu a small { color: var(--muted); font-size: .78rem; }
+.menu a .course-badge { margin-right: 4px; }
+/* Termine gegliedert */
+.t-h { font: 700 1.15rem var(--font-head); margin: 26px 0 10px; }
+.termine.compact li { padding: 6px 12px; border-left-width: 3px; }
+.termine.compact .t-main small { font-size: .78rem; }
+.org-dates .rail-title { margin-top: 14px; }
+.pflicht { margin: 6px 0 4px; padding-left: 1.1em; font-size: .88rem; color: var(--ink-2); }
+.pflicht li { margin: .2em 0; }
+.pflicht-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-top: 10px; }
+.pflicht-card { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: var(--radius-s); padding: 10px 12px; }
+
+/* Übungsplan */
+.up-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.up-table th,.up-table td{padding:6px 10px;border-bottom:1px solid var(--line,#e2e8f0);text-align:left;vertical-align:top}
+.up-table thead th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;opacity:.7}
+.up-table tr.up-test{background:color-mix(in srgb,#dc2626 9%,transparent)}
+.up-table tr.up-test td:last-child{font-weight:700;color:#b91c1c}
+.up-stoff{border-left:4px solid #dc2626;padding:8px 12px;margin:0 0 12px;background:color-mix(in srgb,#dc2626 6%,transparent);border-radius:6px}
+.up-stoff p{margin:0 0 8px}
+.table-wrap{overflow-x:auto}
+.ex-nr{padding:8px 12px;border-radius:8px;background:color-mix(in srgb,#4f46e5 10%,transparent);margin:0 0 12px}
+
+/* Handschriftliche Lösungen */
+.hand-note{opacity:.75;margin-top:0}
+.hand-item{margin:0 0 16px}
+.hand-pdf{display:block;width:100%;height:min(85vh,1100px);border:1px solid var(--line,#e2e8f0);border-radius:10px;margin-bottom:8px;background:#fff}
+.hand-img{display:block;max-width:100%;height:auto;border:1px solid var(--line,#e2e8f0);border-radius:10px;background:#fff}
+@media (max-width:700px){.hand-pdf{height:70vh}}
+@media print{.hand{display:none!important}}
+
+/* ---- Responsiv: Handy und Tablet ---- */
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.prose, .solution-body, .angabe, .ex-main { min-width: 0; }
+@media (max-width: 640px) {
+  .ex-actions { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 6px; -webkit-overflow-scrolling: touch; }
+  .ex-actions::-webkit-scrollbar { display: none; }
+  .ex-actions .btn { flex: 0 0 auto; }
+  .termine li { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "badge cd" "main main"; gap: 4px 10px; align-items: center; }
+  .termine li > .course-badge { grid-area: badge; justify-self: start; }
+  .termine li > .t-main { grid-area: main; }
+  .termine li > .cd { grid-area: cd; justify-self: end; }
+  .termine li.t-empty { display: block; }
+  .org-table th { width: 34%; }
+  .up-table th, .up-table td { padding: 6px; }
+  .up-table td:nth-child(2) { font-size: .82rem; }
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+  .wrap { padding-left: 20px; padding-right: 20px; }
+}
+
+/* Übungsplan am Handy: Karten statt Tabelle */
+@media (max-width: 640px) {
+  .up-table thead { display: none; }
+  .up-table, .up-table tbody { display: block; }
+  .up-table tr { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; padding: 10px 12px; margin-bottom: 8px; border: 1px solid var(--line, #e2e8f0); border-radius: 10px; }
+  .up-table th, .up-table td { border: 0; padding: 0; }
+  .up-table th { grid-column: 1; }
+  .up-table .up-date { grid-column: 2; text-align: right; opacity: .75; font-size: .82rem; }
+  .up-table .up-nr { grid-column: 1 / -1; font-size: 1rem; }
+  .up-table .up-hint { grid-column: 1 / -1; font-size: .85rem; }
+  .up-table .up-hint:empty { display: none; }
+  .up-table tr.up-test { border-color: #dc2626; }
+}
+
+.tile-nr.long { font-size: .95rem; overflow-wrap: anywhere; }

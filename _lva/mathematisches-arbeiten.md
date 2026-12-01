@@ -1,6 +1,6 @@
 ---
 title: "Mathematisches Arbeiten für Informatik und Wirtschaftsinformatik"
-kuerzel: MathA
+kuerzel: MATHA
 lva_nr: "104.631"
 typ: VU
 semester: 2026W
@@ -8,7 +8,7 @@ ects: 2
 sws: 2.5
 status: laufend      # laufend | abgeschlossen
 tiss: "https://tiss.tuwien.ac.at/course/courseDetails.xhtml?courseNr=104631&semester=2026W"
-excerpt: "MathA im Wintersemester 2026: Inhalt, was ich gelernt habe, eigene Übungen."
+excerpt: "MATHA im Wintersemester 2026: Inhalt, was ich gelernt habe, eigene Übungen."
 ---
 
 ## Worum geht's
@@ -17,26 +17,30 @@ Das Werkzeug für die anderen Mathe-LVAs: wie man mathematische Aussagen, Defini
 
 <!-- AUTO:START (erzeugt von lva_seiten.py – nicht von Hand ändern) -->
 
-## Auf einen Blick
+<nav class="lva-nav"><a href="#blick">Auf einen Blick</a><a href="#termine">Termine</a><a href="#material">Lernmaterial</a><a href="#stand">Übungen & Tests</a><a href="#was-ich-gelernt-habe">Gelernt</a></nav>
 
-| | |
-|---|---|
-| **LVA** | VU 104.631, 2,5 SWS, 2 ECTS |
-| **Aufbau** | 10 Themen, zu jedem eine Vorlesung (Fr 9–10 Uhr) und eine Übungseinheit in Präsenz |
-| **Anwesenheit** | mindestens 8 von 10 Übungseinheiten |
-| **Hausübungen** | 3 Blätter in TUWEL, je maximal 10 Punkte |
-| **Beurteilung** | „mit Erfolg teilgenommen“ oder „ohne Erfolg teilgenommen“ |
+## Auf einen Blick {#blick}
 
-## Termine
+<dl class="lva-facts">
+<dt>LVA</dt><dd>VU 104.631, 2,5 SWS, 2 ECTS</dd>
+<dt>Aufbau</dt><dd>10 Themen, zu jedem eine Vorlesung (Fr 9–10 Uhr) und eine Übungseinheit in Präsenz</dd>
+<dt>Anwesenheit</dt><dd>mindestens 8 von 10 Übungseinheiten</dd>
+<dt>Hausübungen</dt><dd>3 Blätter in TUWEL, je maximal 10 Punkte</dd>
+<dt>Beurteilung</dt><dd>„mit Erfolg teilgenommen“ oder „ohne Erfolg teilgenommen“</dd>
+</dl>
+
+## Termine {#termine}
 
 Werden ergänzt, sobald sie in TISS/TUWEL feststehen.
 
-## Lernmaterial
+## Lernmaterial {#material}
 
-- **Kompendium:** [MathA-Kompendium](/tuwien/matha-kompendium/)
+- **Lernanleitungen** (Stoff, Lernplan, Übungsreihenfolge, Checkliste): [EIMA – Selbsttest und Beweisliste](/rechenweg/lernen/eima-selbsttest.html)
+- **Kompendium:** [MATHA-Kompendium](/tuwien/matha-kompendium/)
 - **Vertiefung:** [EIMA-Kompendium](/tuwien/eima-kompendium/) – Einführung in das mathematische Arbeiten: Logik, Mengen, Funktionen, Beweise, Induktion
+- **Rechenweg:** [EIMA-Beweise und Selbsttest](/rechenweg/eima/index.html) – alle Sätze der Beweisliste vollständig bewiesen (Login nötig)
 
-## Übungseinheiten und Hausübungen
+## Übungseinheiten und Hausübungen {#stand}
 
 | Was | Stand | Notiz |
 |---|---|---|

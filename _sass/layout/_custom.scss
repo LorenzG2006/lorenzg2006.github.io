@@ -36,6 +36,30 @@
 }
 
 /* ==========================================================================
+   Menüleiste kompakt (Höhe passt zu $masthead-height 54px)
+   ========================================================================== */
+.masthead__inner-wrap {
+  padding: 0.2em 1em;
+}
+
+.greedy-nav {
+  a {
+    margin: 0 0.7rem;
+    padding: 0.35rem 0;
+    font-size: $type-size-6;
+  }
+
+  .masthead__menu-item--lg a {
+    font-size: $type-size-5;
+    margin-left: 0;
+  }
+
+  button {
+    height: 2rem;
+  }
+}
+
+/* ==========================================================================
    TU-Seiten (LVA + Kompendium): organisierter, ohne Profilspalte
    ========================================================================== */
 
@@ -258,9 +282,110 @@
 .page--lva { overflow-wrap: anywhere; }
 @media (max-width: 700px) { #main:has(.page--lva) { padding-left: 1em; padding-right: 1em; } .page--lva .lva-facts { grid-template-columns: 1fr; } }
 
+/* Menüleiste auf schmalen Bildschirmen: engere Abstände, nichts ragt hinaus */
+@media (max-width: 500px) {
+  .greedy-nav { min-width: 0; }
+  .greedy-nav a { margin: 0 0.45rem; }
+  .masthead__inner-wrap { padding: 0.2em 0.6em; }
+}
+
+/* Menüpunkte nie zusammenquetschen: sonst erkennt das Menü-Skript den Platzmangel nicht
+   und die Links überlappen den Menüknopf. Was nicht passt, wandert ins Ausklappmenü. */
+.greedy-nav .visible-links { flex: 0 0 auto; min-width: max-content; }
+.greedy-nav .visible-links li { flex-shrink: 0; white-space: nowrap; }
+
+/* Inhalte auf Handy und Tablet */
+.page__content img[src*="rang"] { display: block; max-width: min(100%, 440px); margin: 0 auto; }
 @media (max-width: 700px) {
+  .page__content table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 0.78em; }
+  .page__content table th, .page__content table td { padding: 0.4em 0.5em; }
+  .page__content h1 { font-size: 1.5em; }
   .page--lva .lva-nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .page--lva .lva-nav a { flex: 0 0 auto; }
   .page--lva table th, .page--lva table td { overflow-wrap: normal; word-break: normal; }
   .page--lva table td:first-child, .page--lva table th:first-child { white-space: nowrap; }
 }
+@media (min-width: 701px) and (max-width: 1024px) {
+  .page__content table { font-size: 0.85em; }
+}
+
+/* ==========================================================================
+   Übersicht /tuwien/: nächste Tests, LVA-Tabelle, Lernsystem
+   ========================================================================== */
+.tu-badge {
+  display: inline-block;
+  min-width: 3.2em;
+  padding: 0.05em 0.45em;
+  border: 1px solid var(--global-link-color);
+  border-radius: 4px;
+  color: var(--global-link-color);
+  font-size: $type-size-7;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.03em;
+}
+
+.tu-next {
+  margin: 0.5em 0 1em;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 4em 11em 1fr;
+    gap: 0.2em 0.8em;
+    align-items: baseline;
+    padding: 0.55em 0;
+    border-bottom: 1px solid var(--global-border-color);
+  }
+
+  .tu-next__date { font-size: $type-size-6; color: var(--global-text-color-light); }
+  .tu-next__info { grid-column: 3; font-size: $type-size-6; color: var(--global-text-color-light); }
+
+  @media (max-width: 600px) {
+    li { grid-template-columns: auto 1fr; }
+    li > a, .tu-next__info { grid-column: 1 / -1; }
+  }
+}
+
+.page__content table.tu-lva {
+  display: table;
+  width: 100%;
+  font-size: $type-size-6;
+
+  td { vertical-align: middle; }
+  td:nth-child(2) { width: 55%; }
+  .tu-meta { display: block; font-size: $type-size-7; color: var(--global-text-color-light); }
+  .tu-links a { display: inline-block; margin-right: 0.7em; white-space: nowrap; }
+
+  /* Handy: jede LVA als Karte statt Tabellenzeile */
+  @media (max-width: 700px) {
+    display: block;
+    overflow: visible;
+    font-size: 0.85em;
+
+    thead { display: none; }
+    tbody { display: block; }
+    tr { display: grid; grid-template-columns: 4.4em 1fr; gap: 0.2em 0.7em; padding: 0.6em 0; border-bottom: 1px solid var(--global-border-color); }
+    td, th { display: block; border: 0; padding: 0; width: auto !important; white-space: normal !important; }
+    td:empty { display: none; }
+    .tu-links { grid-column: 2; }
+  }
+}
+
+.tu-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13em, 1fr));
+  gap: 0.75em;
+  margin: 1em 0 1.5em;
+
+  > div {
+    padding: 0.8em 1em;
+    border: 1px solid var(--global-border-color);
+    border-radius: 4px;
+    font-size: $type-size-6;
+  }
+
+  b { display: block; margin-bottom: 0.3em; font-size: $type-size-5; }
+}
+

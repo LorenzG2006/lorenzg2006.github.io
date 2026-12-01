@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernanleitung: ANA – Test 2 · Rechenweg</title>
+<script>try{var d=document.documentElement,t=localStorage.getItem('rw-theme'),y=localStorage.getItem('rw-style'),q=/[?&]style=([a-z]+)/.exec(location.search);if(q)y=q[1]==='modern'?null:q[1];if(t)d.dataset.theme=t;if(y)d.dataset.style=y;if(localStorage.getItem('rw-hide')==='1')d.classList.add('hide-solutions')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/katex/katex.min.css"><link rel="stylesheet" href="../assets/style.css?v=6ae4f5f5">
+<style>html.rw-locked body>*:not(#rw-gate){display:none!important}</style>
+</head><body class="page-guide" style="--accent:#0d9488" data-up="../" data-lang="de">
+<script>/* Rechenweg – Zugangssperre per Passwort (clientseitig; echter Schutz online: Cloudflare Access).
+   Gespeichert wird nur der SHA-256-Hash, nie das Passwort. Wird als Inline-Skript direkt nach <body> eingesetzt. */
+(function () {
+  var H = '6d834025ae8bc0ab5beaf2b1a6257139224e51d5e8e8109d544aa450e8515bfd';
+  var d = document.documentElement;
+  function ok() { try { return localStorage.getItem('rw-auth') === H || sessionStorage.getItem('rw-auth') === H; } catch (e) { return false; } }
+  if (ok()) return;
+  d.classList.add('rw-locked');
+  // kompaktes SHA-256 (für Kontexte ohne crypto.subtle, z. B. manche file://-Aufrufe)
+  function sha256(s) {
+    function r(n, x) { return (x >>> n) | (x << (32 - n)); }
+    var K = [], Hs = [], p = 2, i, j;
+    for (var c = 0; c < 64; p++) { var isP = true; for (j = 2; j * j <= p; j++) if (p % j === 0) { isP = false; break; } if (isP) { if (c < 8) Hs[c] = (Math.pow(p, 1 / 2) * 4294967296) | 0; K[c++] = (Math.pow(p, 1 / 3) * 4294967296) | 0; } }
+    var b = unescape(encodeURIComponent(s)), w = [], l = b.length * 8;
+    for (i = 0; i < b.length; i++) w[i >> 2] |= b.charCodeAt(i) << ((3 - i) % 4) * 8;
+    w[l >> 5] |= 0x80 << (24 - l % 32); w[((l + 64 >> 9) << 4) + 15] = l;
+    for (j = 0; j < w.length; j += 16) {
+      var a = Hs.slice(0), W = [];
+      for (i = 0; i < 64; i++) {
+        if (i < 16) W[i] = w[i + j] | 0;
+        else W[i] = (r(17, W[i - 2]) ^ r(19, W[i - 2]) ^ (W[i - 2] >>> 10)) + W[i - 7] + (r(7, W[i - 15]) ^ r(18, W[i - 15]) ^ (W[i - 15] >>> 3)) + W[i - 16] | 0;
+        var t1 = a[7] + (r(6, a[4]) ^ r(11, a[4]) ^ r(25, a[4])) + ((a[4] & a[5]) ^ (~a[4] & a[6])) + K[i] + W[i];
+        var t2 = (r(2, a[0]) ^ r(13, a[0]) ^ r(22, a[0])) + ((a[0] & a[1]) ^ (a[0] & a[2]) ^ (a[1] & a[2]));
+        a = [(t1 + t2) | 0].concat(a); a[4] = (a[4] + t1) | 0; a.pop();
+      }
+      for (i = 0; i < 8; i++) Hs[i] = (Hs[i] + a[i]) | 0;
+    }
+    return Hs.map(function (x) { return ('00000000' + (x >>> 0).toString(16)).slice(-8); }).join('');
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    var g = document.createElement('div'); g.id = 'rw-gate';
+    g.innerHTML = '<form class="rw-gate-box"><div class="rw-gate-logo">R</div><h1>Rechenweg</h1><p>Passwort eingeben</p>' +
+      '<input type="password" id="rw-pw" autocomplete="current-password" placeholder="Passwort" autofocus>' +
+      '<button type="submit">Öffnen</button><p class="rw-gate-err" hidden>Falsches Passwort.</p></form>';
+    document.body.appendChild(g);
+    var pw = document.getElementById('rw-pw'), err = g.querySelector('.rw-gate-err');
+    // Groß-/Kleinschreibung und Leerzeichen egal; öffnet sofort, sobald das Passwort stimmt
+    function check() { if (sha256(pw.value.trim().toUpperCase()) !== H) return false; try { localStorage.setItem('rw-auth', H); } catch (x) { } d.classList.remove('rw-locked'); g.remove(); return true; }
+    pw.addEventListener('input', function () { err.hidden = true; check(); });
+    g.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); if (!check()) { err.hidden = false; pw.select(); } });
+    setTimeout(function () { var i = document.getElementById('rw-pw'); if (i) i.focus(); }, 50);
+  });
+})();
+</script>
+<a class="skip" href="#main">Skip</a>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8 23 L13 17 L17 20 L24 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="9" r="2.4" fill="#fff"/></svg><span class="brand-text"><b>Rechenweg</b><small>WS 2026/27</small></span></a>
+<nav class="topnav"><div class="menuwrap"><button class="topnav-link active" type="button" data-menu="faecher" style="--c:#0d9488">ANA ▾</button><div class="menu menu-left" id="menu-faecher" hidden><div class="menu-title">Fächer</div><a href="../adm/index.html"><b><span class="course-badge" style="--c:#4f46e5">ADM</span> Algebra und Diskrete Mathematik für Informatik und Wirtschaftsinformatik</b></a><a href="../analysis/index.html" class="on"><b><span class="course-badge" style="--c:#0d9488">ANA</span> Analysis für Informatik und Wirtschaftsinformatik</b></a><a href="../gds/index.html"><b><span class="course-badge" style="--c:#c2410c">GDS</span> Grundzüge digitaler Systeme</b></a><a href="../ep1/index.html"><b><span class="course-badge" style="--c:#b45309">EP1</span> Einführung in die Programmierung 1</b></a><a href="../ori/index.html"><b><span class="course-badge" style="--c:#475569">ORI</span> Orientierung Informatik und Wirtschaftsinformatik</b></a><a href="../eima/index.html"><b><span class="course-badge" style="--c:#7c3aed">EIMA</span> Einführung in das mathematische Arbeiten</b></a></div></div><div class="menuwrap"><button class="topnav-link" type="button" data-menu="lernen">Lernen ▾</button><div class="menu menu-left" id="menu-lernen" hidden><div class="menu-title">Lernen</div><a href="../lernen.html"><b>Lernanleitungen</b><small>Tests, Prüfungen, Quizze</small></a><a href="../lernapp/index.html"><b>Lern-App „Beweis und Bit“</b><small>Stoff, Quiz, Werkzeuge</small></a><a href="../karten.html"><b>Karteikarten</b><small>Sätze und Definitionen</small></a><a href="../pruefung.html"><b>Prüfung</b><small>Zufallsbeispiele mit Timer</small></a></div></div><a class="topnav-link" href="../termine.html">Termine</a></nav>
+<button class="searchbtn" type="button" data-open-search aria-label="Beispiel suchen …"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Beispiel suchen …</span><kbd>/</kbd></button>
+<div class="menuwrap"><button class="iconbtn" type="button" data-menu="style" aria-label="Darstellung" title="Darstellung"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg></button>
+<div class="menu" id="menu-style" hidden><div class="menu-title">Darstellung</div>
+<button type="button" data-set-style="modern"><b>Modern</b><small>klar, ruhig</small></button>
+<button type="button" data-set-style="lexikon"><b>Lexikon</b><small>Serifen, Steckbrief, wie ein Nachschlagewerk</small></button>
+<button type="button" data-set-style="tafel"><b>Tafel</b><small>Kreide auf Grün – zum Präsentieren</small></button>
+<div class="menu-sep"></div><button type="button" data-theme-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg> Hell/Dunkel</button></div></div>
+
+</div></header>
+<main id="main"><div class="wrap ex-wrap"><div class="ex-main">
+<nav class="crumbs"><a href="../index.html">Start</a><span>›</span><a href="../lernen.html">Lernanleitungen</a><span>›</span><a href="../analysis/index.html">ANA</a><span>›</span><span>ANA – Test 2</span></nav>
+<div class="printhead">Rechenweg · Lernanleitung · Analysis für Informatik und Wirtschaftsinformatik</div>
+<header class="ex-head"><div class="ex-kicker"><span class="course-badge">ANA</span><span>Lernanleitung · Test</span></div>
+<h1>ANA – Test 2</h1>
+<div class="ex-actions"><a class="btn primary" href="../pruefung.html?kurs=analysis&amp;kap=3,4,5,6,7&amp;n=3&amp;min=45"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg> Probetest starten</a><a class="btn" href="../analysis/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg> Zum Kurs</a><button class="btn" type="button" onclick="window.print()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg> Drucken / PDF</button></div></header>
+<table class="org-table guide-facts"><tr><th>Art</th><td>Test</td></tr><tr><th>Termin</th><td>Mi 20.1.2027 <span class="cd-inline" data-countdown="2027-01-20T00:00"></span></td></tr><tr><th>Dauer</th><td>45 min</td></tr><tr><th>Punkte</th><td>etwa 8 Punkte; besserer der beiden Tests zählt bis zu 8 Übungspunkte</td></tr><tr><th>Stoff</th><td>Stetigkeit, Differentialrechnung, Taylor und L'Hospital, Integralrechnung (Stoff seit Test 1)</td></tr></table>
+<article class="ex-article guide"><section class="extra" id="ueberblick"><h2 class="sec-h">Überblick</h2><p>Test 2 findet in <strong>Übungseinheit 11</strong> statt, voraussichtlich am <strong>Mi 20.01.2027</strong> (Mittwochsgruppe, Woche 18.–22.01.2027). Das Format ist wie bei Test 1: 45 Minuten, keine Hilfsmittel, etwa 3 Aufgaben, alle Schritte begründen. Stoff ist alles seit Test 1. Der genaue Umfang wird in der Übung angesagt, also bis zur letzten Übungseinheit vor dem Test.</p>
+<div class="box box-merke"><div class="box-title">Die drei wichtigsten Punkte</div><div class="box-body"><ol>
+<li>Erwartbar ist je eine Aufgabe zu <strong>Stetigkeit/Differenzierbarkeit</strong> (Parameter bestimmen, einseitige Grenzwerte), <strong>Taylor/L&#39;Hospital</strong> (Polynom, Restglied, Grenzwert) und <strong>Integral</strong> (Stammfunktion, Substitution, partielle Integration, uneigentlich).</li>
+<li>Rechenroutinen bringen die meisten Punkte. Dazu gehören die Ableitungsregeln, Taylorpolynome bis Grad 3 und die Standardintegrale.</li>
+<li>Wahr/Falsch-Fragen wie in Test 1 sind wahrscheinlich, typische Gegenbeispiele sind <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>x</mi><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|x|</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal">x</span><span class="mord">∣</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x\sin(1/x)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">sin</span><span class="mopen">(</span><span class="mord">1/</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span> und <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">sgn</mi><mo>⁡</mo></mrow><annotation encoding="application/x-tex">\operatorname{sgn}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mop"><span class="mord mathrm">sgn</span></span></span></span></span>.</li>
+</ol>
+</div></div>
+</section><section class="extra" id="stoff-und-gewichtung"><h2 class="sec-h">Stoff und Gewichtung</h2><p>Format wie im Musterübungstest, Themen laut Übungsplan seit Test 1.</p>
+<table>
+<thead>
+<tr>
+<th>Thema</th>
+<th>typische Aufgabe</th>
+<th>Priorität</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Stetigkeit</td>
+<td>Parameter so wählen, dass <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span></span></span></span> stetig ist (E6.1), stetige Ergänzung (E6.2)</td>
+<td>hoch</td>
+</tr>
+<tr>
+<td>Differenzierbarkeit</td>
+<td>einseitige Ableitungen, Kurvendiskussion, Monotonie</td>
+<td>hoch</td>
+</tr>
+<tr>
+<td>Taylor</td>
+<td>Taylorpolynom, Lagrange-Restglied abschätzen</td>
+<td>hoch</td>
+</tr>
+<tr>
+<td>L&#39;Hospital</td>
+<td>Grenzwerte <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mi mathvariant="normal">/</mi><mn>0</mn></mrow><annotation encoding="application/x-tex">0/0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0/0</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∞</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty/\infty</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∞/∞</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>⋅</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">0 \cdot \infty</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord">∞</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>1</mn><mi mathvariant="normal">∞</mi></msup></mrow><annotation encoding="application/x-tex">1^\infty</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">1</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">∞</span></span></span></span></span></span></span></span></span></span></span></td>
+<td>hoch</td>
+</tr>
+<tr>
+<td>Riemann-Integral</td>
+<td>Ober-/Untersummen, Hauptsatz</td>
+<td>mittel</td>
+</tr>
+<tr>
+<td>Integrationstechniken</td>
+<td>Substitution, partielle Integration, Partialbrüche, uneigentliche Integrale</td>
+<td>hoch</td>
+</tr>
+</tbody></table>
+</section><section class="extra" id="lernplan"><h2 class="sec-h">Lernplan</h2><table>
+<thead>
+<tr>
+<th>Zeitraum</th>
+<th>Was</th>
+<th>Aufgaben</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Dezember, mit der Übung</td>
+<td>Stoff der jeweiligen Übung gleich rechnen</td>
+<td>laut Übung</td>
+</tr>
+<tr>
+<td>7.–9.1.</td>
+<td>Stetigkeit, Differenzierbarkeit</td>
+<td>E6.1, E6.2, 129–148</td>
+</tr>
+<tr>
+<td>10.–12.1.</td>
+<td>Taylor, L&#39;Hospital</td>
+<td>180–224</td>
+</tr>
+<tr>
+<td>13.–15.1.</td>
+<td>Integrale</td>
+<td>247–313</td>
+</tr>
+<tr>
+<td>16.1.</td>
+<td><strong>Probetest</strong> (Prüfungsmodus, 3 Aufgaben, 45 min)</td>
+<td>Knopf oben</td>
+</tr>
+<tr>
+<td>17.1.</td>
+<td>Fehlerliste, Checkliste</td>
+<td>–</td>
+</tr>
+</tbody></table>
+</section><section class="extra" id="aufgaben-zum-ueben"><h2 class="sec-h">Aufgaben zum Üben</h2><h3 id="aufgaben-zum-stetigkeit-ergaenzungsbeispiele-zuerst-1">Stetigkeit (Ergänzungsbeispiele zuerst)</h3>
+<ul>
+<li><a href="../analysis/beispiel-E6-1.html">ANA E6.1</a> – Stückweise definierte Funktion stetig machen <em>(Stetigkeit (einseitige Grenzwerte, Parameterbestimmung))</em></li>
+<li><a href="../analysis/beispiel-E6-2.html">ANA E6.2</a> – Rationale Funktion an allen Lücken stetig ergänzen <em>(Stetigkeit (stetige Ergänzbarkeit, Polynomdivision))</em></li>
+<li><a href="../analysis/beispiel-E5-1.html">ANA E5.1</a> – Verschachtelte Wurzeln – Definitionsbereich, Bild, Umkehrfunktion <em>(Reelle Funktionen (Definitionsbereich, Bijektivität, Umkehrfunktion))</em></li>
+<li><a href="../analysis/beispiel-E5-2.html">ANA E5.2</a> – Verschachtelte Wurzeln (fallend) – Bild und Umkehrfunktion <em>(Reelle Funktionen (Definitionsbereich, Bijektivität, Umkehrfunktion))</em></li>
+<li><a href="../analysis/beispiel-129.html">ANA 129</a> – Stetigkeit von f(x) = (x − π/2)·sgn(cos x) <em>(Stetigkeit (Signumfunktion, einseitige Grenzwerte))</em></li>
+<li><a href="../analysis/beispiel-130.html">ANA 130</a> – Stetigkeit von f(x) = (x² − 1)·sgn(sin(πx)) <em>(Stetigkeit (Signumfunktion, einseitige Grenzwerte))</em></li>
+<li><a href="../analysis/beispiel-131.html">ANA 131</a> – Stetigkeit von f(x) = x·sgn(sin x) <em>(Stetigkeit (Signumfunktion, einseitige Grenzwerte))</em></li>
+<li><a href="../analysis/beispiel-132.html">ANA 132</a> – Stetigkeit von f(x) = x·sin((π/3)·sgn(x)) <em>(Stetigkeit (Signumfunktion, Betragsfunktion))</em></li>
+<li><a href="../analysis/beispiel-133.html">ANA 133</a> – sin(1/x) besitzt bei x = 0 keinen Grenzwert <em>(Grenzwerte von Funktionen (Folgenkriterium))</em></li>
+<li><a href="../analysis/beispiel-134.html">ANA 134</a> – Umkehrfunktion von f(x) = (1 − x³)/x³ auf (1, ∞) <em>(Stetigkeit (Umkehrfunktion, Monotonie))</em></li>
+<li><a href="../analysis/beispiel-135.html">ANA 135</a> – Umkehrfunktion von g(x) = (1 + √x)⁷ auf (0, ∞) <em>(Stetigkeit (Umkehrfunktion, Monotonie))</em></li>
+<li><a href="../analysis/beispiel-136.html">ANA 136</a> – Umkehrfunktion von f(x) = (1 − x⁷)/x⁷ auf (1, ∞) <em>(Stetigkeit (Umkehrfunktion, Monotonie))</em></li>
+<li><a href="../analysis/beispiel-137.html">ANA 137</a> – Umkehrfunktion von g(x) = (1 + √x)⁵ auf (0, ∞) <em>(Stetigkeit (Umkehrfunktion, Monotonie))</em></li>
+<li><a href="../analysis/beispiel-138.html">ANA 138</a> – Umkehrfunktion von sinh x = (eˣ − e⁻ˣ)/2 <em>(Stetigkeit (Umkehrfunktion, Areasinus hyperbolicus))</em></li>
+<li><a href="../analysis/beispiel-139.html">ANA 139</a> – Nullstellen von e^(x/2) − 4x + 1 in [0, 1] und [6, 7] <em>(Stetigkeit (Nullstellensatz, Intervallhalbierung))</em></li>
+<li><a href="../analysis/beispiel-140.html">ANA 140</a> – cos x, 1/cos x, cos² x, |cos x|, √|cos x| auf Stetigkeit und Differenzierbarkeit <em>(Stetigkeit und Differenzierbarkeit (Differenzenquotient, einseitige Ableitungen))</em></li>
+<li><a href="../analysis/beispiel-141.html">ANA 141</a> – Aus f(a) &gt; a und f(x) ≠ x folgt f(x) &gt; x auf (0, a) <em>(Stetigkeit (Zwischenwertsatz, Widerspruchsbeweis))</em></li>
+<li><a href="../analysis/beispiel-142.html">ANA 142</a> – Fixpunktsatz für stetige Funktionen f: [a, b] → [a, b] <em>(Stetigkeit (Zwischenwertsatz, Fixpunkt))</em></li>
+</ul>
+<h3 id="aufgaben-zum-differentialrechnung-2">Differentialrechnung</h3>
+<ul>
+<li><a href="../analysis/beispiel-143.html">ANA 143</a> – Ableitung von √(x² − 4x + 4) / √(x² − 5x + 2) <em>(Differentialrechnung (Kettenregel, Quotientenregel, Betrag))</em></li>
+<li><a href="../analysis/beispiel-144.html">ANA 144</a> – Ableitung von arcsin(∛(x² − 2)) <em>(Differentialrechnung (Kettenregel, Arkusfunktionen, Wurzeln))</em></li>
+<li><a href="../analysis/beispiel-145.html">ANA 145</a> – Ableitung von √(x² − 4x + 4) / √(x² − 6x + 3) <em>(Differentialrechnung (Kettenregel, Quotientenregel, Betrag))</em></li>
+<li><a href="../analysis/beispiel-146.html">ANA 146</a> – Ableitung von arccos(⁴√(x² − 2)) <em>(Differentialrechnung (Kettenregel, Arkusfunktionen, Wurzeln))</em></li>
+<li><a href="../analysis/beispiel-147.html">ANA 147</a> – Ableitung von √((x² + 2x + 1)/(x² − 4x + 3)) <em>(Differentialrechnung (Kettenregel, Betrag, einseitige Ableitungen))</em></li>
+<li><a href="../analysis/beispiel-148.html">ANA 148</a> – Ableitung von arctan √((x + 1)/(x − 1)) <em>(Differentialrechnung (Kettenregel, Arkustangens))</em></li>
+<li><a href="../analysis/beispiel-149.html">ANA 149</a> – Ableitung von 1/xⁿ ohne Potenzregel <em>(Differentialrechnung (Definition der Ableitung, Differenzenquotient))</em></li>
+<li><a href="../analysis/beispiel-150.html">ANA 150</a> – x² sin(1/x) ist differenzierbar, aber nicht stetig differenzierbar <em>(Differentialrechnung (Differenzenquotient, stetige Differenzierbarkeit))</em></li>
+<li><a href="../analysis/beispiel-151.html">ANA 151</a> – Ableitung von f(x) = x|x| <em>(Differentialrechnung (Betrag, Differenzenquotient))</em></li>
+<li><a href="../analysis/beispiel-152.html">ANA 152</a> – Das Differenzieren ist eine lineare Abbildung <em>(Differentialrechnung (Linearität der Ableitung))</em></li>
+<li><a href="../analysis/beispiel-153.html">ANA 153</a> – Ableitung der Umkehrfunktion und von arcsin x <em>(Differentialrechnung (Umkehrfunktion, Kettenregel, Arkussinus))</em></li>
+<li><a href="../analysis/beispiel-154.html">ANA 154</a> – Umkehrfunktion von cos auf [0, π] und ihre Ableitung <em>(Differentialrechnung (Umkehrfunktion, Arkuskosinus))</em></li>
+<li><a href="../analysis/beispiel-155.html">ANA 155</a> – Beweis der Quotientenregel aus der Definition <em>(Differentialrechnung (Differenzenquotient, Quotientenregel))</em></li>
+<li><a href="../analysis/beispiel-156.html">ANA 156</a> – arctan √((1 − x)/(1 + x)) + ½ arcsin x = π/4 <em>(Differentialrechnung (Identitäten durch Ableiten, Mittelwertsatz))</em></li>
+<li><a href="../analysis/beispiel-157.html">ANA 157</a> – arcsin x = arctan(x/√(1 − x²)) <em>(Differentialrechnung (Identitäten durch Ableiten, Mittelwertsatz))</em></li>
+<li><a href="../analysis/beispiel-158.html">ANA 158</a> – Logarithmische Ableitung eines Produkts <em>(Differentialrechnung (Produktregel, vollständige Induktion))</em></li>
+<li><a href="../analysis/beispiel-159.html">ANA 159</a> – Monotonie und Umkehrfunktionen von cosh x <em>(Differentialrechnung (Monotonie, Umkehrfunktion, Areakosinus))</em></li>
+<li><a href="../analysis/beispiel-160.html">ANA 160</a> – Parameter t, für den (x² + t)/(x − t) bei x₀ = 1 fällt <em>(Differentialrechnung (Monotonie, Parameter))</em></li>
+<li><a href="../analysis/beispiel-161.html">ANA 161</a> – Kurvendiskussion von sin x − √3 cos x auf [−π, π] <em>(Differentialrechnung (Kurvendiskussion, harmonische Schwingung))</em></li>
+<li><a href="../analysis/beispiel-162.html">ANA 162</a> – Kurvendiskussion von sin x + √3 cos x auf [0, 2π] <em>(Differentialrechnung (Kurvendiskussion, harmonische Schwingung))</em></li>
+<li><a href="../analysis/beispiel-163.html">ANA 163</a> – Kurvendiskussion von sin x − cos x auf [0, 2π] <em>(Differentialrechnung (Kurvendiskussion, harmonische Schwingung))</em></li>
+<li><a href="../analysis/beispiel-164.html">ANA 164</a> – Kurvendiskussion von sin x + cos x auf [−π, π] <em>(Differentialrechnung (Kurvendiskussion, harmonische Schwingung))</em></li>
+<li><a href="../analysis/beispiel-165.html">ANA 165</a> – Kurvendiskussion von sin x + (sin x)² <em>(Differentialrechnung (Kurvendiskussion, trigonometrische Funktion))</em></li>
+<li><a href="../analysis/beispiel-166.html">ANA 166</a> – Kurvendiskussion von cos x + (cos x)² <em>(Differentialrechnung (Kurvendiskussion, trigonometrische Funktion))</em></li>
+<li><a href="../analysis/beispiel-167.html">ANA 167</a> – Kurvendiskussion von x² e^(−x²) <em>(Differentialrechnung (Kurvendiskussion, Exponentialfunktion))</em></li>
+<li><a href="../analysis/beispiel-168.html">ANA 168</a> – Kurvendiskussion der Glockenkurve e^(−x²) <em>(Differentialrechnung (Kurvendiskussion, Exponentialfunktion))</em></li>
+<li><a href="../analysis/beispiel-169.html">ANA 169</a> – Kurvendiskussion von e^(−1/x²) mit f(0) = 0 <em>(Differentialrechnung (Kurvendiskussion, Differenzierbarkeit in 0))</em></li>
+<li><a href="../analysis/beispiel-170.html">ANA 170</a> – Kurvendiskussion von x e^(−x²) <em>(Differentialrechnung (Kurvendiskussion, Exponentialfunktion))</em></li>
+<li><a href="../analysis/beispiel-171.html">ANA 171</a> – Kurvendiskussion von e^(−1/x) <em>(Differentialrechnung (Kurvendiskussion, einseitige Grenzwerte))</em></li>
+<li><a href="../analysis/beispiel-172.html">ANA 172</a> – Monoton fallend und differenzierbar ⇒ f′ ≤ 0 <em>(Differentialrechnung (Monotonie und Ableitung))</em></li>
+<li><a href="../analysis/beispiel-173.html">ANA 173</a> – Streng fallend ⇒ f′ &lt; 0? Gegenbeispiel −x³ <em>(Differentialrechnung (Monotonie und Ableitung, Gegenbeispiel))</em></li>
+<li><a href="../analysis/beispiel-174.html">ANA 174</a> – Monoton wachsend und differenzierbar ⇒ f′ ≥ 0 <em>(Differentialrechnung (Monotonie und Ableitung))</em></li>
+<li><a href="../analysis/beispiel-175.html">ANA 175</a> – Streng wachsend ⇒ f′ &gt; 0? Gegenbeispiel x³ <em>(Differentialrechnung (Monotonie und Ableitung, Gegenbeispiel))</em></li>
+<li><a href="../analysis/beispiel-176.html">ANA 176</a> – Mittelwertsatz für f(x) = x² – Zwischenstelle c <em>(Differentialrechnung (Mittelwertsatz))</em></li>
+<li><a href="../analysis/beispiel-177.html">ANA 177</a> – Höhere Ableitungen von (x + 1)/(x − 1) <em>(Differentialrechnung (höhere Ableitungen, Induktion))</em></li>
+<li><a href="../analysis/beispiel-178.html">ANA 178</a> – Höhere Ableitungen von eˣ sin x <em>(Differentialrechnung (höhere Ableitungen, Induktion))</em></li>
+<li><a href="../analysis/beispiel-179.html">ANA 179</a> – Höhere Ableitungen von e⁻ˣ cos x <em>(Differentialrechnung (höhere Ableitungen, Induktion))</em></li>
+</ul>
+<h3 id="aufgaben-zum-taylor-und-l-39-hospital-3">Taylor und L&#39;Hospital</h3>
+<p>Pflicht: 182 (Taylor mit Fehlerschranke) und 223 (Grenzwert <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>1</mn><mi mathvariant="normal">∞</mi></msup></mrow><annotation encoding="application/x-tex">1^\infty</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">1</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">∞</span></span></span></span></span></span></span></span></span></span></span>).</p>
+<ul>
+<li><a href="../analysis/beispiel-180.html">ANA 180</a> – Taylorreihen von sin und cos um x₀ = 0 <em>(Taylorreihen (Herleitung, Lagrange-Restglied))</em></li>
+<li><a href="../analysis/beispiel-181.html">ANA 181</a> – Taylorformel 2. Ordnung mit Lagrange-Restglied (Rolle) <em>(Taylorformel (Beweis mit dem Satz von Rolle))</em></li>
+<li><a href="../analysis/beispiel-182.html">ANA 182</a> – Taylorapproximation von 8(x + 1)^(3/2), Fehler bei x = 0,5 <em>(Taylorpolynome (Lagrange-Restglied, Fehlerabschätzung))</em></li>
+<li><a href="../analysis/beispiel-183.html">ANA 183</a> – Taylorapproximation von 8(x + 1)^(3/2), Fehler bei x = 0,3 <em>(Taylorpolynome (Lagrange-Restglied, Fehlerabschätzung))</em></li>
+<li><a href="../analysis/beispiel-184.html">ANA 184</a> – Taylorapproximation von 8(x + 1)^(3/2), Fehler bei x = −0,5 <em>(Taylorpolynome (Lagrange-Restglied, Fehlerabschätzung))</em></li>
+<li><a href="../analysis/beispiel-185.html">ANA 185</a> – Grad des Taylorpolynoms von eˣ für Fehler &lt; 10⁻⁹ bei x = 0,1 <em>(Taylorpolynome (Lagrange-Restglied, benötigter Grad))</em></li>
+<li><a href="../analysis/beispiel-186.html">ANA 186</a> – Grad des Taylorpolynoms von eˣ für Fehler &lt; 10⁻¹⁰ bei x = 0,1 <em>(Taylorpolynome (Lagrange-Restglied, benötigter Grad))</em></li>
+<li><a href="../analysis/beispiel-187.html">ANA 187</a> – Potenzreihen von 1/(1−x), 1/(1+x), 1/(1−x²) und Cauchyprodukt <em>(Potenzreihen (geometrische Reihe, Konvergenzradius, Cauchyprodukt))</em></li>
+<li><a href="../analysis/beispiel-188.html">ANA 188</a> – Cauchyprodukt von Sinus- und Kosinusreihe, sin x cos x = sin(2x)/2 <em>(Potenzreihen (Cauchyprodukt, Binomialkoeffizienten))</em></li>
+<li><a href="../analysis/beispiel-189.html">ANA 189</a> – cosh² − sinh² = 1, Hyperbel und Ableitungen von sinh, cosh <em>(Hyperbelfunktionen (Identität, Ableitung))</em></li>
+<li><a href="../analysis/beispiel-190.html">ANA 190</a> – Potenzreihe von cosh(x) um x₀ = 0 <em>(Hyperbelfunktionen (Potenzreihenentwicklung))</em></li>
+<li><a href="../analysis/beispiel-191.html">ANA 191</a> – Potenzreihe von sinh(x) um x₀ = 0 <em>(Hyperbelfunktionen (Potenzreihenentwicklung))</em></li>
+<li><a href="../analysis/beispiel-192.html">ANA 192</a> – Additionstheorem cosh(x + y) = cosh x cosh y + sinh x sinh y <em>(Hyperbelfunktionen (Additionstheorem))</em></li>
+<li><a href="../analysis/beispiel-193.html">ANA 193</a> – Additionstheorem sinh(x + y) = sinh x cosh y + cosh x sinh y <em>(Hyperbelfunktionen (Additionstheorem))</em></li>
+<li><a href="../analysis/beispiel-194.html">ANA 194</a> – Potenzreihe von arcsin(x) um x₀ = 0 <em>(Potenzreihen (Binomialreihe, gliedweise Integration))</em></li>
+<li><a href="../analysis/beispiel-195.html">ANA 195</a> – Potenzreihe von arccos(x) um x₀ = 0 <em>(Potenzreihen (Binomialreihe, gliedweise Integration))</em></li>
+<li><a href="../analysis/beispiel-196.html">ANA 196</a> – Potenzreihe von arctan(x) um x₀ = 0 <em>(Potenzreihen (geometrische Reihe, gliedweise Integration))</em></li>
+<li><a href="../analysis/beispiel-197.html">ANA 197</a> – Potenzreihe von (x² + 1) sin x um x₀ = 0 per Produkt <em>(Potenzreihen (Cauchyprodukt mit einem Polynom))</em></li>
+<li><a href="../analysis/beispiel-198.html">ANA 198</a> – Potenzreihe von (1 − x²) cos x um x₀ = 0 per Produkt <em>(Potenzreihen (Cauchyprodukt mit einem Polynom))</em></li>
+<li><a href="../analysis/beispiel-199.html">ANA 199</a> – Potenzreihe von (1 + 3x − 3x²) cos x um x₀ = 1 per Produkt <em>(Potenzreihen (Entwicklung um x₀ ≠ 0, Cauchyprodukt))</em></li>
+<li><a href="../analysis/beispiel-200.html">ANA 200</a> – Potenzreihe von cosh(x) um x₀ = 1 <em>(Hyperbelfunktionen (Potenzreihe um x₀ ≠ 0))</em></li>
+<li><a href="../analysis/beispiel-201.html">ANA 201</a> – Potenzreihe von sinh(x) um x₀ = 2 <em>(Hyperbelfunktionen (Potenzreihe um x₀ ≠ 0))</em></li>
+<li><a href="../analysis/beispiel-202.html">ANA 202</a> – Potenzreihe von (x² + 1) sin x um x₀ = 3 per Produkt <em>(Potenzreihen (Entwicklung um x₀ ≠ 0, Cauchyprodukt))</em></li>
+<li><a href="../analysis/beispiel-203.html">ANA 203</a> – Potenzreihe von (1 − x²) cos x um x₀ = −1 per Produkt <em>(Potenzreihen (Entwicklung um x₀ ≠ 0, Cauchyprodukt))</em></li>
+<li><a href="../analysis/beispiel-204.html">ANA 204</a> – Potenzreihe von (1 + 3x − 3x²) cos x um x₀ = −3 per Produkt <em>(Potenzreihen (Entwicklung um x₀ ≠ 0, Cauchyprodukt))</em></li>
+<li><a href="../analysis/beispiel-205.html">ANA 205</a> – Potenzreihe von (x² + 1) sin x um x₀ = −3 per Produkt <em>(Potenzreihen (Entwicklung um x₀ ≠ 0, Cauchyprodukt))</em></li>
+<li><a href="../analysis/beispiel-206.html">ANA 206</a> – Taylorreihe von ln(1/(1 − x)) um x₀ = 0 und Konvergenzradius <em>(Taylorreihen (Logarithmus, Konvergenzradius))</em></li>
+<li><a href="../analysis/beispiel-207.html">ANA 207</a> – Taylorreihe von ln(1/(1 − 2x)) um x₀ = 0 und Konvergenzradius <em>(Taylorreihen (Logarithmus, Konvergenzradius))</em></li>
+<li><a href="../analysis/beispiel-208.html">ANA 208</a> – Taylorreihe von (x − 1)² cos x um π/2, T₂ und Restglied <em>(Taylorreihen (Taylorpolynom, Lagrange-Restglied, Fehlerabschätzung))</em></li>
+<li><a href="../analysis/beispiel-209.html">ANA 209</a> – Taylorreihe von 1/(1 − 3x) um x₀ = 7, T₂ und Restglied <em>(Taylorreihen (geometrische Reihe, Lagrange-Restglied, Fehlerabschätzung))</em></li>
+<li><a href="../analysis/beispiel-210.html">ANA 210</a> – Taylorreihe von e^(2x) um x₀ = 3, T₂ und Restglied <em>(Taylorreihen (Exponentialfunktion, Lagrange-Restglied, Fehlerabschätzung))</em></li>
+<li><a href="../analysis/beispiel-211.html">ANA 211</a> – Kostenfunktion – lineare Näherung, Grenzkosten, Stückkosten <em>(Anwendungen der Differentialrechnung (Tangente, Grenzkosten))</em></li>
+<li><a href="../analysis/beispiel-212.html">ANA 212</a> – Monopolist – Gewinnmaximum und optimaler Steuersatz <em>(Anwendungen der Differentialrechnung (Extremwerte, Optimierung))</em></li>
+<li><a href="../analysis/beispiel-213.html">ANA 213</a> – Kontinuierliche Verzinsung – Wachstumsrate und Tangente <em>(Anwendungen der Differentialrechnung (Exponentialfunktion, Wachstum))</em></li>
+<li><a href="../analysis/beispiel-214.html">ANA 214</a> – L&#39;Hospital – Differenz von Brüchen und rationale Funktion <em>(Grenzwerte (Regel von de l&#39;Hospital, Typ ∞ − ∞ und ∞/∞))</em></li>
+<li><a href="../analysis/beispiel-215.html">ANA 215</a> – L&#39;Hospital – (1 − cos x)/x und √(x² − 1)/ln x <em>(Grenzwerte (Regel von de l&#39;Hospital, Typ 0/0))</em></li>
+<li><a href="../analysis/beispiel-216.html">ANA 216</a> – L&#39;Hospital – sin(x)·ln(x) für x → 0+ und 3x⁴/e^(4x) <em>(Grenzwerte (Regel von de l&#39;Hospital, Typ 0·∞ und ∞/∞))</em></li>
+<li><a href="../analysis/beispiel-217.html">ANA 217</a> – L&#39;Hospital – (1 − 2x) tan(πx) und ein uneigentlicher Grenzwert <em>(Grenzwerte (Regel von de l&#39;Hospital, Typ 0·∞ und 0/0))</em></li>
+<li><a href="../analysis/beispiel-218.html">ANA 218</a> – L&#39;Hospital – ln(1 − x)·ln(x) und x·ln(1 + 1/x) <em>(Grenzwerte (Regel von de l&#39;Hospital, Typ 0·∞))</em></li>
+<li><a href="../analysis/beispiel-219.html">ANA 219</a> – L&#39;Hospital – (x² + 4x − 5)/tan(πx) und 1/x − 1/sin x <em>(Grenzwerte (Regel von de l&#39;Hospital, Typ 0/0 und ∞ − ∞))</em></li>
+<li><a href="../analysis/beispiel-220.html">ANA 220</a> – L&#39;Hospital – (1 − 2x) tan(πx) für x → 1/2 <em>(Grenzwerte (Regel von de l&#39;Hospital, Typ 0·∞))</em></li>
+<li><a href="../analysis/beispiel-221.html">ANA 221</a> – L&#39;Hospital – sin(x²)/(x sin x) für x → 0 <em>(Grenzwerte (Regel von de l&#39;Hospital, Typ 0/0))</em></li>
+<li><a href="../analysis/beispiel-222.html">ANA 222</a> – L&#39;Hospital – (π/2) tan(πx/2) − 1/(1 − x) für x → 1− <em>(Grenzwerte (Regel von de l&#39;Hospital, Typ ∞ − ∞))</em></li>
+<li><a href="../analysis/beispiel-223.html">ANA 223</a> – L&#39;Hospital – (sin x / x)^(1/x²) für x → 0 <em>(Grenzwerte (Regel von de l&#39;Hospital, Typ 1^∞))</em></li>
+<li><a href="../analysis/beispiel-224.html">ANA 224</a> – L&#39;Hospital – x^x für x → 0+ <em>(Grenzwerte (Regel von de l&#39;Hospital, Typ 0^0))</em></li>
+</ul>
+<h3 id="aufgaben-zum-riemann-integral-4">Riemann-Integral</h3>
+<ul>
+<li><a href="../analysis/beispiel-225.html">ANA 225</a> – Integralfunktion einer Sprungfunktion (−1 / 1) <em>(Riemann-Integral (Integralfunktion, Stetigkeit, Differenzierbarkeit))</em></li>
+<li><a href="../analysis/beispiel-226.html">ANA 226</a> – Integralfunktion einer Sprungfunktion (−2 / 1) <em>(Riemann-Integral (Integralfunktion, Stetigkeit, Differenzierbarkeit))</em></li>
+<li><a href="../analysis/beispiel-227.html">ANA 227</a> – Integralfunktion von f = −1 bzw. t <em>(Riemann-Integral (Integralfunktion, Stetigkeit, Differenzierbarkeit))</em></li>
+<li><a href="../analysis/beispiel-228.html">ANA 228</a> – Integralfunktion von f = −t² bzw. t² <em>(Riemann-Integral (Integralfunktion, Stetigkeit, Differenzierbarkeit))</em></li>
+<li><a href="../analysis/beispiel-229.html">ANA 229</a> – Integralfunktion von f = −t³+1 bzw. t³−1 <em>(Riemann-Integral (Integralfunktion, Stetigkeit, Differenzierbarkeit))</em></li>
+<li><a href="../analysis/beispiel-230.html">ANA 230</a> – Linearität des Riemann-Integrals <em>(Riemann-Integral (Ober- und Untersummen, Linearität))</em></li>
+<li><a href="../analysis/beispiel-231.html">ANA 231</a> – Additivität und Monotonie des Integrals <em>(Riemann-Integral (Ober- und Untersummen, Additivität))</em></li>
+<li><a href="../analysis/beispiel-232.html">ANA 232</a> – Monotonie, Dreiecksungleichung und sup-Abschätzung <em>(Riemann-Integral (Integralungleichungen))</em></li>
+<li><a href="../analysis/beispiel-233.html">ANA 233</a> – ∫₁² x² dx mit Obersummen <em>(Riemann-Integral (Obersummen, äquidistante Teilung))</em></li>
+<li><a href="../analysis/beispiel-234.html">ANA 234</a> – ∫₂³ x² dx mit Untersummen <em>(Riemann-Integral (Untersummen, äquidistante Teilung))</em></li>
+<li><a href="../analysis/beispiel-235.html">ANA 235</a> – ∫₁² x³ dx mit Untersummen <em>(Riemann-Integral (Untersummen, äquidistante Teilung))</em></li>
+<li><a href="../analysis/beispiel-236.html">ANA 236</a> – Grenzwert von Σ k^a / n^(a+1) als Riemann-Summe <em>(Riemann-Integral (Riemannsche Zwischensummen))</em></li>
+<li><a href="../analysis/beispiel-237.html">ANA 237</a> – Grenzwert von Σ k(n−k) / n³ als Riemann-Summe <em>(Riemann-Integral (Riemannsche Zwischensummen))</em></li>
+<li><a href="../analysis/beispiel-238.html">ANA 238</a> – Grenzwert von Σ √(n²−k²) / n² – Viertelkreis <em>(Riemann-Integral (Riemannsche Zwischensummen))</em></li>
+<li><a href="../analysis/beispiel-239.html">ANA 239</a> – Grenzwert von n·Σ 1/(n²+k²) als Riemann-Summe <em>(Riemann-Integral (Riemannsche Zwischensummen))</em></li>
+<li><a href="../analysis/beispiel-240.html">ANA 240</a> – Grenzwert von Σ √(k(n−k)) / n² als Riemann-Summe <em>(Riemann-Integral (Riemannsche Zwischensummen, Substitution))</em></li>
+<li><a href="../analysis/beispiel-241.html">ANA 241</a> – Logarithmische Integration und ∫ dx/(x ln x) <em>(Integrationstechniken (Substitutionsregel))</em></li>
+<li><a href="../analysis/beispiel-242.html">ANA 242</a> – Logarithmische Integration und ∫ cot x dx <em>(Integrationstechniken (Substitutionsregel))</em></li>
+<li><a href="../analysis/beispiel-243.html">ANA 243</a> – Uneigentliches Integral ∫₁^∞ dx/(x√(x−1)) <em>(Uneigentliche Integrale (Substitution, beidseitig uneigentlich))</em></li>
+<li><a href="../analysis/beispiel-244.html">ANA 244</a> – Rekursion für ∫ (1+x²)^(−n) dx und I₃ <em>(Integrationstechniken (partielle Integration, Rekursionsformel))</em></li>
+<li><a href="../analysis/beispiel-245.html">ANA 245</a> – Mit f ist auch |f| integrierbar <em>(Riemann-Integral (Riemannsches Integrabilitätskriterium))</em></li>
+<li><a href="../analysis/beispiel-246.html">ANA 246</a> – Harmonische Zahlen, ln n und die Folge Hₙ − ln n <em>(Riemann-Integral (Ober- und Untersummen, Abschätzungen))</em></li>
+</ul>
+<h3 id="aufgaben-zum-integrationstechniken-5">Integrationstechniken</h3>
+<ul>
+<li><a href="../analysis/beispiel-247.html">ANA 247</a> – ∫ x·arcsin x dx <em>(Integrationsrechnung (partielle Integration, Substitution))</em></li>
+<li><a href="../analysis/beispiel-248.html">ANA 248</a> – ∫ (4x³+x²+3x+5)/((x−1)²(x²+2x+3)) dx <em>(Integrationsrechnung (Partialbruchzerlegung))</em></li>
+<li><a href="../analysis/beispiel-249.html">ANA 249</a> – ∫ x/(x³+1) dx <em>(Integrationsrechnung (Partialbruchzerlegung))</em></li>
+<li><a href="../analysis/beispiel-250.html">ANA 250</a> – ∫ (x³+x²+7)/(x²+5x+6) dx <em>(Integrationsrechnung (Polynomdivision, Partialbrüche))</em></li>
+<li><a href="../analysis/beispiel-251.html">ANA 251</a> – ∫ (x²+1)/((x−1)²(x+1)²) dx <em>(Integrationsrechnung (Partialbruchzerlegung))</em></li>
+<li><a href="../analysis/beispiel-252.html">ANA 252</a> – ∫ (x³−x²+2)/(x³−3x+2) dx <em>(Integrationsrechnung (Polynomdivision, Partialbrüche))</em></li>
+<li><a href="../analysis/beispiel-253.html">ANA 253</a> – ∫ (x⁶ − 6x + √(12x))/x² dx <em>(Integrationsrechnung (Potenzregel))</em></li>
+<li><a href="../analysis/beispiel-254.html">ANA 254</a> – ∫ x² cos x dx <em>(Integrationsrechnung (zweifache partielle Integration))</em></li>
+<li><a href="../analysis/beispiel-255.html">ANA 255</a> – ∫ dx/(x²+2x+9) <em>(Integrationsrechnung (quadratische Ergänzung, Arcustangens))</em></li>
+<li><a href="../analysis/beispiel-256.html">ANA 256</a> – ∫ dx/(2 sin²x cos²x) <em>(Integrationsrechnung (trigonometrische Umformungen))</em></li>
+<li><a href="../analysis/beispiel-257.html">ANA 257</a> – ∫ eˣ/(e²ˣ − eˣ − 6) dx <em>(Integrationsrechnung (Substitution, Partialbrüche))</em></li>
+<li><a href="../analysis/beispiel-258.html">ANA 258</a> – ∫ arccos x dx <em>(Integrationsrechnung (partielle Integration mit Faktor 1))</em></li>
+<li><a href="../analysis/beispiel-259.html">ANA 259</a> – ∫ x·arctan x dx <em>(Integrationsrechnung (partielle Integration))</em></li>
+<li><a href="../analysis/beispiel-260.html">ANA 260</a> – ∫ (x−3)²/x^(−7/2) dx <em>(Integrationsrechnung (Potenzregel))</em></li>
+<li><a href="../analysis/beispiel-261.html">ANA 261</a> – ∫ x (ln x)² dx <em>(Integrationsrechnung (zweifache partielle Integration))</em></li>
+<li><a href="../analysis/beispiel-262.html">ANA 262</a> – ∫ sin x (1 + 2 cos x)⁴ dx <em>(Integrationsrechnung (Substitution))</em></li>
+<li><a href="../analysis/beispiel-263.html">ANA 263</a> – ∫ √(x+1)/x dx <em>(Integrationsrechnung (Wurzelsubstitution, Partialbrüche))</em></li>
+<li><a href="../analysis/beispiel-264.html">ANA 264</a> – ∫ (x²+1) e^(−2x) dx <em>(Integrationsrechnung (zweifache partielle Integration))</em></li>
+<li><a href="../analysis/beispiel-265.html">ANA 265</a> – ∫ (x²+1)/(x³+x²−x−1) dx <em>(Integrationsrechnung (Partialbruchzerlegung))</em></li>
+<li><a href="../analysis/beispiel-266.html">ANA 266</a> – ∫ (x²+3)/(2x²+7) dx <em>(Integrationsrechnung (Polynomdivision, Arcustangens))</em></li>
+<li><a href="../analysis/beispiel-267.html">ANA 267</a> – ∫ (eˣ − 1)/(e²ˣ + 1) dx <em>(Integrationsrechnung (Substitution, Partialbrüche))</em></li>
+<li><a href="../analysis/beispiel-268.html">ANA 268</a> – ∫ √(1+7x²) dx <em>(Integrationsrechnung (hyperbolische Substitution))</em></li>
+<li><a href="../analysis/beispiel-269.html">ANA 269</a> – ∫ dx/((1+x)√x) <em>(Integrationsrechnung (Wurzelsubstitution))</em></li>
+<li><a href="../analysis/beispiel-270.html">ANA 270</a> – ∫ dx/sin x <em>(Integrationsrechnung (Substitution, Weierstraß-Substitution))</em></li>
+<li><a href="../analysis/beispiel-271.html">ANA 271</a> – ∫₁² geschachtelte Wurzeln hoch 5 <em>(Integrationsrechnung (Potenzregel, Wurzeln als Potenzen))</em></li>
+<li><a href="../analysis/beispiel-272.html">ANA 272</a> – ∫₀^{2π/3} (sin² x + x/√(1+x²)) dx <em>(Integrationsrechnung (Doppelwinkelformel, Substitution))</em></li>
+<li><a href="../analysis/beispiel-273.html">ANA 273</a> – ∫₀¹ x arccos x dx <em>(Integrationsrechnung (partielle Integration, trig. Substitution))</em></li>
+<li><a href="../analysis/beispiel-274.html">ANA 274</a> – ∫₀^{π/2} x² cos² x dx <em>(Integrationsrechnung (Halbwinkelformel, zweifache partielle Integration))</em></li>
+<li><a href="../analysis/beispiel-275.html">ANA 275</a> – ∫₁² (1/x − x/(1+x²)) dx <em>(Integrationsrechnung (logarithmische Integration))</em></li>
+<li><a href="../analysis/beispiel-276.html">ANA 276</a> – ∫₀^{π/2} cos² x dx <em>(Integrationsrechnung (Halbwinkelformel, Symmetrie))</em></li>
+<li><a href="../analysis/beispiel-277.html">ANA 277</a> – ∫₀^{π/4} tan² x dx <em>(Integrationsrechnung (trigonometrische Umformung))</em></li>
+<li><a href="../analysis/beispiel-278.html">ANA 278</a> – ∫₁^e dx/(x√(ln x)) <em>(Integrationsrechnung (Substitution, uneigentliches Integral 2. Art))</em></li>
+<li><a href="../analysis/beispiel-279.html">ANA 279</a> – ∫₋₁¹ x²√(1−x²) dx <em>(Integrationsrechnung (trigonometrische Substitution))</em></li>
+<li><a href="../analysis/beispiel-280.html">ANA 280</a> – ∫₀¹ x dx/√(1+x²) <em>(Integrationsrechnung (Substitution))</em></li>
+<li><a href="../analysis/beispiel-281.html">ANA 281</a> – ∫₀^∞ x e^{−x} dx <em>(Uneigentliche Integrale (1. Art, partielle Integration))</em></li>
+<li><a href="../analysis/beispiel-282.html">ANA 282</a> – ∫₀^∞ x e^{−x²} dx <em>(Uneigentliche Integrale (1. Art, Substitution))</em></li>
+<li><a href="../analysis/beispiel-283.html">ANA 283</a> – ∫₁^∞ ln(1 + 1/x) dx <em>(Uneigentliche Integrale (Divergenz, Vergleichskriterium))</em></li>
+<li><a href="../analysis/beispiel-284.html">ANA 284</a> – ∫₁^∞ dx/(x²√(1+x²)) <em>(Uneigentliche Integrale (1. Art, Substitution x = 1/t))</em></li>
+<li><a href="../analysis/beispiel-285.html">ANA 285</a> – ∫₁^∞ dx/(√x (1+x)) <em>(Uneigentliche Integrale (1. Art, Substitution u = √x))</em></li>
+<li><a href="../analysis/beispiel-286.html">ANA 286</a> – ∫₀¹ dx/(√x (1+x)) <em>(Uneigentliche Integrale (2. Art, Substitution u = √x))</em></li>
+<li><a href="../analysis/beispiel-287.html">ANA 287</a> – ∫₀^∞ ln(1 + 1/x) dx (1. und 2. Art) <em>(Uneigentliche Integrale (1. und 2. Art, Zerlegung))</em></li>
+<li><a href="../analysis/beispiel-288.html">ANA 288</a> – Konvergenz von ∫₀^∞ |sin x|/x^{3/2} dx <em>(Uneigentliche Integrale (Konvergenz, Majorantenkriterium))</em></li>
+<li><a href="../analysis/beispiel-289.html">ANA 289</a> – Konvergenz von ∫₁^∞ |cos x|/x² dx <em>(Uneigentliche Integrale (Konvergenz, Majorantenkriterium))</em></li>
+<li><a href="../analysis/beispiel-290.html">ANA 290</a> – Konvergenz von ∫₀^∞ |sin x|/x² dx <em>(Uneigentliche Integrale (Divergenz, Minorantenkriterium))</em></li>
+<li><a href="../analysis/beispiel-291.html">ANA 291</a> – Konvergenz von ∫₁^∞ (ln x)/x dx <em>(Uneigentliche Integrale (Divergenz, Stammfunktion))</em></li>
+<li><a href="../analysis/beispiel-292.html">ANA 292</a> – Konvergenz von ∫₁^∞ (ln x)/x² dx <em>(Uneigentliche Integrale (Konvergenz, partielle Integration))</em></li>
+<li><a href="../analysis/beispiel-293.html">ANA 293</a> – Konvergenz von ∫₀^∞ x/e^{x³} dx <em>(Uneigentliche Integrale (Konvergenz, Majorantenkriterium))</em></li>
+<li><a href="../analysis/beispiel-294.html">ANA 294</a> – Konvergenz von ∫₀^∞ (x+3)/(2x²+3x+2) dx <em>(Uneigentliche Integrale (Divergenz, Minorantenkriterium))</em></li>
+<li><a href="../analysis/beispiel-295.html">ANA 295</a> – Konvergenz von ∫₀^∞ xˣ/e^{x²} dx <em>(Uneigentliche Integrale (Konvergenz, Majorante e^{−x}))</em></li>
+<li><a href="../analysis/beispiel-296.html">ANA 296</a> – Konvergenz von ∫₀^∞ (2x−1)/(3x³+2x²+3x+5) dx <em>(Uneigentliche Integrale (Majorantenkriterium, rationale Funktion))</em></li>
+<li><a href="../analysis/beispiel-297.html">ANA 297</a> – Konvergenz von ∫₀^∞ sin(x)/x dx (Dirichlet-Integral) <em>(Uneigentliche Integrale (partielle Integration, bedingte Konvergenz))</em></li>
+<li><a href="../analysis/beispiel-298.html">ANA 298</a> – ∫₀¹ (e^(−x²) − 1 + x²)/x⁴ dx näherungsweise per Taylorreihe <em>(Integralrechnung (Taylorreihe, gliedweise Integration, Leibniz-Fehler))</em></li>
+<li><a href="../analysis/beispiel-299.html">ANA 299</a> – ∫₀¹ sin(u²)/u du näherungsweise per Taylorreihe <em>(Integralrechnung (Taylorreihe, gliedweise Integration, Leibniz-Fehler))</em></li>
+<li><a href="../analysis/beispiel-300.html">ANA 300</a> – ∫₀¹ (cos(t²) − 1)/t² dt näherungsweise per Taylorreihe <em>(Integralrechnung (Taylorreihe, gliedweise Integration, Leibniz-Fehler))</em></li>
+<li><a href="../analysis/beispiel-301.html">ANA 301</a> – ∫₀^{1/2} ln(1/(1 − x³)) dx näherungsweise per Taylorreihe <em>(Integralrechnung (Logarithmusreihe, Restgliedabschätzung geometrisch))</em></li>
+<li><a href="../analysis/beispiel-302.html">ANA 302</a> – Reihe Σ 1/(n(ln²n − ln n − 6)) mit Integralkriterium <em>(Reihen (Integralkriterium, Substitution t = ln x))</em></li>
+<li><a href="../analysis/beispiel-303.html">ANA 303</a> – Reihe Σ e^(−√n)/√n mit Integralkriterium <em>(Reihen (Integralkriterium, Substitution))</em></li>
+<li><a href="../analysis/beispiel-304.html">ANA 304</a> – Reihe Σ 1/(n lnᵅ n) mit Integralkriterium <em>(Reihen (Integralkriterium, Fallunterscheidung im Parameter))</em></li>
+<li><a href="../analysis/beispiel-305.html">ANA 305</a> – Reihe Σ 1/((1+n²) arctan n) mit Integralkriterium <em>(Reihen (Integralkriterium, logarithmische Ableitung))</em></li>
+<li><a href="../analysis/beispiel-306.html">ANA 306</a> – Reihe Σ 1/(n ln n lnᵅ(ln n)) mit Integralkriterium <em>(Reihen (Integralkriterium, iterierte Logarithmen))</em></li>
+<li><a href="../analysis/beispiel-307.html">ANA 307</a> – Reihe Σ 1/(n ln n ln(ln n) ln⁵(ln(ln n))) ab n = 10 <em>(Reihen (Integralkriterium, dreifach iterierter Logarithmus))</em></li>
+<li><a href="../analysis/beispiel-308.html">ANA 308</a> – Reihe Σ n·e^(−n) mit Integralkriterium <em>(Reihen (Integralkriterium, partielle Integration))</em></li>
+<li><a href="../analysis/beispiel-309.html">ANA 309</a> – Reihe Σ n·e^(−n²) mit Integralkriterium <em>(Reihen (Integralkriterium, Substitution))</em></li>
+<li><a href="../analysis/beispiel-310.html">ANA 310</a> – Reihe Σ ln³(ln n)/(n ln n) mit Integralkriterium <em>(Reihen (Integralkriterium, Divergenz, Monotonie nachweisen))</em></li>
+<li><a href="../analysis/beispiel-311.html">ANA 311</a> – Reihe Σ n/√((1+n²)³) mit Integralkriterium <em>(Reihen (Integralkriterium, Substitution))</em></li>
+<li><a href="../analysis/beispiel-312.html">ANA 312</a> – Reihe Σ ln(1 + 1/n) mit Integralkriterium <em>(Reihen (Integralkriterium, Divergenz, Teleskopsumme))</em></li>
+<li><a href="../analysis/beispiel-313.html">ANA 313</a> – Reihe Σ 1/(n²√(1+n²)) mit Integralkriterium <em>(Reihen (Integralkriterium, Stammfunktion mit Wurzel))</em></li>
+</ul>
+</section><section class="extra" id="checkliste"><h2 class="sec-h">Checkliste</h2><ul>
+<li>Ich bestimme Parameter so, dass eine abschnittsweise Funktion stetig bzw. differenzierbar ist.</li>
+<li>Ich prüfe Differenzierbarkeit an Knickstellen über den Differenzenquotienten.</li>
+<li>Ich führe eine Kurvendiskussion durch (Definitionsbereich, Nullstellen, Extrema, Wendepunkte, Asymptoten).</li>
+<li>Ich berechne Taylorpolynome und schätze das Lagrange-Restglied ab.</li>
+<li>Ich forme Grenzwerte auf die Formen <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mi mathvariant="normal">/</mi><mn>0</mn></mrow><annotation encoding="application/x-tex">0/0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0/0</span></span></span></span> bzw. <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∞</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty/\infty</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∞/∞</span></span></span></span> um und wende L&#39;Hospital an.</li>
+<li>Ich wähle bei Integralen zwischen Substitution, partieller Integration und Partialbruchzerlegung.</li>
+<li>Ich untersuche uneigentliche Integrale auf Konvergenz.</li>
+</ul>
+</section><section class="extra" id="typische-fehler"><h2 class="sec-h">Typische Fehler</h2><div class="box box-achtung"><div class="box-title">Häufige Punktverluste</div><div class="box-body"><ul>
+<li>L&#39;Hospital ohne Prüfung der Voraussetzung (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mi mathvariant="normal">/</mi><mn>0</mn></mrow><annotation encoding="application/x-tex">0/0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0/0</span></span></span></span> oder <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∞</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty/\infty</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∞/∞</span></span></span></span>) angewendet.</li>
+<li>Bei der Substitution die Grenzen nicht mittransformiert.</li>
+<li>Stammfunktion ohne Betrag: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>x</mi><mtext> </mtext><mi>d</mi><mi>x</mi><mo>=</mo><mi>ln</mi><mo>⁡</mo><mi mathvariant="normal">∣</mi><mi>x</mi><mi mathvariant="normal">∣</mi><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\int 1/x\,dx = \ln|x| + C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1111em;vertical-align:-0.3061em;"></span><span class="mop op-symbol small-op" style="margin-right:0.19445em;position:relative;top:-0.0006em;">∫</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1/</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">d</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">∣</span><span class="mord mathnormal">x</span><span class="mord">∣</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span></span></span></span>.</li>
+<li>Restglied: die Stelle <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi></mrow><annotation encoding="application/x-tex">\xi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.04601em;">ξ</span></span></span></span> nicht ungünstigst abgeschätzt.</li>
+<li>Stetigkeit nur aus einer Richtung geprüft.</li>
+</ul>
+</div></div>
+</section><section class="extra" id="am-tag-davor-und-im-test"><h2 class="sec-h">Am Tag davor und im Test</h2><ul>
+<li>Ableitungs- und Integraltabelle einmal auswendig aufschreiben.</li>
+<li><strong>Im Test:</strong> zuerst die Routineaufgabe (Integral oder Taylor), zuletzt Wahr/Falsch. Jede Behauptung begründen.</li>
+</ul>
+</section></article></div>
+<aside class="ex-rail"><nav class="toc"><div class="rail-title">Auf dieser Seite</div><ol><li><a href="#ueberblick">Überblick</a></li><li><a href="#stoff-und-gewichtung">Stoff und Gewichtung</a></li><li><a href="#lernplan">Lernplan</a></li><li><a href="#aufgaben-zum-ueben">Aufgaben zum Üben</a></li><li><a href="#checkliste">Checkliste</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#am-tag-davor-und-im-test">Am Tag davor und im Test</a></li></ol></nav>
+<div class="rail-box"><div class="rail-title">Weitere Anleitungen ANA</div><ol class="guide-list"><li><a href="analysis-test1.html">ANA – Test 1 (Rückblick und Wiederholung)</a></li><li><a href="analysis-pruefung.html">ANA – Prüfung (Vorlesung)</a></li></ol></div></aside></div></main>
+<footer class="sitefoot"><div class="sitefoot-inner"><span><b>Rechenweg</b> – selbst gerechnete Lösungsvorschläge zu den Übungsaufgaben WS 2026/27. Ohne Gewähr.</span><span class="keys"><kbd>/</kbd> Suche · <kbd>←</kbd><kbd>→</kbd> blättern · <kbd>L</kbd> Lösung · <kbd>S</kbd> Schritt · <kbd>V</kbd> verstanden</span></div></footer>
+<div class="search" id="search" hidden><div class="search-backdrop" data-close-search></div>
+<div class="search-panel" role="dialog"><div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search-input" type="search" placeholder="Nummer („171“, „ana 63“) oder Stichwort („Dijkstra“, „Induktion“) …" autocomplete="off"><kbd data-close-search>Esc</kbd></div>
+<ol class="search-results" id="search-results"></ol><div class="search-hint">↑ ↓ auswählen · Enter öffnen · Esc schließen</div></div></div>
+<script src="../assets/index.js?v=6ae4f5f5"></script><script src="../assets/app.js?v=6ae4f5f5"></script>
+</body></html>

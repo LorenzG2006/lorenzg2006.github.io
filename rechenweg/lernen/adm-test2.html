@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernanleitung: ADM – Test 2 · Rechenweg</title>
+<script>try{var d=document.documentElement,t=localStorage.getItem('rw-theme'),y=localStorage.getItem('rw-style'),q=/[?&]style=([a-z]+)/.exec(location.search);if(q)y=q[1]==='modern'?null:q[1];if(t)d.dataset.theme=t;if(y)d.dataset.style=y;if(localStorage.getItem('rw-hide')==='1')d.classList.add('hide-solutions')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/katex/katex.min.css"><link rel="stylesheet" href="../assets/style.css?v=6ae4f5f5">
+<style>html.rw-locked body>*:not(#rw-gate){display:none!important}</style>
+</head><body class="page-guide" style="--accent:#4f46e5" data-up="../" data-lang="de">
+<script>/* Rechenweg – Zugangssperre per Passwort (clientseitig; echter Schutz online: Cloudflare Access).
+   Gespeichert wird nur der SHA-256-Hash, nie das Passwort. Wird als Inline-Skript direkt nach <body> eingesetzt. */
+(function () {
+  var H = '6d834025ae8bc0ab5beaf2b1a6257139224e51d5e8e8109d544aa450e8515bfd';
+  var d = document.documentElement;
+  function ok() { try { return localStorage.getItem('rw-auth') === H || sessionStorage.getItem('rw-auth') === H; } catch (e) { return false; } }
+  if (ok()) return;
+  d.classList.add('rw-locked');
+  // kompaktes SHA-256 (für Kontexte ohne crypto.subtle, z. B. manche file://-Aufrufe)
+  function sha256(s) {
+    function r(n, x) { return (x >>> n) | (x << (32 - n)); }
+    var K = [], Hs = [], p = 2, i, j;
+    for (var c = 0; c < 64; p++) { var isP = true; for (j = 2; j * j <= p; j++) if (p % j === 0) { isP = false; break; } if (isP) { if (c < 8) Hs[c] = (Math.pow(p, 1 / 2) * 4294967296) | 0; K[c++] = (Math.pow(p, 1 / 3) * 4294967296) | 0; } }
+    var b = unescape(encodeURIComponent(s)), w = [], l = b.length * 8;
+    for (i = 0; i < b.length; i++) w[i >> 2] |= b.charCodeAt(i) << ((3 - i) % 4) * 8;
+    w[l >> 5] |= 0x80 << (24 - l % 32); w[((l + 64 >> 9) << 4) + 15] = l;
+    for (j = 0; j < w.length; j += 16) {
+      var a = Hs.slice(0), W = [];
+      for (i = 0; i < 64; i++) {
+        if (i < 16) W[i] = w[i + j] | 0;
+        else W[i] = (r(17, W[i - 2]) ^ r(19, W[i - 2]) ^ (W[i - 2] >>> 10)) + W[i - 7] + (r(7, W[i - 15]) ^ r(18, W[i - 15]) ^ (W[i - 15] >>> 3)) + W[i - 16] | 0;
+        var t1 = a[7] + (r(6, a[4]) ^ r(11, a[4]) ^ r(25, a[4])) + ((a[4] & a[5]) ^ (~a[4] & a[6])) + K[i] + W[i];
+        var t2 = (r(2, a[0]) ^ r(13, a[0]) ^ r(22, a[0])) + ((a[0] & a[1]) ^ (a[0] & a[2]) ^ (a[1] & a[2]));
+        a = [(t1 + t2) | 0].concat(a); a[4] = (a[4] + t1) | 0; a.pop();
+      }
+      for (i = 0; i < 8; i++) Hs[i] = (Hs[i] + a[i]) | 0;
+    }
+    return Hs.map(function (x) { return ('00000000' + (x >>> 0).toString(16)).slice(-8); }).join('');
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    var g = document.createElement('div'); g.id = 'rw-gate';
+    g.innerHTML = '<form class="rw-gate-box"><div class="rw-gate-logo">R</div><h1>Rechenweg</h1><p>Passwort eingeben</p>' +
+      '<input type="password" id="rw-pw" autocomplete="current-password" placeholder="Passwort" autofocus>' +
+      '<button type="submit">Öffnen</button><p class="rw-gate-err" hidden>Falsches Passwort.</p></form>';
+    document.body.appendChild(g);
+    var pw = document.getElementById('rw-pw'), err = g.querySelector('.rw-gate-err');
+    // Groß-/Kleinschreibung und Leerzeichen egal; öffnet sofort, sobald das Passwort stimmt
+    function check() { if (sha256(pw.value.trim().toUpperCase()) !== H) return false; try { localStorage.setItem('rw-auth', H); } catch (x) { } d.classList.remove('rw-locked'); g.remove(); return true; }
+    pw.addEventListener('input', function () { err.hidden = true; check(); });
+    g.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); if (!check()) { err.hidden = false; pw.select(); } });
+    setTimeout(function () { var i = document.getElementById('rw-pw'); if (i) i.focus(); }, 50);
+  });
+})();
+</script>
+<a class="skip" href="#main">Skip</a>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8 23 L13 17 L17 20 L24 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="9" r="2.4" fill="#fff"/></svg><span class="brand-text"><b>Rechenweg</b><small>WS 2026/27</small></span></a>
+<nav class="topnav"><div class="menuwrap"><button class="topnav-link active" type="button" data-menu="faecher" style="--c:#4f46e5">ADM ▾</button><div class="menu menu-left" id="menu-faecher" hidden><div class="menu-title">Fächer</div><a href="../adm/index.html" class="on"><b><span class="course-badge" style="--c:#4f46e5">ADM</span> Algebra und Diskrete Mathematik für Informatik und Wirtschaftsinformatik</b></a><a href="../analysis/index.html"><b><span class="course-badge" style="--c:#0d9488">ANA</span> Analysis für Informatik und Wirtschaftsinformatik</b></a><a href="../gds/index.html"><b><span class="course-badge" style="--c:#c2410c">GDS</span> Grundzüge digitaler Systeme</b></a><a href="../ep1/index.html"><b><span class="course-badge" style="--c:#b45309">EP1</span> Einführung in die Programmierung 1</b></a><a href="../ori/index.html"><b><span class="course-badge" style="--c:#475569">ORI</span> Orientierung Informatik und Wirtschaftsinformatik</b></a><a href="../eima/index.html"><b><span class="course-badge" style="--c:#7c3aed">EIMA</span> Einführung in das mathematische Arbeiten</b></a></div></div><div class="menuwrap"><button class="topnav-link" type="button" data-menu="lernen">Lernen ▾</button><div class="menu menu-left" id="menu-lernen" hidden><div class="menu-title">Lernen</div><a href="../lernen.html"><b>Lernanleitungen</b><small>Tests, Prüfungen, Quizze</small></a><a href="../lernapp/index.html"><b>Lern-App „Beweis und Bit“</b><small>Stoff, Quiz, Werkzeuge</small></a><a href="../karten.html"><b>Karteikarten</b><small>Sätze und Definitionen</small></a><a href="../pruefung.html"><b>Prüfung</b><small>Zufallsbeispiele mit Timer</small></a></div></div><a class="topnav-link" href="../termine.html">Termine</a></nav>
+<button class="searchbtn" type="button" data-open-search aria-label="Beispiel suchen …"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Beispiel suchen …</span><kbd>/</kbd></button>
+<div class="menuwrap"><button class="iconbtn" type="button" data-menu="style" aria-label="Darstellung" title="Darstellung"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg></button>
+<div class="menu" id="menu-style" hidden><div class="menu-title">Darstellung</div>
+<button type="button" data-set-style="modern"><b>Modern</b><small>klar, ruhig</small></button>
+<button type="button" data-set-style="lexikon"><b>Lexikon</b><small>Serifen, Steckbrief, wie ein Nachschlagewerk</small></button>
+<button type="button" data-set-style="tafel"><b>Tafel</b><small>Kreide auf Grün – zum Präsentieren</small></button>
+<div class="menu-sep"></div><button type="button" data-theme-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg> Hell/Dunkel</button></div></div>
+
+</div></header>
+<main id="main"><div class="wrap ex-wrap"><div class="ex-main">
+<nav class="crumbs"><a href="../index.html">Start</a><span>›</span><a href="../lernen.html">Lernanleitungen</a><span>›</span><a href="../adm/index.html">ADM</a><span>›</span><span>ADM – Test 2</span></nav>
+<div class="printhead">Rechenweg · Lernanleitung · Algebra und Diskrete Mathematik für Informatik und Wirtschaftsinformatik</div>
+<header class="ex-head"><div class="ex-kicker"><span class="course-badge">ADM</span><span>Lernanleitung · Test</span></div>
+<h1>ADM – Test 2</h1>
+<div class="ex-actions"><a class="btn primary" href="../pruefung.html?kurs=adm&amp;kap=9,10,11,12,13&amp;n=4&amp;min=45"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg> Probetest starten</a><a class="btn" href="../adm/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg> Zum Kurs</a><button class="btn" type="button" onclick="window.print()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg> Drucken / PDF</button></div></header>
+<table class="org-table guide-facts"><tr><th>Art</th><td>Test</td></tr><tr><th>Termin</th><td>Mi 27.1.2027 <span class="cd-inline" data-countdown="2027-01-27T00:00"></span></td></tr><tr><th>Dauer</th><td>45 min</td></tr><tr><th>Punkte</th><td>zählt bis zu 9 der 12 Übungspunkte (besserer der beiden Tests)</td></tr><tr><th>Stoff</th><td>Übungen 7–10 und Grundlagen – Differenzengleichungen, Graphentheorie, algebraische Strukturen, lineare Algebra</td></tr></table>
+<article class="ex-article guide"><section class="extra" id="ueberblick"><h2 class="sec-h">Überblick</h2><p>Der zweite ADM-Test findet in der <strong>11. Übungseinheit</strong> statt: <strong>Mi 27.01.2027</strong> (Mittwochsgruppe; Montagsgruppen Mo 25.01.). Er dauert 45 Minuten, Hilfsmittel sind keine erlaubt. Stoff sind die Übungen 7–10 und Grundlagen, die vorausgesetzt werden, also Kongruenzen, Induktion und Relationen. Von beiden Tests zählt der bessere. Wer in Test 1 schwach war, kann sich hier verbessern.</p>
+<div class="box box-merke"><div class="box-title">Die drei wichtigsten Punkte</div><div class="box-body"><ol>
+<li><strong>Lineare Differenzengleichungen</strong> lösen (homogen und inhomogen, Ansatz) ist ein reines Rechenverfahren, das sichere Punkte bringt.</li>
+<li><strong>Graphenalgorithmen</strong> (Kruskal/Prim, Dijkstra) als Tabelle durchführen, jeder Schritt muss nachvollziehbar sein.</li>
+<li><strong>Lineare Algebra</strong>: Gauß mit Parameter (Fallunterscheidung nach dem Rang) und Eigenwerte üben, das kommt erfahrungsgemäß sicher.</li>
+</ol>
+</div></div>
+</section><section class="extra" id="stoff-und-gewichtung"><h2 class="sec-h">Stoff und Gewichtung</h2><p>Die Einschätzung stammt aus den Abschnitten „Typische Aufgaben“ im ADM-Kompendium, dem Übungsplan und den alten Tests aus 2022 (siehe unten).</p>
+<table>
+<thead>
+<tr>
+<th>Thema</th>
+<th>typische Aufgabe</th>
+<th>Priorität</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Differenzengleichungen</td>
+<td>homogen 2. Ordnung mit Anfangswerten; inhomogen mit konstantem, polynomialem, exponentiellem oder trigonometrischem Störglied; Resonanzfall</td>
+<td>hoch</td>
+</tr>
+<tr>
+<td>Rekursion aus Zählproblem</td>
+<td>Rekursion aufstellen und lösen (Wörter ohne „11“, Treppen)</td>
+<td>mittel</td>
+</tr>
+<tr>
+<td>Graphentheorie</td>
+<td>Gradfolgen, Zusammenhang, Euler/Hamilton, Kruskal/Prim, Dijkstra, Bäume</td>
+<td>hoch</td>
+</tr>
+<tr>
+<td>Gruppen, Permutationen</td>
+<td>Zyklen, Signum, Untergruppen, Ordnungen, Homomorphismus und Kern</td>
+<td>mittel</td>
+</tr>
+<tr>
+<td>Ringe, Körper, Polynome</td>
+<td>Nullteiler, Einheiten in <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="double-struck">Z</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">\Z_m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathbb">Z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, Polynomdivision über <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="double-struck">Z</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">\Z_p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.975em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathbb">Z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span>, Irreduzibilität</td>
+<td>mittel</td>
+</tr>
+<tr>
+<td>Lineare Algebra</td>
+<td>Unterraum, lineare Unabhängigkeit, Basis, LGS mit Parameter, Inverse, Determinante, Eigenwerte</td>
+<td>hoch</td>
+</tr>
+</tbody></table>
+</section><section class="extra" id="alte-tests"><h2 class="sec-h">Alte Tests</h2><p>Der 2. Test 2022S (Mai 2022) ist vollständig gerechnet und trifft den Algebra- und Lineare-Algebra-Teil deines 2. Tests: Ringe und Körper, lineare Unabhängigkeit ohne Determinante, Unterräume, Bild und Kern. Die Angaben sind nachträgliche Mitschriften. Den 2. Test 2022W (Inklusion–Exklusion, Dijkstra, Normalteiler) findest du in der Anleitung zu Test 1, weil sein Stoff jetzt früher drankommt.</p>
+<p><a href="../pruefung.html?kurs=adm&min=45&n=3&nr=T2-2022S1.1,T2-2022S1.2,T2-2022S1.3,T2-2022S2.1,T2-2022S2.2,T2-2022S2.3,T2-2022S3.1,T2-2022S3.2,T2-2022S3.3,T2-2022S4.1,T2-2022S4.2,T2-2022S4.3,T2-2022S5.1,T2-2022S5.2,T2-2022S5.3,T2-2022WC1.1,T2-2022WC1.2,T2-2022WC1.3,T2-2022WC2.1,T2-2022WC2.3">Probetest aus allen Aufgaben der alten 2. Tests (3 Aufgaben, 45 min)</a></p>
+<ul>
+<li><a href="../adm/beispiel-T2-2022S1-1.html">ADM T2-2022S1.1</a> – Test 2 2022S, Gruppe 1, Aufgabe 1: Nullteilerfreiheit, K × K kein Körper <em>(Körper (Nullteilerfreiheit, Produktring))</em></li>
+<li><a href="../adm/beispiel-T2-2022S1-2.html">ADM T2-2022S1.2</a> – Test 2 2022S, Gruppe 1, Aufgabe 2: drei Vektoren im ℝ⁴ linear unabhängig <em>(Lineare Algebra (lineare Unabhängigkeit))</em></li>
+<li><a href="../adm/beispiel-T2-2022S1-3.html">ADM T2-2022S1.3</a> – Test 2 2022S, Gruppe 1, Aufgabe 3: Summe von Unterräumen und ihre Basis <em>(Lineare Algebra (Summe von Unterräumen, Basis))</em></li>
+<li><a href="../adm/beispiel-T2-2022S2-1.html">ADM T2-2022S2.1</a> – Test 2 2022S, Gruppe 2, Aufgabe 1: Vorzeichenregeln im Ring <em>(Ringe (Rechenregeln mit additiven Inversen))</em></li>
+<li><a href="../adm/beispiel-T2-2022S2-2.html">ADM T2-2022S2.2</a> – Test 2 2022S, Gruppe 2, Aufgabe 2: Vereinigung von Unterräumen <em>(Lineare Algebra (Untervektorräume, Vereinigung))</em></li>
+<li><a href="../adm/beispiel-T2-2022S2-3.html">ADM T2-2022S2.3</a> – Test 2 2022S, Gruppe 2, Aufgabe 3: Bild, Kern und Rangformel <em>(Lineare Abbildungen (Bild, Kern, Rang))</em></li>
+<li><a href="../adm/beispiel-T2-2022S3-1.html">ADM T2-2022S3.1</a> – Test 2 2022S, Gruppe 3, Aufgabe 1: Binomische Formel und r² = r <em>(Ringe (Distributivität, Boolesche Ringe))</em></li>
+<li><a href="../adm/beispiel-T2-2022S3-2.html">ADM T2-2022S3.2</a> – Test 2 2022S, Gruppe 3, Aufgabe 2: Basis des ℝ³ ohne Determinante <em>(Lineare Algebra (Basis, lineare Unabhängigkeit))</em></li>
+<li><a href="../adm/beispiel-T2-2022S3-3.html">ADM T2-2022S3.3</a> – Test 2 2022S, Gruppe 3, Aufgabe 3: unendliche Basis? dim U = dim V? <em>(Lineare Algebra (Basis, Dimension))</em></li>
+<li><a href="../adm/beispiel-T2-2022S4-1.html">ADM T2-2022S4.1</a> – Test 2 2022S, Gruppe 4, Aufgabe 1: lineare Unabhängigkeit ohne Determinante <em>(Lineare Algebra (lineare Unabhängigkeit))</em></li>
+<li><a href="../adm/beispiel-T2-2022S4-2.html">ADM T2-2022S4.2</a> – Test 2 2022S, Gruppe 4, Aufgabe 2: ℚ(√2) ist ein Körper <em>(Körper (Teilkörper, multiplikatives Inverses))</em></li>
+<li><a href="../adm/beispiel-T2-2022S4-3.html">ADM T2-2022S4.3</a> – Test 2 2022S, Gruppe 4, Aufgabe 3: Unterraum im ℝ³, Basis und Dimension <em>(Lineare Algebra (Untervektorraum, Basis, Dimension))</em></li>
+<li><a href="../adm/beispiel-T2-2022S5-1.html">ADM T2-2022S5.1</a> – Test 2 2022S, Gruppe 5, Aufgabe 1: zwischen ℝ und ℂ liegt kein Körper <em>(Körper (Teilkörper von ℂ))</em></li>
+<li><a href="../adm/beispiel-T2-2022S5-2.html">ADM T2-2022S5.2</a> – Test 2 2022S, Gruppe 5, Aufgabe 2: drei Vektoren im ℝ², paarweise unabhängig <em>(Lineare Algebra (Erzeugendensystem, lineare Unabhängigkeit))</em></li>
+<li><a href="../adm/beispiel-T2-2022S5-3.html">ADM T2-2022S5.3</a> – Test 2 2022S, Gruppe 5, Aufgabe 3: Linearität und darstellende Matrix <em>(Lineare Abbildungen (Linearität, darstellende Matrix))</em></li>
+</ul>
+</section><section class="extra" id="lernplan"><h2 class="sec-h">Lernplan</h2><table>
+<thead>
+<tr>
+<th>Zeitraum</th>
+<th>Was</th>
+<th>Aufgaben</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>7.–13.12.</td>
+<td>Differenzengleichungen (mit der Übung)</td>
+<td>221–281</td>
+</tr>
+<tr>
+<td>14.–20.12.</td>
+<td>Graphentheorie</td>
+<td>282–333</td>
+</tr>
+<tr>
+<td>Weihnachtsferien</td>
+<td>Gruppen, Permutationen, Ringe, Körper</td>
+<td>334–463 (Auswahl)</td>
+</tr>
+<tr>
+<td>7.–17.1.</td>
+<td>Lineare Algebra</td>
+<td>464–614 (Auswahl)</td>
+</tr>
+<tr>
+<td>18.–22.1.</td>
+<td>Probetests im Prüfungsmodus und die alten 2. Tests, Fehlerliste</td>
+<td>Knopf oben, Alte Tests</td>
+</tr>
+<tr>
+<td>23.–24.1.</td>
+<td>Checkliste, Routinen wiederholen</td>
+<td>–</td>
+</tr>
+</tbody></table>
+</section><section class="extra" id="aufgaben-zum-ueben"><h2 class="sec-h">Aufgaben zum Üben</h2><h3 id="aufgaben-zum-differenzengleichungen-1">Differenzengleichungen</h3>
+<p>Pflicht: 234 (inhomogen), 235 (doppelte Wurzel), 250 (Resonanz).</p>
+<ul>
+<li><a href="../adm/beispiel-221.html">ADM 221</a> – Lineare Differenzengleichungen 1. Ordnung mit konstanten Koeffizienten <em>(Differenzengleichungen (1. Ordnung, konstante Koeffizienten))</em></li>
+<li><a href="../adm/beispiel-222.html">ADM 222</a> – x(n+1) = 2/3 x(n) + 1 mit Anfangswert x0 = 6 <em>(Differenzengleichungen (1. Ordnung, Anfangswertproblem))</em></li>
+<li><a href="../adm/beispiel-223.html">ADM 223</a> – Nichtlineare Rekursion x(n+1) = x(n)/(1+x(n)) <em>(Differenzengleichungen (Transformation auf lineare Gleichung))</em></li>
+<li><a href="../adm/beispiel-224.html">ADM 224</a> – Lineare Rekursion x(n+1) = 3^(2n) x(n) + 3^(n²) <em>(Differenzengleichungen (1. Ordnung, variable Koeffizienten))</em></li>
+<li><a href="../adm/beispiel-225.html">ADM 225</a> – x(n+1) = (n+1) x(n) + (n+1)! mit x0 = 1 <em>(Differenzengleichungen (1. Ordnung, variable Koeffizienten))</em></li>
+<li><a href="../adm/beispiel-226.html">ADM 226</a> – a(n) = n/(n+2) a(n-1) + 1/(n²+3n+2) <em>(Differenzengleichungen (1. Ordnung, variable Koeffizienten))</em></li>
+<li><a href="../adm/beispiel-227.html">ADM 227</a> – a(n) = (n+2)/(3n) a(n-1) + n² + 3n + 2 <em>(Differenzengleichungen (1. Ordnung, variable Koeffizienten))</em></li>
+<li><a href="../adm/beispiel-228.html">ADM 228</a> – a(n) = √(n(n+1)) a(n-1) + n!(n+1)^(3/2) <em>(Differenzengleichungen (1. Ordnung, variable Koeffizienten))</em></li>
+<li><a href="../adm/beispiel-229.html">ADM 229</a> – Direktes Einfügen – Vergleiche und Wertzuweisungen <em>(Differenzengleichungen (Aufwandsanalyse, Teleskopsumme))</em></li>
+<li><a href="../adm/beispiel-230.html">ADM 230</a> – Homogene lineare Rekursionen 2. Ordnung (6/−1, 3±i√3, 5/2) <em>(Differenzengleichungen (2. Ordnung, charakteristische Gleichung))</em></li>
+<li><a href="../adm/beispiel-231.html">ADM 231</a> – Homogene lineare Rekursionen 2. Ordnung (3/4, Einheitswurzeln, 4) <em>(Differenzengleichungen (2. Ordnung, charakteristische Gleichung))</em></li>
+<li><a href="../adm/beispiel-232.html">ADM 232</a> – Homogene lineare Rekursionen 2. Ordnung (−6 doppelt, 1±2i, −4/−7) <em>(Differenzengleichungen (2. Ordnung, charakteristische Gleichung))</em></li>
+<li><a href="../adm/beispiel-233.html">ADM 233</a> – Homogene lineare Rekursionen 2. Ordnung (−1/−2, 3±4i, −11/2) <em>(Differenzengleichungen (2. Ordnung, charakteristische Gleichung))</em></li>
+<li><a href="../adm/beispiel-234.html">ADM 234</a> – 4x(n+2) + 12x(n+1) − 7x(n) = 36 mit x0 = 6, x1 = 3 <em>(Differenzengleichungen (2. Ordnung, inhomogen, Anfangswertproblem))</em></li>
+<li><a href="../adm/beispiel-235.html">ADM 235</a> – x(n+2) − 6x(n+1) + 9x(n) = 8 + 3^n (Resonanzfall) <em>(Differenzengleichungen (2. Ordnung, inhomogen, Resonanz))</em></li>
+<li><a href="../adm/beispiel-236.html">ADM 236</a> – Summe 1 + 2 + … + n per Rekursion und Ansatzmethode <em>(Rekursionen (Summen, Ansatzmethode))</em></li>
+<li><a href="../adm/beispiel-237.html">ADM 237</a> – Summe der Quadrate 1² + … + n² per Rekursion und Ansatz <em>(Rekursionen (Summen, Ansatzmethode))</em></li>
+<li><a href="../adm/beispiel-238.html">ADM 238</a> – Geometrische Summe q + q² + … + qⁿ per Rekursion und Ansatz <em>(Rekursionen (Summen, Ansatzmethode))</em></li>
+<li><a href="../adm/beispiel-239.html">ADM 239</a> – Summe i·qⁱ per Rekursion und Ansatzmethode <em>(Rekursionen (Summen, Ansatzmethode))</em></li>
+<li><a href="../adm/beispiel-240.html">ADM 240</a> – Summe i(i − 1) per Rekursion und Ansatzmethode <em>(Rekursionen (Summen, Ansatzmethode))</em></li>
+<li><a href="../adm/beispiel-241.html">ADM 241</a> – Summe i²·qⁱ per Rekursion und Ansatzmethode <em>(Rekursionen (Summen, Ansatzmethode))</em></li>
+<li><a href="../adm/beispiel-242.html">ADM 242</a> – a(n) = 2a(n−1) + 2^(n−1), a0 = 1 (Resonanz) <em>(Rekursionen (1. Ordnung, Ansatzmethode, Resonanz))</em></li>
+<li><a href="../adm/beispiel-243.html">ADM 243</a> – a(n) = 2a(n−1) + 2^(2n−2), a0 = 5 <em>(Rekursionen (1. Ordnung, Ansatzmethode))</em></li>
+<li><a href="../adm/beispiel-244.html">ADM 244</a> – a(n) = 3a(n−1) + 3^(n−1), a0 = 2 (Resonanz) <em>(Rekursionen (1. Ordnung, Ansatzmethode, Resonanz))</em></li>
+<li><a href="../adm/beispiel-245.html">ADM 245</a> – a(n) = 5a(n−1) + 2^(n−1) − 6n·5^n, a0 = 2 <em>(Rekursionen (1. Ordnung, Ansatzmethode, Superposition))</em></li>
+<li><a href="../adm/beispiel-246.html">ADM 246</a> – a(n) = 2a(n−1) + (1 + 2^n)², a0 = 2 <em>(Rekursionen (1. Ordnung, Ansatzmethode, Superposition))</em></li>
+<li><a href="../adm/beispiel-247.html">ADM 247</a> – a(n) + a(n−1) + a(n−2) = 1 + sin(nπ/3), a0 = 3, a1 = −1 <em>(Rekursionen (2. Ordnung, Ansatzmethode, trigonometrische Störfunktion))</em></li>
+<li><a href="../adm/beispiel-248.html">ADM 248</a> – a(n) + a(n−1) + a(n−2) = sin(2nπ/3), a0 = 0, a1 = −1 (Resonanz) <em>(Rekursionen (2. Ordnung, Ansatzmethode, trigonometrische Resonanz))</em></li>
+<li><a href="../adm/beispiel-249.html">ADM 249</a> – a(n) − a(n−1) + a(n−2) = 1 + cos(nπ/4), a0 = 1, a1 = −2 <em>(Rekursionen (2. Ordnung, Ansatzmethode, trigonometrische Störfunktion))</em></li>
+<li><a href="../adm/beispiel-250.html">ADM 250</a> – a(n) − a(n−1) + a(n−2) = cos(nπ/3), a0 = 1, a1 = 0 (Resonanz) <em>(Rekursionen (2. Ordnung, Ansatzmethode, trigonometrische Resonanz))</em></li>
+<li><a href="../adm/beispiel-251.html">ADM 251</a> – a(n) − a(n−2) = sin(nπ/2), a0 = 7, a1 = −12 <em>(Rekursionen (2. Ordnung, Ansatzmethode, trigonometrische Störfunktion))</em></li>
+<li><a href="../adm/beispiel-252.html">ADM 252</a> – a(n) + a(n−2) = cos(nπ/2), a0 = 7, a1 = −1 (Resonanz) <em>(Rekursionen (2. Ordnung, Ansatzmethode, trigonometrische Resonanz))</em></li>
+<li><a href="../adm/beispiel-253.html">ADM 253</a> – 2a(n) − 7a(n−1) + 6a(n−2) = (n² + 3n − 4)·3^n <em>(Rekursionen (2. Ordnung, Ansatzmethode, Polynom mal Exponential))</em></li>
+<li><a href="../adm/beispiel-254.html">ADM 254</a> – 2a(n) − 7a(n−1) + 6a(n−2) = (n − 1)·2^(n+2) (Resonanz) <em>(Rekursionen (2. Ordnung, Ansatzmethode, Resonanz))</em></li>
+<li><a href="../adm/beispiel-255.html">ADM 255</a> – a(n) − a(n−1) − a(n−2) + a(n−3) = 1 (3. Ordnung, Resonanz) <em>(Rekursionen (3. Ordnung, Ansatzmethode, doppelte Wurzel))</em></li>
+<li><a href="../adm/beispiel-256.html">ADM 256</a> – a(n) − a(n−1) + a(n−2) = n²·2^n, a0 = 1, a1 = −1 <em>(Rekursionen (2. Ordnung, Ansatzmethode, komplexe Wurzeln))</em></li>
+<li><a href="../adm/beispiel-257.html">ADM 257</a> – a(n) = 4a(n−1) − 4a(n−2) + 2^(2n−4) − n², a0 = 1, a1 = 2 <em>(Rekursionen (2. Ordnung, Ansatzmethode, doppelte Wurzel))</em></li>
+<li><a href="../adm/beispiel-258.html">ADM 258</a> – a(n) + 3a(n−1) + 3a(n−2) + a(n−3) = 2^n − 3·(−1)^n <em>(Rekursionen (3. Ordnung, Ansatzmethode, dreifache Wurzel))</em></li>
+<li><a href="../adm/beispiel-259.html">ADM 259</a> – Teilmengen von {1, …, n} ohne aufeinanderfolgende Zahlen <em>(Rekursionen (Abzählen, Fibonacci-Zahlen))</em></li>
+<li><a href="../adm/beispiel-260.html">ADM 260</a> – Teilmengen ohne Nachbarn bei zyklischer Anordnung (Lucas-Zahlen) <em>(Rekursionen (Abzählen, Lucas-Zahlen))</em></li>
+<li><a href="../adm/beispiel-261.html">ADM 261</a> – 0-1-Folgen der Länge n ohne zwei aufeinanderfolgende Einser <em>(Rekursionen (Abzählen, Fibonacci-Zahlen))</em></li>
+<li><a href="../adm/beispiel-262.html">ADM 262</a> – Zerlegung einer Kugel durch n Großkreise <em>(Rekursionen (Geometrisches Abzählen, 1. Ordnung))</em></li>
+<li><a href="../adm/beispiel-263.html">ADM 263</a> – n-stellige Zahlen mit verschiedenen Nachbarziffern <em>(Rekursionen (Abzählen, 1. Ordnung))</em></li>
+<li><a href="../adm/beispiel-264.html">ADM 264</a> – Wörter aus a, b, c mit gerader Anzahl von a <em>(Rekursionen (Abzählen, 1. Ordnung, inhomogen))</em></li>
+<li><a href="../adm/beispiel-265.html">ADM 265</a> – Münzwurf bis zweimal hintereinander Kopf <em>(Rekursionen (Abzählen, Fibonacci-Zahlen))</em></li>
+<li><a href="../adm/beispiel-266.html">ADM 266</a> – 0-1-Folgen der Länge n ohne benachbarte Nullen <em>(Rekursionen (Abzählen, Fibonacci-Zahlen))</em></li>
+<li><a href="../adm/beispiel-267.html">ADM 267</a> – n-stellige Zahlen ohne drei gleiche Ziffern in Folge <em>(Rekursionen (Abzählen, 2. Ordnung))</em></li>
+<li><a href="../adm/beispiel-268.html">ADM 268</a> – System a(n+1) = 2a(n) + 4b(n), b(n+1) = 3a(n) + 3b(n) <em>(Rekursionen (Systeme, Elimination auf 2. Ordnung))</em></li>
+<li><a href="../adm/beispiel-269.html">ADM 269</a> – System a(n+1) = 3a(n) + 5b(n), b(n+1) = 4a(n) + 4b(n) <em>(Rekursionen (Systeme, Elimination auf 2. Ordnung))</em></li>
+<li><a href="../adm/beispiel-270.html">ADM 270</a> – System a(n+1) = 2a(n) + 5b(n), b(n+1) = 4a(n) − b(n) <em>(Rekursionen (Systeme, Elimination auf 2. Ordnung))</em></li>
+<li><a href="../adm/beispiel-271.html">ADM 271</a> – System a(n+1) = 2a(n) − 3b(n), b(n+1) = 4a(n) − b(n) <em>(Rekursionen (Systeme, komplexe Wurzeln))</em></li>
+<li><a href="../adm/beispiel-272.html">ADM 272</a> – Nichtlineare Rekursion a(n+1) = a(n)²/a(n−1) <em>(Rekursionen (nichtlinear, Logarithmieren))</em></li>
+<li><a href="../adm/beispiel-273.html">ADM 273</a> – Nichtlineare Rekursion a(n+1) = a(n)·a(n−1) <em>(Rekursionen (nichtlinear, Logarithmieren, Fibonacci))</em></li>
+<li><a href="../adm/beispiel-274.html">ADM 274</a> – Nichtlineare Rekursion a(n+1) = 2a(n)a(n−1)/a(n−2) <em>(Rekursionen (nichtlinear, Logarithmieren, 3. Ordnung))</em></li>
+<li><a href="../adm/beispiel-275.html">ADM 275</a> – Rekursion aus Bsp. 244 mit erzeugenden Funktionen <em>(Rekursionen (Erzeugende Funktionen, 1. Ordnung))</em></li>
+<li><a href="../adm/beispiel-276.html">ADM 276</a> – Rekursion aus Bsp. 245 mit erzeugenden Funktionen <em>(Rekursionen (Erzeugende Funktionen, Partialbrüche))</em></li>
+<li><a href="../adm/beispiel-277.html">ADM 277</a> – Rekursion aus Bsp. 246 mit erzeugenden Funktionen <em>(Rekursionen (Erzeugende Funktionen, Partialbrüche))</em></li>
+<li><a href="../adm/beispiel-278.html">ADM 278</a> – x(n+1) − x(n) + 5 = 0 mit erzeugenden Funktionen <em>(Rekursionen (Erzeugende Funktionen, Differenzengleichung 1. Ordnung))</em></li>
+<li><a href="../adm/beispiel-279.html">ADM 279</a> – x(n+2) = 5x(n+1) − 4x(n) mit erzeugenden Funktionen <em>(Rekursionen (Erzeugende Funktionen, 2. Ordnung))</em></li>
+<li><a href="../adm/beispiel-280.html">ADM 280</a> – System a(n+1) = 2a(n) + 4b(n), b(n+1) = 3a(n) + 3b(n), a0 = b0 = 1 <em>(Rekursionen (Systeme, erzeugende Funktionen))</em></li>
+<li><a href="../adm/beispiel-281.html">ADM 281</a> – System a(n+1) = 3a(n) + 5b(n), b(n+1) = 4a(n) + 4b(n), a0 = b0 = 2 <em>(Rekursionen (Systeme, erzeugende Funktionen))</em></li>
+</ul>
+<h3 id="aufgaben-zum-graphentheorie-2">Graphentheorie</h3>
+<p>Pflicht: 323 oder 327 (Kruskal), 331 oder 333 (Dijkstra).</p>
+<ul>
+<li><a href="../adm/beispiel-282.html">ADM 282</a> – Kantenfolgen, Kantenzüge, Bahnen, Zyklen; starker Zusammenhang <em>(Graphentheorie (Wege in gerichteten Graphen, Zusammenhang))</em></li>
+<li><a href="../adm/beispiel-283.html">ADM 283</a> – Durchschnitt und Vereinigung: Teilergraph und x &lt; y ≤ x + 3 <em>(Graphentheorie (Durchschnitt und Vereinigung von Graphen))</em></li>
+<li><a href="../adm/beispiel-284.html">ADM 284</a> – Durchschnitt und Vereinigung: x &lt; y ≤ x + 2 und Teilergraph <em>(Graphentheorie (Durchschnitt und Vereinigung von Graphen))</em></li>
+<li><a href="../adm/beispiel-285.html">ADM 285</a> – Durchschnitt und Vereinigung: Teilergraph mit Rückkanten und xy &lt; 25 <em>(Graphentheorie (Durchschnitt und Vereinigung von Graphen))</em></li>
+<li><a href="../adm/beispiel-286.html">ADM 286</a> – Aufgespannte Teilgraphen von G₁, die zu G₂ isomorph sind <em>(Graphentheorie (Isomorphie gerichteter Graphen))</em></li>
+<li><a href="../adm/beispiel-287.html">ADM 287</a> – Aufgespannte Teilgraphen von G₃, die zu G₄ isomorph sind <em>(Graphentheorie (Isomorphie gerichteter Graphen))</em></li>
+<li><a href="../adm/beispiel-288.html">ADM 288</a> – Transitive Hülle des Graphen G₁ <em>(Graphentheorie (Relationen, transitive Hülle))</em></li>
+<li><a href="../adm/beispiel-289.html">ADM 289</a> – Transitive Hülle des Graphen G₃ <em>(Graphentheorie (Relationen, transitive Hülle))</em></li>
+<li><a href="../adm/beispiel-290.html">ADM 290</a> – Ungerichtete Graphen mit vorgegebenen Knotengraden <em>(Graphentheorie (Gradfolgen, Havel-Hakimi))</em></li>
+<li><a href="../adm/beispiel-291.html">ADM 291</a> – Kubische Graphen (3-reguläre Graphen) <em>(Graphentheorie (Knotengrade, Handschlaglemma))</em></li>
+<li><a href="../adm/beispiel-292.html">ADM 292</a> – Starke Zusammenhangskomponenten von G₁ <em>(Graphentheorie (starker Zusammenhang))</em></li>
+<li><a href="../adm/beispiel-293.html">ADM 293</a> – Starke Zusammenhangskomponenten von G₃ <em>(Graphentheorie (starker Zusammenhang))</em></li>
+<li><a href="../adm/beispiel-294.html">ADM 294</a> – Starke Zusammenhangskomponenten von G₅ <em>(Graphentheorie (starker Zusammenhang))</em></li>
+<li><a href="../adm/beispiel-295.html">ADM 295</a> – Starke Zusammenhangskomponenten von G₇ <em>(Graphentheorie (starker Zusammenhang))</em></li>
+<li><a href="../adm/beispiel-296.html">ADM 296</a> – Starke Zusammenhangskomponenten des umgedrehten Graphen Ḡ₇ <em>(Graphentheorie (starker Zusammenhang, inverser Graph))</em></li>
+<li><a href="../adm/beispiel-297.html">ADM 297</a> – Nicht isomorphe Digraphen; Mindestkantenzahl bei Zusammenhang <em>(Graphentheorie (Isomorphie, Zusammenhang))</em></li>
+<li><a href="../adm/beispiel-298.html">ADM 298</a> – Adjazenzmatrix, Knotengrade und Handschlaglemma <em>(Graphentheorie (Adjazenzmatrix, Knotengrade))</em></li>
+<li><a href="../adm/beispiel-299.html">ADM 299</a> – Welche Adjazenzmatrix stellt einen Baum dar? <em>(Graphentheorie (Bäume, Adjazenzmatrix))</em></li>
+<li><a href="../adm/beispiel-300.html">ADM 300</a> – Adjazenzmatrix von G₁ und ihr Quadrat <em>(Graphentheorie (Adjazenzmatrix, Kantenfolgen))</em></li>
+<li><a href="../adm/beispiel-301.html">ADM 301</a> – Adjazenzmatrix von G₃ und ihr Quadrat <em>(Graphentheorie (Adjazenzmatrix, Kantenfolgen))</em></li>
+<li><a href="../adm/beispiel-302.html">ADM 302</a> – Kantenfolgen der Länge 3 im umgedrehten Graphen Ḡ₅ <em>(Graphentheorie (Adjazenzmatrix, Kantenfolgen zählen))</em></li>
+<li><a href="../adm/beispiel-303.html">ADM 303</a> – Zyklen der Länge 3 durch den Knoten 4 in G₅ <em>(Graphentheorie (Zyklen, Adjazenzmatrix))</em></li>
+<li><a href="../adm/beispiel-304.html">ADM 304</a> – Zyklen der Länge 3 durch den Knoten 4 in Ḡ₅ <em>(Graphentheorie (Zyklen, umgedrehter Graph))</em></li>
+<li><a href="../adm/beispiel-305.html">ADM 305</a> – Anzahl der Dreiecke in G₉ mit A³ <em>(Graphentheorie (Adjazenzmatrix, Dreiecke zählen))</em></li>
+<li><a href="../adm/beispiel-306.html">ADM 306</a> – Anzahl der Dreiecke in G₁₀ mit A³ <em>(Graphentheorie (Adjazenzmatrix, Dreiecke zählen))</em></li>
+<li><a href="../adm/beispiel-307.html">ADM 307</a> – Erreichbarkeitsmatrix des Graphen G₆ <em>(Graphentheorie (Adjazenzmatrix, Erreichbarkeit))</em></li>
+<li><a href="../adm/beispiel-308.html">ADM 308</a> – Erreichbarkeitsmatrix des umgedrehten Graphen Ḡ₆ <em>(Graphentheorie (Adjazenzmatrix, Erreichbarkeit))</em></li>
+<li><a href="../adm/beispiel-309.html">ADM 309</a> – Eulersche Linie im Graphen G₁₄ <em>(Graphentheorie (Eulersche Linien))</em></li>
+<li><a href="../adm/beispiel-310.html">ADM 310</a> – Zwei Knoten mit gleichem Weggrad <em>(Graphentheorie (Knotengrade, Schubfachprinzip))</em></li>
+<li><a href="../adm/beispiel-311.html">ADM 311</a> – Fünf Personen, je drei Karten – unmöglich <em>(Graphentheorie (Handschlaglemma, Modellbildung))</em></li>
+<li><a href="../adm/beispiel-312.html">ADM 312</a> – Anzahl der Knoten ungeraden Grades ist gerade <em>(Graphentheorie (Handschlaglemma))</em></li>
+<li><a href="../adm/beispiel-313.html">ADM 313</a> – Zwei Knoten mit gleichem Grad in jedem einfachen Graphen <em>(Graphentheorie (Knotengrade, Schubfachprinzip))</em></li>
+<li><a href="../adm/beispiel-314.html">ADM 314</a> – Turnier mit n+1 Spielen – eine Mannschaft spielte dreimal <em>(Graphentheorie (Handschlaglemma, Schubfachprinzip))</em></li>
+<li><a href="../adm/beispiel-315.html">ADM 315</a> – Weniger Kanten als Knoten – ein Knoten vom Grad höchstens 1 <em>(Graphentheorie (Handschlaglemma, Durchschnittsgrad))</em></li>
+<li><a href="../adm/beispiel-316.html">ADM 316</a> – Zwei Bewohner mit gleich vielen Nachbarn <em>(Graphentheorie (Modellbildung, Knotengrade))</em></li>
+<li><a href="../adm/beispiel-317.html">ADM 317</a> – Bäume, deren Komplement wieder ein Baum ist <em>(Graphentheorie (Bäume, Komplementärgraph))</em></li>
+<li><a href="../adm/beispiel-318.html">ADM 318</a> – G oder sein Komplement enthält einen Kreis <em>(Graphentheorie (Wälder, Komplementärgraph))</em></li>
+<li><a href="../adm/beispiel-319.html">ADM 319</a> – Hamiltonkreise im vollständigen bipartiten Graphen <em>(Graphentheorie (Hamiltonsche Linien, bipartite Graphen))</em></li>
+<li><a href="../adm/beispiel-320.html">ADM 320</a> – K₃,₃ ist nicht planar (Eulersche Polyederformel) <em>(Graphentheorie (Planarität, Eulersche Polyederformel))</em></li>
+<li><a href="../adm/beispiel-321.html">ADM 321</a> – K₅ ist nicht planar (Eulersche Polyederformel) <em>(Graphentheorie (Planarität, Eulersche Polyederformel))</em></li>
+<li><a href="../adm/beispiel-322.html">ADM 322</a> – Anzahl der Endknoten eines t-ären Baumes <em>(Graphentheorie (Wurzelbäume, Abzählen))</em></li>
+<li><a href="../adm/beispiel-323.html">ADM 323</a> – Gerüste und Minimalgerüst mit Kruskal <em>(Graphentheorie (Spannbäume, Algorithmus von Kruskal))</em></li>
+<li><a href="../adm/beispiel-324.html">ADM 324</a> – Prä-, In- und Postorder-Traversierung eines Binärbaums <em>(Graphentheorie (Binärbäume, Traversierung))</em></li>
+<li><a href="../adm/beispiel-325.html">ADM 325</a> – Volle Binärbäume mit n+1 Blättern und Catalan-Zahlen <em>(Graphentheorie (Binärbäume, Catalan-Zahlen, Rekursion))</em></li>
+<li><a href="../adm/beispiel-326.html">ADM 326</a> – Anzahl binärer Suchbäume mit n Knoten ist C_n <em>(Graphentheorie (binäre Suchbäume, Catalan-Zahlen, Bijektion))</em></li>
+<li><a href="../adm/beispiel-327.html">ADM 327</a> – Minimaler und maximaler Spannbaum von H für x = 2 <em>(Graphentheorie (Spannbäume, Algorithmus von Kruskal))</em></li>
+<li><a href="../adm/beispiel-328.html">ADM 328</a> – Minimaler und maximaler Spannbaum von H für x = 3 <em>(Graphentheorie (Spannbäume, Algorithmus von Kruskal))</em></li>
+<li><a href="../adm/beispiel-329.html">ADM 329</a> – Minimaler und maximaler Spannbaum von H für x = 4 <em>(Graphentheorie (Spannbäume, Algorithmus von Kruskal))</em></li>
+<li><a href="../adm/beispiel-330.html">ADM 330</a> – Minimaler und maximaler Spannbaum von H für x = 5 <em>(Graphentheorie (Spannbäume, Algorithmus von Kruskal))</em></li>
+<li><a href="../adm/beispiel-331.html">ADM 331</a> – Billigster Weg von P₁ nach P₁₀ mit Dijkstra <em>(Graphentheorie (kürzeste Wege, Dijkstra-Algorithmus))</em></li>
+<li><a href="../adm/beispiel-332.html">ADM 332</a> – Entfernungsbaum bezüglich v₀ mit Dijkstra <em>(Graphentheorie (kürzeste Wege, Dijkstra-Algorithmus))</em></li>
+<li><a href="../adm/beispiel-333.html">ADM 333</a> – Kürzester Weg von x nach y mit Dijkstra <em>(Graphentheorie (kürzeste Wege, Dijkstra-Algorithmus))</em></li>
+</ul>
+<h3 id="aufgaben-zum-gruppen-und-permutationen-3">Gruppen und Permutationen</h3>
+<ul>
+<li><a href="../adm/beispiel-334.html">ADM 334</a> – Zyklen, Vorzeichen und Inverse einer Permutation (1) <em>(Permutationen (Zyklendarstellung, Signum, Inverse))</em></li>
+<li><a href="../adm/beispiel-335.html">ADM 335</a> – Zyklen, Vorzeichen und Inverse einer Permutation (2) <em>(Permutationen (Zyklendarstellung, Signum, Inverse))</em></li>
+<li><a href="../adm/beispiel-336.html">ADM 336</a> – Produkte von Permutationen in S₈ (σρ² und σ⁻¹ρ⁻¹σ²) <em>(Permutationen (Hintereinanderausführung, Zyklen, Signum))</em></li>
+<li><a href="../adm/beispiel-337.html">ADM 337</a> – Produkte von Zyklen in S₆ (πρ⁻¹σ² und πρσ⁻²) <em>(Permutationen (Hintereinanderausführung, Zyklen, Signum))</em></li>
+<li><a href="../adm/beispiel-338.html">ADM 338</a> – Produkte von Permutationen in S₈ (πρ⁻¹σ² und π²ρσ⁻²) <em>(Permutationen (Hintereinanderausführung, Zyklen, Signum))</em></li>
+<li><a href="../adm/beispiel-339.html">ADM 339</a> – Ist k ↦ 4k+2 mod 10 eine Permutation? <em>(Permutationen (Bijektivität, Restklassen))</em></li>
+<li><a href="../adm/beispiel-340.html">ADM 340</a> – Sind x² mod 10 und x³ mod 10 Permutationen? <em>(Permutationen (Bijektivität, Restklassen))</em></li>
+<li><a href="../adm/beispiel-341.html">ADM 341</a> – Permutation als Produkt von Transpositionen <em>(Permutationen (Zerlegung in Zweierzyklen))</em></li>
+<li><a href="../adm/beispiel-342.html">ADM 342</a> – Inversionstafel einer Permutation und Rekonstruktion <em>(Permutationen (Inversionstafel))</em></li>
+<li><a href="../adm/beispiel-343.html">ADM 343</a> – Operationen – Abgeschlossenheit, Assoziativität, Kommutativität <em>(Algebraische Strukturen (binäre Operationen))</em></li>
+<li><a href="../adm/beispiel-344.html">ADM 344</a> – Halbgruppe (ℤ, a+b−ab) – neutrales Element und Inverse <em>(Algebraische Strukturen (Halbgruppe, Monoid))</em></li>
+<li><a href="../adm/beispiel-345.html">ADM 345</a> – Produkte und Kleene-Stern von Wortmengen <em>(Worthalbgruppen (Konkatenation, Kleene-Stern))</em></li>
+<li><a href="../adm/beispiel-346.html">ADM 346</a> – {0,1,2} mit min(m+n, 2) – Gruppoid, Halbgruppe, Monoid, Gruppe? <em>(Algebraische Strukturen (Gruppoid bis Gruppe))</em></li>
+<li><a href="../adm/beispiel-347.html">ADM 347</a> – {0,1,2,3} mit min(mn, 3) – Gruppoid, Halbgruppe, Monoid, Gruppe? <em>(Algebraische Strukturen (Gruppoid bis Gruppe))</em></li>
+<li><a href="../adm/beispiel-348.html">ADM 348</a> – {−2,…,2} mit der Multiplikation – Gruppoid? <em>(Algebraische Strukturen (Gruppoid bis Gruppe))</em></li>
+<li><a href="../adm/beispiel-349.html">ADM 349</a> – Kreis |z| = 2 mit z₁z₂/2 – eine Gruppe <em>(Algebraische Strukturen (Gruppoid bis Gruppe, komplexe Zahlen))</em></li>
+<li><a href="../adm/beispiel-350.html">ADM 350</a> – Einheitskreis mit der Multiplikation – eine Gruppe <em>(Algebraische Strukturen (Gruppoid bis Gruppe, komplexe Zahlen))</em></li>
+<li><a href="../adm/beispiel-351.html">ADM 351</a> – Kreis |z| = 2 mit der Multiplikation – kein Gruppoid <em>(Algebraische Strukturen (Gruppoid bis Gruppe, komplexe Zahlen))</em></li>
+<li><a href="../adm/beispiel-352.html">ADM 352</a> – Zwei Kreise |z| = 2 oder |z| = 1/2 mit der Multiplikation <em>(Algebraische Strukturen (Gruppoid bis Gruppe, komplexe Zahlen))</em></li>
+<li><a href="../adm/beispiel-353.html">ADM 353</a> – Potenzmenge mit der Vereinigung <em>(Algebraische Strukturen (Gruppoid bis Gruppe, Mengenoperationen))</em></li>
+<li><a href="../adm/beispiel-354.html">ADM 354</a> – Potenzmenge mit dem Durchschnitt <em>(Algebraische Strukturen (Gruppoid bis Gruppe, Mengenoperationen))</em></li>
+<li><a href="../adm/beispiel-355.html">ADM 355</a> – Potenzmenge mit der symmetrischen Differenz – eine Gruppe <em>(Algebraische Strukturen (Gruppoid bis Gruppe, Mengenoperationen))</em></li>
+<li><a href="../adm/beispiel-356.html">ADM 356</a> – Potenzmenge mit der Mengendifferenz <em>(Algebraische Strukturen (Gruppoid bis Gruppe, Mengenoperationen))</em></li>
+<li><a href="../adm/beispiel-357.html">ADM 357</a> – ℚ mit der Subtraktion <em>(Algebraische Strukturen (Gruppoid bis Gruppe))</em></li>
+<li><a href="../adm/beispiel-358.html">ADM 358</a> – Nichtnegative rationale Zahlen mit (a+b)/(1+ab) <em>(Algebraische Strukturen (Gruppoid bis Gruppe))</em></li>
+<li><a href="../adm/beispiel-359.html">ADM 359</a> – ℚ mit a∘b = ab + 1 <em>(Algebraische Strukturen (Gruppoid bis Gruppe))</em></li>
+<li><a href="../adm/beispiel-360.html">ADM 360</a> – ℚ∖{1} mit a∘b = a + b − ab – eine Gruppe <em>(Algebraische Strukturen (Gruppoid bis Gruppe))</em></li>
+<li><a href="../adm/beispiel-361.html">ADM 361</a> – ℚ∖{0} mit der Division <em>(Algebraische Strukturen (Gruppoid bis Gruppe))</em></li>
+<li><a href="../adm/beispiel-362.html">ADM 362</a> – ℚ∖{−1} mit a∘b = a + b + ab – eine Gruppe <em>(Algebraische Strukturen (Gruppoid bis Gruppe))</em></li>
+<li><a href="../adm/beispiel-363.html">ADM 363</a> – ℕ mit dem Maximum <em>(Algebraische Strukturen (Gruppoid bis Gruppe))</em></li>
+<li><a href="../adm/beispiel-364.html">ADM 364</a> – ℕ mit dem Minimum <em>(Algebraische Strukturen (Gruppoid bis Gruppe))</em></li>
+<li><a href="../adm/beispiel-365.html">ADM 365</a> – Alle Abbildungen ℕ → ℕ mit der Hintereinanderausführung <em>(Algebraische Strukturen (Gruppoid bis Gruppe, Abbildungen))</em></li>
+<li><a href="../adm/beispiel-366.html">ADM 366</a> – Bijektionen ℕ → ℕ mit der Hintereinanderausführung <em>(Algebraische Strukturen (Gruppoid bis Gruppe, symmetrische Gruppe))</em></li>
+<li><a href="../adm/beispiel-367.html">ADM 367</a> – Gruppentafel mit drei Elementen ergänzen (a∗a = a) <em>(Gruppen (Operationstafel, lateinisches Quadrat))</em></li>
+<li><a href="../adm/beispiel-368.html">ADM 368</a> – Gruppentafel mit drei Elementen ergänzen (a∗a = b) <em>(Gruppen (Operationstafel, lateinisches Quadrat))</em></li>
+<li><a href="../adm/beispiel-369.html">ADM 369</a> – Gruppentafel mit vier Elementen ergänzen (Kleinsche Vierergruppe) <em>(Gruppen (Operationstafel, lateinisches Quadrat))</em></li>
+<li><a href="../adm/beispiel-370.html">ADM 370</a> – Gruppentafel mit vier Elementen ergänzen (zyklische Gruppe) <em>(Gruppen (Operationstafel, zyklische Gruppe))</em></li>
+<li><a href="../adm/beispiel-371.html">ADM 371</a> – Gruppentafel mit vier Elementen ergänzen (neutrales Element b) <em>(Gruppen (Operationstafel, lateinisches Quadrat))</em></li>
+<li><a href="../adm/beispiel-372.html">ADM 372</a> – Gruppentafel mit vier Elementen ergänzen (b∗c = a, d∗d = a) <em>(Gruppen (Operationstafel, zyklische Gruppe))</em></li>
+<li><a href="../adm/beispiel-373.html">ADM 373</a> – Idempotente Elemente einer Gruppe sind neutral <em>(Gruppen (Kürzungsregel, neutrales Element))</em></li>
+<li><a href="../adm/beispiel-374.html">ADM 374</a> – Untergruppenkriterium (drei Bedingungen bzw. ab⁻¹ ∈ U) <em>(Gruppen (Untergruppenkriterium))</em></li>
+<li><a href="../adm/beispiel-375.html">ADM 375</a> – Untergruppenkriterium für endliche Gruppen <em>(Gruppen (Untergruppenkriterium, Elementordnung))</em></li>
+<li><a href="../adm/beispiel-376.html">ADM 376</a> – Rechenregeln in Gruppen (Kürzen, Inverse, a·x = b) <em>(Gruppen (Gruppenaxiome, Inverse))</em></li>
+<li><a href="../adm/beispiel-377.html">ADM 377</a> – Alle Untergruppen der symmetrischen Gruppe S₃ <em>(Gruppen (Untergruppen, Satz von Lagrange))</em></li>
+<li><a href="../adm/beispiel-378.html">ADM 378</a> – Alle Untergruppen der zyklischen Gruppe der Ordnung 6 <em>(Gruppen (zyklische Gruppen, Untergruppen))</em></li>
+<li><a href="../adm/beispiel-379.html">ADM 379</a> – Durchschnitt und Vereinigung von Untergruppen <em>(Gruppen (Untergruppenkriterium, Gegenbeispiel))</em></li>
+<li><a href="../adm/beispiel-380.html">ADM 380</a> – Symmetriegruppe des Quadrats als Untergruppe von S₄ <em>(Gruppen (Diedergruppe D₄, Untergruppen))</em></li>
+<li><a href="../adm/beispiel-381.html">ADM 381</a> – Nebenklassen in der Symmetriegruppe des Quadrats <em>(Gruppen (Links- und Rechtsnebenklassen, D₄))</em></li>
+<li><a href="../adm/beispiel-382.html">ADM 382</a> – Rechtsnebenklassen von ⟨(23)⟩ in S₃, Normalteiler? <em>(Gruppen (Nebenklassen, Normalteiler))</em></li>
+<li><a href="../adm/beispiel-383.html">ADM 383</a> – Linksnebenklassen von ⟨(13)⟩ in S₃, Normalteiler? <em>(Gruppen (Nebenklassen, Normalteiler))</em></li>
+<li><a href="../adm/beispiel-384.html">ADM 384</a> – Nebenklassen von ⟨(123)⟩ in S₃ und Faktorgruppe S₃/U <em>(Gruppen (Nebenklassen, Normalteiler, Faktorgruppe))</em></li>
+<li><a href="../adm/beispiel-385.html">ADM 385</a> – Linksnebenklassen als Äquivalenzklassen <em>(Gruppen (Nebenklassen, Äquivalenzrelation))</em></li>
+<li><a href="../adm/beispiel-386.html">ADM 386</a> – Faktorgruppe ℤ₉/⟨3̄⟩ mit Gruppentafel <em>(Gruppen (Normalteiler, Faktorgruppe, Restklassen))</em></li>
+<li><a href="../adm/beispiel-387.html">ADM 387</a> – Faktorgruppe ℤ₁₂/⟨4̄⟩ mit Gruppentafel <em>(Gruppen (Normalteiler, Faktorgruppe, Restklassen))</em></li>
+<li><a href="../adm/beispiel-388.html">ADM 388</a> – Faktorgruppe ℤ₁₅/⟨5̄⟩ mit Gruppentafel <em>(Gruppen (Normalteiler, Faktorgruppe, Restklassen))</em></li>
+<li><a href="../adm/beispiel-389.html">ADM 389</a> – Faktorgruppe ℤ₁₂/⟨3̄⟩ mit Gruppentafel <em>(Gruppen (Normalteiler, Faktorgruppe, Restklassen))</em></li>
+<li><a href="../adm/beispiel-390.html">ADM 390</a> – Das Zentrum einer Gruppe ist Normalteiler <em>(Gruppen (Zentrum, Normalteiler))</em></li>
+<li><a href="../adm/beispiel-391.html">ADM 391</a> – Die Kommutatorgruppe ist Normalteiler <em>(Gruppen (Kommutator, Normalteiler))</em></li>
+<li><a href="../adm/beispiel-392.html">ADM 392</a> – Die Faktorgruppe G/K(G) ist kommutativ <em>(Gruppen (Kommutator, Faktorgruppe))</em></li>
+<li><a href="../adm/beispiel-393.html">ADM 393</a> – Das Bild eines Gruppenhomomorphismus ist Untergruppe <em>(Gruppen (Homomorphismus, Bild, Untergruppe))</em></li>
+<li><a href="../adm/beispiel-394.html">ADM 394</a> – Die Umkehrabbildung eines Isomorphismus ist Homomorphismus <em>(Gruppen (Homomorphismus, Isomorphismus))</em></li>
+<li><a href="../adm/beispiel-395.html">ADM 395</a> – Die Hintereinanderausführung von Homomorphismen <em>(Gruppen (Homomorphismus, Komposition))</em></li>
+<li><a href="../adm/beispiel-396.html">ADM 396</a> – Homomorphismen bilden das neutrale Element auf das neutrale ab <em>(Gruppen (Homomorphismus, neutrales Element))</em></li>
+<li><a href="../adm/beispiel-397.html">ADM 397</a> – Urbilder von Normalteilern sind Normalteiler <em>(Gruppen (Homomorphismus, Urbild, Normalteiler))</em></li>
+<li><a href="../adm/beispiel-398.html">ADM 398</a> – Untergruppen der multiplikativen Gruppe ℤ₅* <em>(Gruppen (Restklassen, zyklische Gruppe, Untergruppen))</em></li>
+<li><a href="../adm/beispiel-399.html">ADM 399</a> – Untergruppen der additiven Gruppe ℤ₄ <em>(Gruppen (Restklassen, zyklische Gruppe, Untergruppen))</em></li>
+<li><a href="../adm/beispiel-400.html">ADM 400</a> – Alle Untergruppen von ⟨ℤ₁₂, +⟩ <em>(Gruppen (zyklische Gruppe, Untergruppen, ggT))</em></li>
+<li><a href="../adm/beispiel-401.html">ADM 401</a> – Alle Untergruppen von ⟨ℤ₁₃, +⟩ <em>(Gruppen (Untergruppen, Primzahlordnung))</em></li>
+<li><a href="../adm/beispiel-402.html">ADM 402</a> – Alle Untergruppen von ⟨ℤ₁₈, +⟩ <em>(Gruppen (zyklische Gruppe, Untergruppen, ggT))</em></li>
+<li><a href="../adm/beispiel-403.html">ADM 403</a> – Alle Untergruppen von ⟨ℤ₁₉, +⟩ <em>(Gruppen (Untergruppen, Primzahlordnung))</em></li>
+<li><a href="../adm/beispiel-404.html">ADM 404</a> – Das direkte Produkt G × G ist eine Gruppe <em>(Gruppen (direktes Produkt, Gruppenaxiome))</em></li>
+<li><a href="../adm/beispiel-405.html">ADM 405</a> – Das direkte Produkt G × H zweier Gruppen <em>(Gruppen (direktes Produkt, Gruppenaxiome))</em></li>
+<li><a href="../adm/beispiel-406.html">ADM 406</a> – Die Gruppe (ℤ₂², +₂) und ihre Operationstafel <em>(Gruppen (direktes Produkt, Kleinsche Vierergruppe))</em></li>
+<li><a href="../adm/beispiel-407.html">ADM 407</a> – Homomorphismus (ℤ₃)² → (ℤ₃)⁴ aus zwei Werten bestimmen <em>(Gruppen (Homomorphismus, Erzeugendensystem))</em></li>
+<li><a href="../adm/beispiel-408.html">ADM 408</a> – Homomorphismus (ℤ₃)² → (ℤ₃)⁴ mit f(1,0) = (0,1,2,1) <em>(Gruppen (Homomorphismus, Erzeugendensystem))</em></li>
+<li><a href="../adm/beispiel-409.html">ADM 409</a> – Homomorphismus (ℤ₃)² → (ℤ₃)⁴ aus f(1,0) und f(1,1) <em>(Gruppen (Homomorphismus, Erzeugendensystem))</em></li>
+<li><a href="../adm/beispiel-410.html">ADM 410</a> – Homomorphismus (ℤ₃)² → (ℤ₃)⁴ aus f(2,0) und f(1,2) <em>(Gruppen (Homomorphismus, Erzeugendensystem))</em></li>
+<li><a href="../adm/beispiel-411.html">ADM 411</a> – Prime Restklassen modulo 9 bilden eine Gruppe <em>(Gruppen (prime Restklassengruppe))</em></li>
+<li><a href="../adm/beispiel-412.html">ADM 412</a> – Prime Restklassen modulo 16 bilden eine Gruppe <em>(Gruppen (prime Restklassengruppe))</em></li>
+<li><a href="../adm/beispiel-413.html">ADM 413</a> – Prime Restklassen modulo 18 bilden eine Gruppe <em>(Gruppen (prime Restklassengruppe))</em></li>
+<li><a href="../adm/beispiel-414.html">ADM 414</a> – Von 8 erzeugte Untergruppe in Γ₉ und Nebenklassen <em>(Gruppen (zyklische Untergruppe, Nebenklassen))</em></li>
+<li><a href="../adm/beispiel-415.html">ADM 415</a> – Von 9 erzeugte Untergruppe in Γ₁₆ und Nebenklassen <em>(Gruppen (zyklische Untergruppe, Nebenklassen))</em></li>
+<li><a href="../adm/beispiel-416.html">ADM 416</a> – Von 7 erzeugte Untergruppe in Γ₁₈ und Nebenklassen <em>(Gruppen (zyklische Untergruppe, Nebenklassen))</em></li>
+<li><a href="../adm/beispiel-417.html">ADM 417</a> – Gruppen von Primzahlordnung haben nur triviale Untergruppen <em>(Gruppen (Satz von Lagrange))</em></li>
+<li><a href="../adm/beispiel-418.html">ADM 418</a> – Einheitskreis als Normalteiler, Betragsabbildung <em>(Gruppen (Normalteiler, Homomorphiesatz))</em></li>
+<li><a href="../adm/beispiel-419.html">ADM 419</a> – Positive reelle Zahlen als Normalteiler, z ↦ z/|z| <em>(Gruppen (Normalteiler, Homomorphiesatz))</em></li>
+<li><a href="../adm/beispiel-420.html">ADM 420</a> – R∖{0} als Normalteiler, z ↦ (z/|z|)² <em>(Gruppen (Normalteiler, Homomorphiesatz))</em></li>
+</ul>
+<h3 id="aufgaben-zum-ringe-koerper-verbaende-4">Ringe, Körper, Verbände</h3>
+<ul>
+<li><a href="../adm/beispiel-421.html">ADM 421</a> – {0,1} mit Addition mod 2 und Nullprodukt <em>(Ringe (Ringaxiome prüfen))</em></li>
+<li><a href="../adm/beispiel-422.html">ADM 422</a> – {0,1,2} mit Addition mod 3 und konstantem Produkt 1 <em>(Ringe (Ringaxiome prüfen))</em></li>
+<li><a href="../adm/beispiel-423.html">ADM 423</a> – Q[√5] ist ein Körper <em>(Ringe und Körper (Teilkörper von ℝ))</em></li>
+<li><a href="../adm/beispiel-424.html">ADM 424</a> – Q[√6] ist ein Körper <em>(Ringe und Körper (Teilkörper von ℝ))</em></li>
+<li><a href="../adm/beispiel-425.html">ADM 425</a> – Q[√7] ist ein Körper <em>(Ringe und Körper (Teilkörper von ℝ))</em></li>
+<li><a href="../adm/beispiel-426.html">ADM 426</a> – Q[√14] ist ein Körper <em>(Ringe und Körper (Teilkörper von ℝ))</em></li>
+<li><a href="../adm/beispiel-427.html">ADM 427</a> – {0,1,2} mit Addition mod 3 und Multiplikation mod 4 <em>(Ringe (Ringaxiome prüfen))</em></li>
+<li><a href="../adm/beispiel-428.html">ADM 428</a> – {0,1} mit 1+1=1 und Multiplikation mod 2 <em>(Ringe (Ringaxiome prüfen))</em></li>
+<li><a href="../adm/beispiel-429.html">ADM 429</a> – Körper mit ℝ und 1+3i ist ganz ℂ <em>(Körper (Teilkörper von ℂ))</em></li>
+<li><a href="../adm/beispiel-430.html">ADM 430</a> – Körper mit ℝ und 1−i ist ganz ℂ <em>(Körper (Teilkörper von ℂ))</em></li>
+<li><a href="../adm/beispiel-431.html">ADM 431</a> – Kein Körper echt zwischen ℝ und ℂ <em>(Körper (Teilkörper von ℂ))</em></li>
+<li><a href="../adm/beispiel-432.html">ADM 432</a> – Die Einheiten eines Ringes bilden eine Gruppe <em>(Ringe (Einheitengruppe))</em></li>
+<li><a href="../adm/beispiel-433.html">ADM 433</a> – Potenzmenge mit symmetrischer Differenz und Durchschnitt <em>(Ringe (Boolescher Ring))</em></li>
+<li><a href="../adm/beispiel-434.html">ADM 434</a> – Einheitengruppe von ℤ₉ <em>(Ringe (Einheitengruppe))</em></li>
+<li><a href="../adm/beispiel-435.html">ADM 435</a> – ℤ₆* und ℤ₃* sind isomorph <em>(Gruppen (Einheitengruppen, Isomorphie))</em></li>
+<li><a href="../adm/beispiel-436.html">ADM 436</a> – Rechenregel (−a)b = −(ab) in Ringen <em>(Ringe (Rechenregeln aus den Axiomen))</em></li>
+<li><a href="../adm/beispiel-437.html">ADM 437</a> – Rechenregel a(−b) = −(ab) in Ringen <em>(Ringe (Rechenregeln aus den Axiomen))</em></li>
+<li><a href="../adm/beispiel-438.html">ADM 438</a> – Rechenregel (−a)(−b) = ab in Ringen <em>(Ringe (Rechenregeln aus den Axiomen))</em></li>
+<li><a href="../adm/beispiel-439.html">ADM 439</a> – R × R mit komponentenweisen Operationen ist ein Ring <em>(Ringe (direktes Produkt))</em></li>
+<li><a href="../adm/beispiel-440.html">ADM 440</a> – Direktes Produkt R₁ × R₂ zweier Ringe ist ein Ring <em>(Ringe (direktes Produkt))</em></li>
+<li><a href="../adm/beispiel-441.html">ADM 441</a> – Aus a² = a folgt a + a = 0 (Boolescher Ring) <em>(Ringe (Boolesche Ringe))</em></li>
+<li><a href="../adm/beispiel-442.html">ADM 442</a> – Boolesche Ringe sind kommutativ <em>(Ringe (Boolesche Ringe))</em></li>
+<li><a href="../adm/beispiel-443.html">ADM 443</a> – Formale Potenzreihen R[[z]] bilden einen Ring <em>(Ringe (formale Potenzreihen, Integritätsring))</em></li>
+<li><a href="../adm/beispiel-444.html">ADM 444</a> – Welche Eigenschaften vererben sich von R auf R × R? <em>(Ringe (direktes Produkt))</em></li>
+<li><a href="../adm/beispiel-445.html">ADM 445</a> – Potenzreihen ohne konstanten Term bilden ein Ideal <em>(Ringe (Ideale))</em></li>
+<li><a href="../adm/beispiel-446.html">ADM 446</a> – Durchschnitt und Vereinigung zweier Ideale <em>(Ringe (Ideale))</em></li>
+<li><a href="../adm/beispiel-447.html">ADM 447</a> – Kleinstes Ideal, das eine Menge A umfasst <em>(Ringe (Ideale, erzeugtes Ideal))</em></li>
+<li><a href="../adm/beispiel-448.html">ADM 448</a> – I₁ × I₂ ist ein Ideal von R × R <em>(Ringe (Ideale im direkten Produkt))</em></li>
+<li><a href="../adm/beispiel-449.html">ADM 449</a> – Urbild eines Ideals unter einem Ringhomomorphismus <em>(Ringe (Ideale, Ringhomomorphismen))</em></li>
+<li><a href="../adm/beispiel-450.html">ADM 450</a> – Quadratische Gleichung 4x² + 7x + 7 = 0 über ℤ₁₁ <em>(Körper (quadratische Gleichungen in ℤₚ))</em></li>
+<li><a href="../adm/beispiel-451.html">ADM 451</a> – Quadratische Gleichung 3x² + 2x + 6 = 0 über ℤ₇ <em>(Körper (quadratische Gleichungen in ℤₚ))</em></li>
+<li><a href="../adm/beispiel-452.html">ADM 452</a> – Quadratische Gleichung 2x² + x + 7 = 0 über ℤ₁₃ <em>(Körper (quadratische Gleichungen in ℤₚ))</em></li>
+<li><a href="../adm/beispiel-453.html">ADM 453</a> – Irreduzibilität von x² + x + 1 über ℚ und ℤ₃ <em>(Polynome (Irreduzibilität, Nullstellenkriterium))</em></li>
+<li><a href="../adm/beispiel-454.html">ADM 454</a> – Irreduzibilität von x² + x + 1 über ℝ und ℤ₅ <em>(Polynome (Irreduzibilität, Nullstellenkriterium))</em></li>
+<li><a href="../adm/beispiel-455.html">ADM 455</a> – Irreduzibilität von x² + 3 über ℚ und ℤ₅ <em>(Polynome (Irreduzibilität, Nullstellenkriterium))</em></li>
+<li><a href="../adm/beispiel-456.html">ADM 456</a> – Irreduzibilität von x³ + x² + 5 über ℚ und ℤ₇ <em>(Polynome (Irreduzibilität, rationale Nullstellen))</em></li>
+<li><a href="../adm/beispiel-457.html">ADM 457</a> – Irreduzibilität von x³ − x² + 1 über ℚ und ℤ₅ <em>(Polynome (Irreduzibilität, rationale Nullstellen))</em></li>
+<li><a href="../adm/beispiel-458.html">ADM 458</a> – (ℝ, min, max) und (ℕ∖{0}, ggT, kgV) als Verbände <em>(Verbände (distributiv, Boolesche Algebra))</em></li>
+<li><a href="../adm/beispiel-459.html">ADM 459</a> – Potenzmengenverband und endlich-coendliche Mengen <em>(Verbände (Mengenverbände, Boolesche Algebra))</em></li>
+<li><a href="../adm/beispiel-460.html">ADM 460</a> – Schranken und Eindeutigkeit des Komplements <em>(Boolesche Algebren (Rechenregeln beweisen))</em></li>
+<li><a href="../adm/beispiel-461.html">ADM 461</a> – Komplemente im Teilerverband von 60 <em>(Verbände (Komplemente, Teilerverband))</em></li>
+<li><a href="../adm/beispiel-462.html">ADM 462</a> – Kein Verband mit 5 Elementen ist eine Boolesche Algebra <em>(Boolesche Algebren (Hasse-Diagramme, Komplemente))</em></li>
+<li><a href="../adm/beispiel-463.html">ADM 463</a> – Doppeltes Komplement und Gesetze von De Morgan <em>(Boolesche Algebren (Rechenregeln beweisen))</em></li>
+</ul>
+<h3 id="aufgaben-zum-lineare-algebra-5">Lineare Algebra</h3>
+<p>Pflicht: ein LGS mit Parameter, eine Inverse, eine Eigenwertaufgabe.</p>
+<ul>
+<li><a href="../adm/beispiel-464.html">ADM 464</a> – ℝ² mit (x₁+y₁, 0) und (λx₁, 0) – Vektorraum? <em>(Vektorräume (Axiome prüfen))</em></li>
+<li><a href="../adm/beispiel-465.html">ADM 465</a> – ℝ² mit (0, x₂+y₂) und (0, λx₂) – Vektorraum? <em>(Vektorräume (Axiome prüfen))</em></li>
+<li><a href="../adm/beispiel-466.html">ADM 466</a> – ℝ² mit (x₂+y₁, x₁+y₂) – Vektorraum? <em>(Vektorräume (Axiome prüfen))</em></li>
+<li><a href="../adm/beispiel-467.html">ADM 467</a> – ℝ² mit (x₁+y₂, x₂+y₁) – Vektorraum? <em>(Vektorräume (Axiome prüfen))</em></li>
+<li><a href="../adm/beispiel-468.html">ADM 468</a> – ℝ² mit (x₁+y₁, 0) und üblicher Skalarmultiplikation <em>(Vektorräume (Axiome prüfen))</em></li>
+<li><a href="../adm/beispiel-469.html">ADM 469</a> – ℝ² mit (0, x₂+y₂) und (x₁, λx₂) – Vektorraum? <em>(Vektorräume (Axiome prüfen))</em></li>
+<li><a href="../adm/beispiel-470.html">ADM 470</a> – W = {(x,y,z) | x = 2y} als Unterraum des ℝ³ <em>(Vektorräume (Unterraumkriterium))</em></li>
+<li><a href="../adm/beispiel-471.html">ADM 471</a> – W = {(x,y,z) | y = −z} als Unterraum des ℝ³ <em>(Vektorräume (Unterraumkriterium))</em></li>
+<li><a href="../adm/beispiel-472.html">ADM 472</a> – W = {(x,y,z) | x + y + z = 0} als Unterraum des ℝ³ <em>(Vektorräume (Unterraumkriterium))</em></li>
+<li><a href="../adm/beispiel-473.html">ADM 473</a> – W = {(x,y,z) | xy = 0} – Vereinigung zweier Ebenen <em>(Vektorräume (Unterraumkriterium, Gegenbeispiel))</em></li>
+<li><a href="../adm/beispiel-474.html">ADM 474</a> – W = {(x,y,z) | x + y + z ≤ 0} – Halbraum <em>(Vektorräume (Unterraumkriterium, Gegenbeispiel))</em></li>
+<li><a href="../adm/beispiel-475.html">ADM 475</a> – W = {(x,y,z) | x + y + z ≥ 0} – Halbraum <em>(Vektorräume (Unterraumkriterium, Gegenbeispiel))</em></li>
+<li><a href="../adm/beispiel-476.html">ADM 476</a> – W = {(x,y,z) | x + y + z = 0} (Variante über Kern/Span) <em>(Vektorräume (Unterraum als Kern, Erzeugnis))</em></li>
+<li><a href="../adm/beispiel-477.html">ADM 477</a> – W = {(x,y,z) | x = 2z} als Unterraum des ℝ³ <em>(Vektorräume (Unterraumkriterium))</em></li>
+<li><a href="../adm/beispiel-478.html">ADM 478</a> – W = {(x,y,z) | x = −z} als Unterraum des ℝ³ <em>(Vektorräume (Unterraumkriterium))</em></li>
+<li><a href="../adm/beispiel-479.html">ADM 479</a> – W = {(x,y,z) | xy = 0} (Variante mit allgemeinem Argument) <em>(Vektorräume (Unterraumkriterium, Gegenbeispiel))</em></li>
+<li><a href="../adm/beispiel-480.html">ADM 480</a> – W = {(x,y,z) | x² + y² = 1} – Zylindermantel <em>(Vektorräume (Unterraumkriterium, Gegenbeispiel))</em></li>
+<li><a href="../adm/beispiel-481.html">ADM 481</a> – W = {(x,y,z) | x² + y² = 0} – die z-Achse <em>(Vektorräume (Unterraumkriterium))</em></li>
+<li><a href="../adm/beispiel-482.html">ADM 482</a> – Ungerade Funktionen als Unterraum <em>(Vektorräume (Unterraumkriterium, Funktionenraum))</em></li>
+<li><a href="../adm/beispiel-483.html">ADM 483</a> – Gerade Funktionen als Unterraum <em>(Vektorräume (Unterraumkriterium, Funktionenraum))</em></li>
+<li><a href="../adm/beispiel-484.html">ADM 484</a> – ℚ[√5] als Vektorraum über ℚ <em>(Vektorräume (Unterraum von ℝ über ℚ))</em></li>
+<li><a href="../adm/beispiel-485.html">ADM 485</a> – ℚ[√7] als Vektorraum über ℚ <em>(Vektorräume (Axiome direkt nachweisen))</em></li>
+<li><a href="../adm/beispiel-486.html">ADM 486</a> – ℂ als Vektorraum über ℝ <em>(Vektorräume (Körpererweiterung als Vektorraum))</em></li>
+<li><a href="../adm/beispiel-487.html">ADM 487</a> – λ·o = o und 0·a = o in jedem Vektorraum <em>(Vektorräume (Rechenregeln aus den Axiomen))</em></li>
+<li><a href="../adm/beispiel-488.html">ADM 488</a> – (−λ)a = −(λa) in jedem Vektorraum <em>(Vektorräume (Rechenregeln aus den Axiomen))</em></li>
+<li><a href="../adm/beispiel-489.html">ADM 489</a> – λ(−a) = −(λa) in jedem Vektorraum <em>(Vektorräume (Rechenregeln aus den Axiomen))</em></li>
+<li><a href="../adm/beispiel-490.html">ADM 490</a> – (−λ)(−a) = λa in jedem Vektorraum <em>(Vektorräume (Rechenregeln aus den Axiomen))</em></li>
+<li><a href="../adm/beispiel-491.html">ADM 491</a> – Polynome vom Grad ≤ 4 über ℚ bilden einen Vektorraum <em>(Vektorräume (Nachweis der Axiome))</em></li>
+<li><a href="../adm/beispiel-492.html">ADM 492</a> – Kleinster Unterraum mit x und x³ <em>(Vektorräume (lineare Hülle))</em></li>
+<li><a href="../adm/beispiel-493.html">ADM 493</a> – Kleinster Unterraum mit x − x² und x + x³ <em>(Vektorräume (lineare Hülle))</em></li>
+<li><a href="../adm/beispiel-494.html">ADM 494</a> – Kleinster Unterraum mit drei quadratischen Polynomen <em>(Vektorräume (lineare Hülle, lineare Abhängigkeit))</em></li>
+<li><a href="../adm/beispiel-495.html">ADM 495</a> – Kleinster Unterraum mit 1 + x − x², −1 + 5x − 4x², 4 − 2x + x² <em>(Vektorräume (lineare Hülle, lineare Abhängigkeit))</em></li>
+<li><a href="../adm/beispiel-496.html">ADM 496</a> – Polynome vom Grad ≤ 3 und eine Basis aus Polynomen 3. Grades <em>(Vektorräume (Axiome, Basis))</em></li>
+<li><a href="../adm/beispiel-497.html">ADM 497</a> – Kleinster Unterraum mit x und x² (reelle Polynome) <em>(Vektorräume (lineare Hülle))</em></li>
+<li><a href="../adm/beispiel-498.html">ADM 498</a> – Kleinster Unterraum mit 2x² − x³, 3x² − x − 1, x² + 3x³ <em>(Vektorräume (lineare Hülle, Dimension))</em></li>
+<li><a href="../adm/beispiel-499.html">ADM 499</a> – Kleinster Unterraum mit 2x² − x³, 2x² − 5x + 2, x² + 3x³ <em>(Vektorräume (lineare Hülle, Dimension))</em></li>
+<li><a href="../adm/beispiel-500.html">ADM 500</a> – Basis des ℝ³ aus (1,2,4), (2,4,1), (4,2,1) <em>(Basis (Determinante, lineare Unabhängigkeit))</em></li>
+<li><a href="../adm/beispiel-501.html">ADM 501</a> – Ist {(−1,4,−4), (2,−4,7), (3,2,1)} eine Basis des ℝ³? <em>(Basis (Determinante, lineare Unabhängigkeit))</em></li>
+<li><a href="../adm/beispiel-502.html">ADM 502</a> – Ist {(0,7,4), (−2,4,−5), (6,2,−1)} eine Basis des ℝ³? <em>(Basis (Determinante, lineare Unabhängigkeit))</em></li>
+<li><a href="../adm/beispiel-503.html">ADM 503</a> – x₁, x₂, x₃ unabhängig ⇔ x₁ + x₂, x₂ + x₃, x₃ unabhängig <em>(Lineare Unabhängigkeit (Beweis))</em></li>
+<li><a href="../adm/beispiel-504.html">ADM 504</a> – x₁, x₂, x₃ unabhängig ⇔ x₁ + x₂ + x₃, x₂ + x₃, x₃ unabhängig <em>(Lineare Unabhängigkeit (Beweis))</em></li>
+<li><a href="../adm/beispiel-505.html">ADM 505</a> – x₁, x₂, x₃ unabhängig ⇔ x₁ − x₂, x₂, x₂ − x₃ unabhängig <em>(Lineare Unabhängigkeit (Beweis))</em></li>
+<li><a href="../adm/beispiel-506.html">ADM 506</a> – Lineare Unabhängigkeit von (1,2,3,4), (2,3,4,5), (3,4,5,6) im ℝ⁴ <em>(Lineare Unabhängigkeit (Gauß-Verfahren))</em></li>
+<li><a href="../adm/beispiel-507.html">ADM 507</a> – Lineare Unabhängigkeit von (1,2,3,4), (2,3,4,5), (3,4,5,6) in ℤ₇⁴ <em>(Lineare Unabhängigkeit (Gauß-Verfahren über ℤ₇))</em></li>
+<li><a href="../adm/beispiel-508.html">ADM 508</a> – Lineare Unabhängigkeit von (1,2,3,4), (2,3,4,5), (3,4,5,6) in ℤ₁₁⁴ <em>(Lineare Unabhängigkeit (Gauß-Verfahren über ℤ₁₁))</em></li>
+<li><a href="../adm/beispiel-509.html">ADM 509</a> – Lineare Unabhängigkeit von (4,3,2,1), (2,3,4,5), (3,4,−5,1) im ℝ⁴ <em>(Lineare Unabhängigkeit (Gauß-Verfahren))</em></li>
+<li><a href="../adm/beispiel-510.html">ADM 510</a> – Lineare Unabhängigkeit von (−1,3,2,−1), (2,2,−1,1), (3,−1,−2,2) <em>(Lineare Unabhängigkeit (Gauß-Verfahren))</em></li>
+<li><a href="../adm/beispiel-511.html">ADM 511</a> – Lineare Unabhängigkeit von (−3,3,0,−2), (0,7,−1,3), (−3,1,0,−4) <em>(Lineare Unabhängigkeit (Gauß-Verfahren))</em></li>
+<li><a href="../adm/beispiel-512.html">ADM 512</a> – Lineare Unabhängigkeit von (1,2,3,4), (2,3,4,1), (3,4,2,1) in ℤ₅⁴ <em>(Lineare Unabhängigkeit (Gauß-Verfahren über ℤ₅))</em></li>
+<li><a href="../adm/beispiel-513.html">ADM 513</a> – Unabhängigkeit von 1 + x + x³, 3 − x + x², −5 + x + x² − x³ <em>(Lineare Unabhängigkeit (Polynome, Koeffizientenvergleich))</em></li>
+<li><a href="../adm/beispiel-514.html">ADM 514</a> – Unabhängigkeit von 1 − x + x³, 3 − x² + x³, −5 + 3x + x² − 4x³ <em>(Lineare Unabhängigkeit (Polynome, Koeffizientenvergleich))</em></li>
+<li><a href="../adm/beispiel-515.html">ADM 515</a> – Unabhängigkeit von 1 − x − 3x², 2 − 2x², 3 + 3x − 2x² <em>(Lineare Unabhängigkeit (Polynome, Determinante))</em></li>
+<li><a href="../adm/beispiel-516.html">ADM 516</a> – Sind sin und cos linear unabhängig? <em>(Lineare Unabhängigkeit (Funktionenraum, Einsetzen))</em></li>
+<li><a href="../adm/beispiel-517.html">ADM 517</a> – Sind sin(x) und sin(2x) linear unabhängig? <em>(Lineare Unabhängigkeit (Funktionenraum, Einsetzen))</em></li>
+<li><a href="../adm/beispiel-518.html">ADM 518</a> – Sind cos(x) und cos(2x) linear unabhängig? <em>(Lineare Unabhängigkeit (Funktionenraum, Einsetzen))</em></li>
+<li><a href="../adm/beispiel-519.html">ADM 519</a> – Sind cos(x) und eˣ linear unabhängig? <em>(Lineare Unabhängigkeit (Funktionenraum, Einsetzen))</em></li>
+<li><a href="../adm/beispiel-520.html">ADM 520</a> – Sind e⁻ˣ, eˣ und x·eˣ linear unabhängig? <em>(Lineare Unabhängigkeit (Funktionenraum, Ableiten))</em></li>
+<li><a href="../adm/beispiel-521.html">ADM 521</a> – Sind eˣ, x·eˣ und x²·eˣ linear unabhängig? <em>(Lineare Unabhängigkeit (Funktionenraum, Polynomargument))</em></li>
+<li><a href="../adm/beispiel-522.html">ADM 522</a> – Sind 1, eˣ und e³ˣ linear unabhängig? <em>(Lineare Unabhängigkeit (Funktionenraum, Ableiten))</em></li>
+<li><a href="../adm/beispiel-523.html">ADM 523</a> – Sind I₂, A, A² linear unabhängig? (A = ((1,2),(3,−2))) <em>(Lineare Unabhängigkeit (Matrizenraum, Cayley-Hamilton))</em></li>
+<li><a href="../adm/beispiel-524.html">ADM 524</a> – Sind I₂, A, A² linear unabhängig? (A = ((−1,1),(3,−2))) <em>(Lineare Unabhängigkeit (Matrizenraum, Cayley-Hamilton))</em></li>
+<li><a href="../adm/beispiel-525.html">ADM 525</a> – Sind A, B und B² linear unabhängig? <em>(Lineare Unabhängigkeit (Matrizenraum))</em></li>
+<li><a href="../adm/beispiel-526.html">ADM 526</a> – Sind A, B und A·B linear unabhängig? <em>(Lineare Unabhängigkeit (Matrizenraum))</em></li>
+<li><a href="../adm/beispiel-527.html">ADM 527</a> – Zerlegung in symmetrischen und schiefsymmetrischen Teil <em>(Matrizen (Transponierte, Symmetrie))</em></li>
+<li><a href="../adm/beispiel-528.html">ADM 528</a> – Ist A(x₁,x₂,x₃) = (7x₁ + 5x₂, x₁ − 2x₃) linear? <em>(Lineare Abbildungen (Nachweis, Abbildungsmatrix))</em></li>
+<li><a href="../adm/beispiel-529.html">ADM 529</a> – Ist A(x₁,x₂,x₃) = (3x₁ + 5x₂, x₁ − 3x₃) linear? <em>(Lineare Abbildungen (Nachweis, Abbildungsmatrix))</em></li>
+<li><a href="../adm/beispiel-530.html">ADM 530</a> – Ist A(x₁,x₂,x₃) = (3x₁ + 5x₂ − x₃, −3x₂) linear? <em>(Lineare Abbildungen (Nachweis, Abbildungsmatrix))</em></li>
+<li><a href="../adm/beispiel-531.html">ADM 531</a> – Teilräume von ℂ³ – z₁ + z₂ = z₃ und z₂ = −z₁ <em>(Teilräume (Teilraumkriterium, Dimension))</em></li>
+<li><a href="../adm/beispiel-532.html">ADM 532</a> – Teilräume von ℂ³ – z₁ − z₂ = z₃ und z₂ = z₁ <em>(Teilräume (Teilraumkriterium, Dimension))</em></li>
+<li><a href="../adm/beispiel-533.html">ADM 533</a> – Teilräume von ℂ³ – z₁ = 2z₂ = 3z₃ und z₂ = 0 <em>(Teilräume (Teilraumkriterium, Dimension))</em></li>
+<li><a href="../adm/beispiel-534.html">ADM 534</a> – Kern, Bild und Matrix von f mit f(1,0) = f(2,3) = (1,−2) <em>(Lineare Abbildungen (Kern, Bild, Rang))</em></li>
+<li><a href="../adm/beispiel-535.html">ADM 535</a> – Kern, Bild und Matrix von f mit f(0,1) = f(3,2) = (1,−1) <em>(Lineare Abbildungen (Kern, Bild, Rang))</em></li>
+<li><a href="../adm/beispiel-536.html">ADM 536</a> – Kern, Bild und Matrix von f mit f(1,1) = (1,0), f(2,1) = (0,1) <em>(Lineare Abbildungen (Kern, Bild, Rang))</em></li>
+<li><a href="../adm/beispiel-537.html">ADM 537</a> – Rohstoffkosten bei zwei Lieferanten (Matrizenprodukt) <em>(Matrizen (Anwendung, Matrizenmultiplikation))</em></li>
+<li><a href="../adm/beispiel-538.html">ADM 538</a> – Kosten für Rohstoffe und Arbeit aus den Herstellungskosten <em>(Lineare Gleichungssysteme (Anwendung, Gauß-Verfahren))</em></li>
+<li><a href="../adm/beispiel-539.html">ADM 539</a> – Die regulären n×n-Matrizen bilden eine Gruppe <em>(Matrizen (Gruppe GLₙ, Determinantenmultiplikationssatz))</em></li>
+<li><a href="../adm/beispiel-540.html">ADM 540</a> – Matrizen mit det B = ±1 bilden einen Normalteiler von GLₙ <em>(Matrizen (Normalteiler, Determinante))</em></li>
+<li><a href="../adm/beispiel-541.html">ADM 541</a> – Matrizen mit positiver Determinante bilden eine Gruppe <em>(Matrizen (Gruppe, Determinantenmultiplikationssatz))</em></li>
+<li><a href="../adm/beispiel-542.html">ADM 542</a> – Matrizen mit det B = 1 bilden einen Normalteiler <em>(Matrizen (Normalteiler, Determinante))</em></li>
+<li><a href="../adm/beispiel-543.html">ADM 543</a> – Matrizen mit rationaler Determinante ≠ 0 bilden eine Gruppe <em>(Matrizen (Gruppe, Determinantenmultiplikationssatz))</em></li>
+<li><a href="../adm/beispiel-544.html">ADM 544</a> – Ableitung D auf ℝₙ[x] – linear, injektiv, surjektiv? <em>(Lineare Abbildungen (Polynomraum, Kern, Bild))</em></li>
+<li><a href="../adm/beispiel-545.html">ADM 545</a> – Verschiebung E(p(x)) = p(x+1) auf ℝₙ[x] <em>(Lineare Abbildungen (Polynomraum, Kern, Bild))</em></li>
+<li><a href="../adm/beispiel-546.html">ADM 546</a> – Differenzenoperator F(p(x)) = p(x+1) − p(x) auf ℝₙ[x] <em>(Lineare Abbildungen (Polynomraum, Kern, Bild))</em></li>
+<li><a href="../adm/beispiel-547.html">ADM 547</a> – Matrix der Ableitung D bezüglich der Monombasis <em>(Lineare Abbildungen (Darstellungsmatrix, Polynomraum))</em></li>
+<li><a href="../adm/beispiel-548.html">ADM 548</a> – Matrix der Verschiebung E(p(x)) = p(x+1) – Pascal-Matrix <em>(Lineare Abbildungen (Darstellungsmatrix, Polynomraum))</em></li>
+<li><a href="../adm/beispiel-549.html">ADM 549</a> – Matrix des Differenzenoperators F(p(x)) = p(x+1) − p(x) <em>(Lineare Abbildungen (Darstellungsmatrix, Polynomraum))</em></li>
+<li><a href="../adm/beispiel-550.html">ADM 550</a> – Integration I auf ℝ[x] – linear, injektiv, surjektiv? <em>(Lineare Abbildungen (Polynomraum, Kern, Bild))</em></li>
+<li><a href="../adm/beispiel-551.html">ADM 551</a> – Verschiebung S(p(x)) = p(x−1) auf ℝ[x] <em>(Lineare Abbildungen (Polynomraum, Bijektivität))</em></li>
+<li><a href="../adm/beispiel-552.html">ADM 552</a> – Zweite Ableitung A auf ℝₙ[x] – Linearität und Matrix <em>(Lineare Abbildungen (Darstellungsmatrix, Polynomraum))</em></li>
+<li><a href="../adm/beispiel-553.html">ADM 553</a> – Lineares 4×4-Gleichungssystem mit dem Gauß-Verfahren <em>(Lineare Gleichungssysteme (Gauß-Verfahren))</em></li>
+<li><a href="../adm/beispiel-554.html">ADM 554</a> – Gleichungssystem über ℝ und über ℤ₂ (3 Gleichungen, 4 Unbekannte) <em>(Lineare Gleichungssysteme (Gauß-Verfahren über ℝ und ℤ₂))</em></li>
+<li><a href="../adm/beispiel-555.html">ADM 555</a> – Gleichungssystem über ℝ und über ℤ₂ (Variante mit −3x₁) <em>(Lineare Gleichungssysteme (Gauß-Verfahren über ℝ und ℤ₂))</em></li>
+<li><a href="../adm/beispiel-556.html">ADM 556</a> – Gleichungssystem über ℝ und über ℤ₃ (3 Gleichungen, 4 Unbekannte) <em>(Lineare Gleichungssysteme (Gauß-Verfahren über ℝ und ℤ₃))</em></li>
+<li><a href="../adm/beispiel-557.html">ADM 557</a> – 3×3-Gleichungssystem über ℚ und über ℤ₃ <em>(Lineare Gleichungssysteme (Gauß-Verfahren über ℚ und ℤ₃))</em></li>
+<li><a href="../adm/beispiel-558.html">ADM 558</a> – 3×3-Gleichungssystem über ℚ und über ℤ₁₁ <em>(Lineare Gleichungssysteme (Gauß-Verfahren über ℚ und ℤ₁₁))</em></li>
+<li><a href="../adm/beispiel-559.html">ADM 559</a> – Drei Ebenen mit vorgegebener Lage – Systemmatrix angeben <em>(Lineare Gleichungssysteme (Geometrie, Ebenen im ℝ³))</em></li>
+<li><a href="../adm/beispiel-560.html">ADM 560</a> – Drei Ebenen – gemeinsame z-Achse bzw. zwei parallele Ebenen <em>(Lineare Gleichungssysteme (Geometrie, Ebenen im ℝ³))</em></li>
+<li><a href="../adm/beispiel-561.html">ADM 561</a> – Rang einer 4×5-Matrix mit arithmetischen Zeilen <em>(Matrizen (Rang, Gauß-Verfahren))</em></li>
+<li><a href="../adm/beispiel-562.html">ADM 562</a> – Rang einer 4×5-Matrix (Gauß-Verfahren, Rang 3) <em>(Matrizen (Rang, Gauß-Verfahren))</em></li>
+<li><a href="../adm/beispiel-563.html">ADM 563</a> – Rang einer 4×6-Matrix (voller Zeilenrang) <em>(Matrizen (Rang, Gauß-Verfahren))</em></li>
+<li><a href="../adm/beispiel-564.html">ADM 564</a> – Rang einer 4×5-Matrix (Gauß-Verfahren, Rang 4) <em>(Matrizen (Rang, Gauß-Verfahren))</em></li>
+<li><a href="../adm/beispiel-565.html">ADM 565</a> – Rang einer 4×5-Matrix mit geänderter erster Zeile <em>(Matrizen (Rang, Gauß-Verfahren))</em></li>
+<li><a href="../adm/beispiel-566.html">ADM 566</a> – Rang einer 4×5-Matrix mit alternierenden Vorzeichen <em>(Matrizen (Rang, Gauß-Verfahren))</em></li>
+<li><a href="../adm/beispiel-567.html">ADM 567</a> – Rang einer 4×6-Matrix mit Schachbrett-Vorzeichen <em>(Matrizen (Rang, Gauß-Verfahren))</em></li>
+<li><a href="../adm/beispiel-568.html">ADM 568</a> – Rang einer 4×6-Matrix – die letzte Spalte stört das Muster <em>(Matrizen (Rang, Gauß-Verfahren))</em></li>
+<li><a href="../adm/beispiel-569.html">ADM 569</a> – Rang einer 4×6-Matrix mit Nullen in der ersten Zeile <em>(Matrizen (Rang, Gauß-Verfahren))</em></li>
+<li><a href="../adm/beispiel-570.html">ADM 570</a> – Rang einer 4×6-Matrix (Pivot in der zweiten Spalte) <em>(Matrizen (Rang, Gauß-Verfahren))</em></li>
+<li><a href="../adm/beispiel-571.html">ADM 571</a> – Rang der n×n-Matrix mit Einträgen 3(i+j) − 4 <em>(Matrizen (Rang, allgemeines n))</em></li>
+<li><a href="../adm/beispiel-572.html">ADM 572</a> – Rang der n×n-Matrix mit Einträgen 4(i+j) − 6 <em>(Matrizen (Rang, allgemeines n))</em></li>
+<li><a href="../adm/beispiel-573.html">ADM 573</a> – Inverse einer 3×3-Matrix mit dem Gauß-Jordan-Verfahren <em>(Matrizen (Inverse Matrix, Gauß-Jordan))</em></li>
+<li><a href="../adm/beispiel-574.html">ADM 574</a> – Inverse einer 3×3-Matrix über die adjungierte Matrix <em>(Matrizen (Inverse Matrix, Adjunkte))</em></li>
+<li><a href="../adm/beispiel-575.html">ADM 575</a> – Inverse einer 3×3-Matrix (Gauß-Jordan mit Zeilentausch) <em>(Matrizen (Inverse Matrix, Gauß-Jordan))</em></li>
+<li><a href="../adm/beispiel-576.html">ADM 576</a> – Inverse einer 3×3-Matrix mit Kofaktoren <em>(Matrizen (Inverse Matrix, Adjunkte))</em></li>
+<li><a href="../adm/beispiel-577.html">ADM 577</a> – Dritte Potenz einer unteren Dreiecksmatrix (nilpotent) <em>(Matrizen (Matrizenmultiplikation, Nilpotenz))</em></li>
+<li><a href="../adm/beispiel-578.html">ADM 578</a> – Dritte Potenz einer oberen Dreiecksmatrix (nilpotent) <em>(Matrizen (Matrizenmultiplikation, Nilpotenz))</em></li>
+<li><a href="../adm/beispiel-579.html">ADM 579</a> – Matrizenprodukt und Determinantenmultiplikationssatz <em>(Determinanten (Produktsatz det(AB) = det A · det B))</em></li>
+<li><a href="../adm/beispiel-580.html">ADM 580</a> – Produkt zweier 3×3-Matrizen und det(AB) = det A · det B <em>(Determinanten (Produktsatz det(AB) = det A · det B))</em></li>
+<li><a href="../adm/beispiel-581.html">ADM 581</a> – 4×4-Determinante mit Gauß-Elimination <em>(Determinanten (Zeilenumformungen, Dreiecksform))</em></li>
+<li><a href="../adm/beispiel-582.html">ADM 582</a> – 4×4-Determinante durch Umformen auf Dreiecksgestalt <em>(Determinanten (Zeilenumformungen, Dreiecksform))</em></li>
+<li><a href="../adm/beispiel-583.html">ADM 583</a> – 4×4-Determinante mit Nullen in der ersten Spalte <em>(Determinanten (Zeilenumformungen, Dreiecksform))</em></li>
+<li><a href="../adm/beispiel-584.html">ADM 584</a> – Determinante einer Matrix mit arithmetischen Zeilen <em>(Determinanten (lineare Abhängigkeit, Zeilenumformungen))</em></li>
+<li><a href="../adm/beispiel-585.html">ADM 585</a> – 4×4-Determinante mit dem Entwicklungssatz von Laplace <em>(Determinanten (Laplace-Entwicklung))</em></li>
+<li><a href="../adm/beispiel-586.html">ADM 586</a> – Laplace-Entwicklung einer 4×4-Determinante nach Zeile 3 <em>(Determinanten (Laplace-Entwicklung))</em></li>
+<li><a href="../adm/beispiel-587.html">ADM 587</a> – Laplace-Entwicklung nach der ersten Spalte <em>(Determinanten (Laplace-Entwicklung))</em></li>
+<li><a href="../adm/beispiel-588.html">ADM 588</a> – Laplace-Entwicklung einer singulären 4×4-Matrix <em>(Determinanten (Laplace-Entwicklung))</em></li>
+<li><a href="../adm/beispiel-589.html">ADM 589</a> – Nichtsingularität, Inverse und Probe AA⁻¹ = A⁻¹A = I <em>(Matrizen (Inverse Matrix, Determinante))</em></li>
+<li><a href="../adm/beispiel-590.html">ADM 590</a> – Singularität in Abhängigkeit von x und Inverse für x = 1 <em>(Determinanten (Parameterabhängigkeit, Inverse Matrix))</em></li>
+<li><a href="../adm/beispiel-591.html">ADM 591</a> – Singuläre Parameterwerte und Inverse für x = −1 <em>(Determinanten (Parameterabhängigkeit, Inverse Matrix))</em></li>
+<li><a href="../adm/beispiel-592.html">ADM 592</a> – Zwei rationale Singularitätsstellen und Inverse für x = 2 <em>(Determinanten (Parameterabhängigkeit, Inverse Matrix))</em></li>
+<li><a href="../adm/beispiel-593.html">ADM 593</a> – Kubische Determinante in x und Inverse für x = −2 <em>(Determinanten (Parameterabhängigkeit, Inverse Matrix))</em></li>
+<li><a href="../adm/beispiel-594.html">ADM 594</a> – Singularität über Z_p und Inverse modulo 5 <em>(Matrizen über endlichen Körpern (Determinante, Inverse mod p))</em></li>
+<li><a href="../adm/beispiel-595.html">ADM 595</a> – Singularität über Z_p und Inverse modulo 3 <em>(Matrizen über endlichen Körpern (Determinante, Inverse mod p))</em></li>
+<li><a href="../adm/beispiel-596.html">ADM 596</a> – Eigenwerte und Eigenvektoren einer symmetrischen 2×2-Matrix <em>(Eigenwerte (charakteristisches Polynom, Eigenräume))</em></li>
+<li><a href="../adm/beispiel-597.html">ADM 597</a> – Eigenwerte einer singulären 2×2-Matrix (Eigenwert 0) <em>(Eigenwerte (charakteristisches Polynom, Eigenräume))</em></li>
+<li><a href="../adm/beispiel-598.html">ADM 598</a> – Eigenwerte einer 3×3-Matrix mit doppeltem Eigenwert −1/2 <em>(Eigenwerte (charakteristisches Polynom, mehrdimensionaler Eigenraum))</em></li>
+<li><a href="../adm/beispiel-599.html">ADM 599</a> – Symmetrische 3×3-Matrix mit Eigenwerten −9, 9, 18 <em>(Eigenwerte (charakteristisches Polynom, Eigenräume))</em></li>
+<li><a href="../adm/beispiel-600.html">ADM 600</a> – Doppelter Eigenwert mit zweidimensionalem Eigenraum <em>(Eigenwerte (charakteristisches Polynom, Eigenräume, Diagonalisierbarkeit))</em></li>
+<li><a href="../adm/beispiel-601.html">ADM 601</a> – Eigenwerte 2 und 3 (doppelt) einer 3×3-Matrix <em>(Eigenwerte (charakteristisches Polynom, Eigenräume, Diagonalisierbarkeit))</em></li>
+<li><a href="../adm/beispiel-602.html">ADM 602</a> – Dreifacher Eigenwert mit nur eindimensionalem Eigenraum <em>(Eigenwerte (charakteristisches Polynom, Eigenräume, Diagonalisierbarkeit))</em></li>
+<li><a href="../adm/beispiel-603.html">ADM 603</a> – Eigenwerte einer 4×4-Blockdiagonalmatrix <em>(Eigenwerte (Blockmatrizen, Eigenräume, Diagonalisierbarkeit))</em></li>
+<li><a href="../adm/beispiel-604.html">ADM 604</a> – Drehstreckung im R² aus zwei Bildvektoren <em>(Lineare Abbildungen (Matrixdarstellung, Geometrie, Eigenwerte))</em></li>
+<li><a href="../adm/beispiel-605.html">ADM 605</a> – Existenz linearer Abbildungen R² → R³ und die Matrix AAᵀ <em>(Lineare Abbildungen (Existenz, Matrixdarstellung, Determinante, Kern))</em></li>
+<li><a href="../adm/beispiel-606.html">ADM 606</a> – Längen, Winkel und Spatvolumen im R³ <em>(Skalarprodukt (Länge, Winkel, Spatprodukt))</em></li>
+<li><a href="../adm/beispiel-607.html">ADM 607</a> – Längen, Winkel und Spatvolumen (zweites Zahlenbeispiel) <em>(Skalarprodukt (Länge, Winkel, Spatprodukt))</em></li>
+<li><a href="../adm/beispiel-608.html">ADM 608</a> – Längen, Winkel und Spatvolumen (drittes Zahlenbeispiel) <em>(Skalarprodukt (Länge, Winkel, Spatprodukt))</em></li>
+<li><a href="../adm/beispiel-609.html">ADM 609</a> – Länge und Winkel bezüglich eines verallgemeinerten Skalarprodukts <em>(Skalarprodukt (Gram-Matrix, Länge, Winkel))</em></li>
+<li><a href="../adm/beispiel-610.html">ADM 610</a> – Länge und Winkel bezüglich einer anderen Gram-Matrix <em>(Skalarprodukt (Gram-Matrix, Länge, Winkel))</em></li>
+<li><a href="../adm/beispiel-611.html">ADM 611</a> – Verallgemeinertes Skalarprodukt mit anderen Vektoren <em>(Skalarprodukt (Gram-Matrix, Länge, Winkel))</em></li>
+<li><a href="../adm/beispiel-612.html">ADM 612</a> – Skalarprodukt, Maximierung und ein Unterraum über Rangbedingung <em>(Skalarprodukt (Winkel, Cauchy-Schwarz, Rang, Unterräume))</em></li>
+<li><a href="../adm/beispiel-613.html">ADM 613</a> – Parameter für eine positiv definite quadratische Form <em>(Quadratische Formen (positive Definitheit, Sylvester-Kriterium))</em></li>
+<li><a href="../adm/beispiel-614.html">ADM 614</a> – Parameter für positive Definitheit (zweite Form) <em>(Quadratische Formen (positive Definitheit, Sylvester-Kriterium))</em></li>
+</ul>
+</section><section class="extra" id="checkliste"><h2 class="sec-h">Checkliste</h2><ul>
+<li>Ich löse <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>2</mn></mrow></msub><mo>+</mo><mi>p</mi><mtext> </mtext><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>q</mi><mtext> </mtext><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mi>s</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">a_{n+2} + p\,a_{n+1} + q\,a_n = s(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7917em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mbin mtight">+</span><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7917em;vertical-align:-0.2083em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">q</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">s</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>: charakteristische Gleichung, homogene Lösung, Ansatz für die partikuläre Lösung, Anfangswerte einsetzen.</li>
+<li>Ich erkenne den Resonanzfall und multipliziere den Ansatz mit <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> bzw. <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">n^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>.</li>
+<li>Ich stelle zu einem Zählproblem eine Rekursion mit Anfangswerten auf.</li>
+<li>Ich führe Kruskal/Prim und Dijkstra als nachvollziehbare Tabelle durch.</li>
+<li>Ich entscheide mit den Kriterien, ob ein Euler-Kreis bzw. -Weg existiert.</li>
+<li>Ich zerlege eine Permutation in Zyklen und bestimme ihr Signum.</li>
+<li>Ich bestimme die Ordnung eines Elements und alle Untergruppen einer kleinen Gruppe.</li>
+<li>Ich dividiere Polynome über <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="double-struck">Z</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">\Z_p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.975em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathbb">Z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> mit Rest.</li>
+<li>Ich löse ein LGS mit Parameter mit Fallunterscheidung nach dem Rang.</li>
+<li>Ich berechne Determinante, Inverse und Eigenwerte/-vektoren einer <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3 \times 3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span>-Matrix.</li>
+</ul>
+</section><section class="extra" id="typische-fehler"><h2 class="sec-h">Typische Fehler</h2><div class="box box-achtung"><div class="box-title">Häufige Punktverluste</div><div class="box-body"><ul>
+<li>Differenzengleichung: Anfangswerte in die homogene statt in die Gesamtlösung eingesetzt.</li>
+<li>Resonanz übersehen, wenn das Störglied <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>λ</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">\lambda^n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span> eine Nullstelle der charakteristischen Gleichung trifft.</li>
+<li>Dijkstra: bereits fixierte Knoten nochmals geändert.</li>
+<li>Permutation: Leserichtung beim Produkt. In Rechenweg wirkt der rechte Faktor zuerst, die Konvention der VO prüfen.</li>
+<li>Gauß mit Parameter: durch einen Ausdruck dividiert, der 0 sein kann, ohne den Fall getrennt zu behandeln.</li>
+<li>Eigenvektoren: den Nullvektor angegeben oder nur einen Vektor bei mehrfachem Eigenwert.</li>
+</ul>
+</div></div>
+</section><section class="extra" id="am-tag-davor-und-im-test"><h2 class="sec-h">Am Tag davor und im Test</h2><ul>
+<li><strong>Im Test:</strong> Mit der Rechenroutine beginnen (Differenzengleichung oder LGS), dann die Graphenaufgabe. Etwa 10–12 Minuten pro Aufgabe.</li>
+<li>Rechenwege lückenlos aufschreiben und die Ergebnisse einrahmen. Bei Graphen die Tabellen vollständig ausfüllen.</li>
+<li>Proben: Lösung der Differenzengleichung für <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n = 0, 1, 2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">2</span></span></span></span> einsetzen, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mtext> </mtext><msup><mi>A</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>=</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">A\,A^{-1} = I</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">I</span></span></span></span> an einer Zeile prüfen.</li>
+</ul>
+</section></article></div>
+<aside class="ex-rail"><nav class="toc"><div class="rail-title">Auf dieser Seite</div><ol><li><a href="#ueberblick">Überblick</a></li><li><a href="#stoff-und-gewichtung">Stoff und Gewichtung</a></li><li><a href="#alte-tests">Alte Tests</a></li><li><a href="#lernplan">Lernplan</a></li><li><a href="#aufgaben-zum-ueben">Aufgaben zum Üben</a></li><li><a href="#checkliste">Checkliste</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#am-tag-davor-und-im-test">Am Tag davor und im Test</a></li></ol></nav>
+<div class="rail-box"><div class="rail-title">Weitere Anleitungen ADM</div><ol class="guide-list"><li><a href="adm-test1.html">ADM – Test 1</a></li><li><a href="adm-pruefung.html">ADM – Prüfung (Vorlesung)</a></li></ol></div></aside></div></main>
+<footer class="sitefoot"><div class="sitefoot-inner"><span><b>Rechenweg</b> – selbst gerechnete Lösungsvorschläge zu den Übungsaufgaben WS 2026/27. Ohne Gewähr.</span><span class="keys"><kbd>/</kbd> Suche · <kbd>←</kbd><kbd>→</kbd> blättern · <kbd>L</kbd> Lösung · <kbd>S</kbd> Schritt · <kbd>V</kbd> verstanden</span></div></footer>
+<div class="search" id="search" hidden><div class="search-backdrop" data-close-search></div>
+<div class="search-panel" role="dialog"><div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search-input" type="search" placeholder="Nummer („171“, „ana 63“) oder Stichwort („Dijkstra“, „Induktion“) …" autocomplete="off"><kbd data-close-search>Esc</kbd></div>
+<ol class="search-results" id="search-results"></ol><div class="search-hint">↑ ↓ auswählen · Enter öffnen · Esc schließen</div></div></div>
+<script src="../assets/index.js?v=6ae4f5f5"></script><script src="../assets/app.js?v=6ae4f5f5"></script>
+</body></html>

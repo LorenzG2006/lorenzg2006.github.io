@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernanleitung: GDS – Test 1 und Ersatztest 1 · Rechenweg</title>
+<script>try{var d=document.documentElement,t=localStorage.getItem('rw-theme'),y=localStorage.getItem('rw-style'),q=/[?&]style=([a-z]+)/.exec(location.search);if(q)y=q[1]==='modern'?null:q[1];if(t)d.dataset.theme=t;if(y)d.dataset.style=y;if(localStorage.getItem('rw-hide')==='1')d.classList.add('hide-solutions')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/katex/katex.min.css"><link rel="stylesheet" href="../assets/style.css?v=6ae4f5f5">
+<style>html.rw-locked body>*:not(#rw-gate){display:none!important}</style>
+</head><body class="page-guide" style="--accent:#c2410c" data-up="../" data-lang="de">
+<script>/* Rechenweg – Zugangssperre per Passwort (clientseitig; echter Schutz online: Cloudflare Access).
+   Gespeichert wird nur der SHA-256-Hash, nie das Passwort. Wird als Inline-Skript direkt nach <body> eingesetzt. */
+(function () {
+  var H = '6d834025ae8bc0ab5beaf2b1a6257139224e51d5e8e8109d544aa450e8515bfd';
+  var d = document.documentElement;
+  function ok() { try { return localStorage.getItem('rw-auth') === H || sessionStorage.getItem('rw-auth') === H; } catch (e) { return false; } }
+  if (ok()) return;
+  d.classList.add('rw-locked');
+  // kompaktes SHA-256 (für Kontexte ohne crypto.subtle, z. B. manche file://-Aufrufe)
+  function sha256(s) {
+    function r(n, x) { return (x >>> n) | (x << (32 - n)); }
+    var K = [], Hs = [], p = 2, i, j;
+    for (var c = 0; c < 64; p++) { var isP = true; for (j = 2; j * j <= p; j++) if (p % j === 0) { isP = false; break; } if (isP) { if (c < 8) Hs[c] = (Math.pow(p, 1 / 2) * 4294967296) | 0; K[c++] = (Math.pow(p, 1 / 3) * 4294967296) | 0; } }
+    var b = unescape(encodeURIComponent(s)), w = [], l = b.length * 8;
+    for (i = 0; i < b.length; i++) w[i >> 2] |= b.charCodeAt(i) << ((3 - i) % 4) * 8;
+    w[l >> 5] |= 0x80 << (24 - l % 32); w[((l + 64 >> 9) << 4) + 15] = l;
+    for (j = 0; j < w.length; j += 16) {
+      var a = Hs.slice(0), W = [];
+      for (i = 0; i < 64; i++) {
+        if (i < 16) W[i] = w[i + j] | 0;
+        else W[i] = (r(17, W[i - 2]) ^ r(19, W[i - 2]) ^ (W[i - 2] >>> 10)) + W[i - 7] + (r(7, W[i - 15]) ^ r(18, W[i - 15]) ^ (W[i - 15] >>> 3)) + W[i - 16] | 0;
+        var t1 = a[7] + (r(6, a[4]) ^ r(11, a[4]) ^ r(25, a[4])) + ((a[4] & a[5]) ^ (~a[4] & a[6])) + K[i] + W[i];
+        var t2 = (r(2, a[0]) ^ r(13, a[0]) ^ r(22, a[0])) + ((a[0] & a[1]) ^ (a[0] & a[2]) ^ (a[1] & a[2]));
+        a = [(t1 + t2) | 0].concat(a); a[4] = (a[4] + t1) | 0; a.pop();
+      }
+      for (i = 0; i < 8; i++) Hs[i] = (Hs[i] + a[i]) | 0;
+    }
+    return Hs.map(function (x) { return ('00000000' + (x >>> 0).toString(16)).slice(-8); }).join('');
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    var g = document.createElement('div'); g.id = 'rw-gate';
+    g.innerHTML = '<form class="rw-gate-box"><div class="rw-gate-logo">R</div><h1>Rechenweg</h1><p>Passwort eingeben</p>' +
+      '<input type="password" id="rw-pw" autocomplete="current-password" placeholder="Passwort" autofocus>' +
+      '<button type="submit">Öffnen</button><p class="rw-gate-err" hidden>Falsches Passwort.</p></form>';
+    document.body.appendChild(g);
+    var pw = document.getElementById('rw-pw'), err = g.querySelector('.rw-gate-err');
+    // Groß-/Kleinschreibung und Leerzeichen egal; öffnet sofort, sobald das Passwort stimmt
+    function check() { if (sha256(pw.value.trim().toUpperCase()) !== H) return false; try { localStorage.setItem('rw-auth', H); } catch (x) { } d.classList.remove('rw-locked'); g.remove(); return true; }
+    pw.addEventListener('input', function () { err.hidden = true; check(); });
+    g.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); if (!check()) { err.hidden = false; pw.select(); } });
+    setTimeout(function () { var i = document.getElementById('rw-pw'); if (i) i.focus(); }, 50);
+  });
+})();
+</script>
+<a class="skip" href="#main">Skip</a>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8 23 L13 17 L17 20 L24 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="9" r="2.4" fill="#fff"/></svg><span class="brand-text"><b>Rechenweg</b><small>WS 2026/27</small></span></a>
+<nav class="topnav"><div class="menuwrap"><button class="topnav-link active" type="button" data-menu="faecher" style="--c:#c2410c">GDS ▾</button><div class="menu menu-left" id="menu-faecher" hidden><div class="menu-title">Fächer</div><a href="../adm/index.html"><b><span class="course-badge" style="--c:#4f46e5">ADM</span> Algebra und Diskrete Mathematik für Informatik und Wirtschaftsinformatik</b></a><a href="../analysis/index.html"><b><span class="course-badge" style="--c:#0d9488">ANA</span> Analysis für Informatik und Wirtschaftsinformatik</b></a><a href="../gds/index.html" class="on"><b><span class="course-badge" style="--c:#c2410c">GDS</span> Grundzüge digitaler Systeme</b></a><a href="../ep1/index.html"><b><span class="course-badge" style="--c:#b45309">EP1</span> Einführung in die Programmierung 1</b></a><a href="../ori/index.html"><b><span class="course-badge" style="--c:#475569">ORI</span> Orientierung Informatik und Wirtschaftsinformatik</b></a><a href="../eima/index.html"><b><span class="course-badge" style="--c:#7c3aed">EIMA</span> Einführung in das mathematische Arbeiten</b></a></div></div><div class="menuwrap"><button class="topnav-link" type="button" data-menu="lernen">Lernen ▾</button><div class="menu menu-left" id="menu-lernen" hidden><div class="menu-title">Lernen</div><a href="../lernen.html"><b>Lernanleitungen</b><small>Tests, Prüfungen, Quizze</small></a><a href="../lernapp/index.html"><b>Lern-App „Beweis und Bit“</b><small>Stoff, Quiz, Werkzeuge</small></a><a href="../karten.html"><b>Karteikarten</b><small>Sätze und Definitionen</small></a><a href="../pruefung.html"><b>Prüfung</b><small>Zufallsbeispiele mit Timer</small></a></div></div><a class="topnav-link" href="../termine.html">Termine</a></nav>
+<button class="searchbtn" type="button" data-open-search aria-label="Beispiel suchen …"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Beispiel suchen …</span><kbd>/</kbd></button>
+<div class="menuwrap"><button class="iconbtn" type="button" data-menu="style" aria-label="Darstellung" title="Darstellung"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg></button>
+<div class="menu" id="menu-style" hidden><div class="menu-title">Darstellung</div>
+<button type="button" data-set-style="modern"><b>Modern</b><small>klar, ruhig</small></button>
+<button type="button" data-set-style="lexikon"><b>Lexikon</b><small>Serifen, Steckbrief, wie ein Nachschlagewerk</small></button>
+<button type="button" data-set-style="tafel"><b>Tafel</b><small>Kreide auf Grün – zum Präsentieren</small></button>
+<div class="menu-sep"></div><button type="button" data-theme-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg> Hell/Dunkel</button></div></div>
+
+</div></header>
+<main id="main"><div class="wrap ex-wrap"><div class="ex-main">
+<nav class="crumbs"><a href="../index.html">Start</a><span>›</span><a href="../lernen.html">Lernanleitungen</a><span>›</span><a href="../gds/index.html">GDS</a><span>›</span><span>GDS – Test 1 und Ersatztest 1</span></nav>
+<div class="printhead">Rechenweg · Lernanleitung · Grundzüge digitaler Systeme</div>
+<header class="ex-head"><div class="ex-kicker"><span class="course-badge">GDS</span><span>Lernanleitung · Test</span></div>
+<h1>GDS – Test 1 und Ersatztest 1</h1>
+<div class="ex-actions"><a class="btn primary" href="../pruefung.html?kurs=gds&amp;kap=8&amp;n=5&amp;min=90"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg> Probetest starten</a><a class="btn" href="../gds/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg> Zum Kurs</a><button class="btn" type="button" onclick="window.print()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg> Drucken / PDF</button></div></header>
+<table class="org-table guide-facts"><tr><th>Art</th><td>Test</td></tr><tr><th>Termin</th><td>Do 17.12.2026, 14:00 Uhr <span class="cd-inline" data-countdown="2026-12-17T14:00"></span></td></tr><tr><th>Dauer</th><td>90 min</td></tr><tr><th>Punkte</th><td>100 (bestanden ab 50)</td></tr><tr><th>Stoff</th><td>Zahlendarstellung, Numerik, Codierungs- und Informationstheorie, Aussagenlogik, Darstellungen Boolescher Funktionen (abgedeckt durch UE1–UE4, Wiederholung einiger Themen in UE5)</td></tr></table>
+<article class="ex-article guide"><section class="extra" id="ueberblick"><h2 class="sec-h">Überblick</h2><p>Test 1 war am Do 26.11.2026. Der <strong>Ersatztest 1 ist am Do 17.12.2026 um 14 Uhr</strong> (eigene Anmeldung in TISS). Wer bei beiden antritt, bekommt den besseren Versuch gewertet. Der Test dauert 90 Minuten, ohne Hilfsmittel. Es gibt 100 Punkte, verteilt auf fünf Aufgaben zu je etwa 20 Punkten. Für die Note brauchst du mindestens 50 Punkte, die Testpunkte gehen direkt in die Gesamtsumme ein (maximal 272).</p>
+<div class="box box-merke"><div class="box-title">Die drei wichtigsten Punkte</div><div class="box-body"><ol>
+<li>Seit Jahren hat der Test denselben Aufbau: <strong>A1 Zahlen</strong>, <strong>A2 Gleitpunkt</strong>, <strong>A3 Codes</strong>, <strong>A4 Logik</strong>, <strong>A5 BDD/Normalformen bzw. Schaltnetz</strong>. Übe jede Aufgabe als Block.</li>
+<li>Punkte gibt es für den <strong>Rechenweg</strong>: Zwischenschritte, Bitmuster mit Feldgrenzen, Begründungen bei Wahr/Falsch.</li>
+<li>Zeitplan: etwa 16 Minuten pro Aufgabe, 10 Minuten Puffer. Bei IEEE und Hamming nicht verbeißen.</li>
+</ol>
+</div></div>
+</section><section class="extra" id="stoff-und-gewichtung"><h2 class="sec-h">Stoff und Gewichtung</h2><p>Ausgewertet sind die Tests 2022W bis 2025W (Gruppe A). Die Punkte stammen aus den Angaben.</p>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>typische Aufgabe</th>
+<th>Gewicht</th>
+<th>Priorität</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A1 Zahlendarstellung</td>
+<td>Bitfolge als vorzeichenlos, Vorzeichen-Betrag, Einer-/Zweierkomplement, Exzess deuten; Umrechnen zwischen Basen</td>
+<td>18–20 P., jedes Jahr</td>
+<td>hoch</td>
+</tr>
+<tr>
+<td>A2 Gleitpunkt, Numerik</td>
+<td>IEEE 754 aus einer Basis-4/8-Zahl, Addition mit Guard/Round/Sticky, Sonderwerte (∞, NaN, denormalisiert), Mini-Formate</td>
+<td>20–21 P., jedes Jahr</td>
+<td>hoch</td>
+</tr>
+<tr>
+<td>A3 Codierung, Information</td>
+<td>Hamming-Code codieren/korrigieren, Huffman, Entropie und Redundanz, Codearten, Polynomcode (CRC)</td>
+<td>20 P., jedes Jahr</td>
+<td>hoch</td>
+</tr>
+<tr>
+<td>A4 Aussagenlogik</td>
+<td>Text formalisieren, gültig/erfüllbar/widerlegbar/unerfüllbar mit Begründung, Normalformen</td>
+<td>20–22 P.</td>
+<td>hoch</td>
+</tr>
+<tr>
+<td>A5 Boolesche Funktionen</td>
+<td>BDD aus Bead (gierig, Don&#39;t-Cares), BDD-Äquivalenz, KDNF/KKNF, Schaltnetz umformen oder aus Wahrheitstabelle</td>
+<td>19–20 P.</td>
+<td>hoch</td>
+</tr>
+</tbody></table>
+<p>Alle fünf Blöcke kommen jedes Jahr dran. Lücken kosten also sicher etwa 20 Punkte.</p>
+</section><section class="extra" id="lernplan"><h2 class="sec-h">Lernplan</h2><p>Bis 17.12. bleiben gut zwei Wochen. Plane etwa 1–1,5 h pro Werktag:</p>
+<table>
+<thead>
+<tr>
+<th>Zeitraum</th>
+<th>Was</th>
+<th>Aufgaben</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1.–3.12.</td>
+<td>A1: Codierungen von Ganzzahlen, Exzess, Basen</td>
+<td>Großraumübung 1, Test-1-A1 2025/2024</td>
+</tr>
+<tr>
+<td>4.–6.12.</td>
+<td>A2: IEEE 754, Rundung mit GRS, Sonderwerte</td>
+<td>Großraumübung 2, Test-1-A2 2025–2023</td>
+</tr>
+<tr>
+<td>7.–9.12.</td>
+<td>A3: Hamming, Huffman, Entropie, CRC</td>
+<td>Großraumübung 3, Test-1-A3 2025–2023</td>
+</tr>
+<tr>
+<td>10.–12.12.</td>
+<td>A4 + A5: Formalisieren, Normalformen, BDD mit Beads</td>
+<td>Großraumübung 4, Übung 5, Test-1-A4/A5</td>
+</tr>
+<tr>
+<td>13.12.</td>
+<td><strong>Probetest 2025W</strong> unter 90 min, danach vergleichen</td>
+<td>Test 1 2025W komplett</td>
+</tr>
+<tr>
+<td>14.–15.12.</td>
+<td>Fehlerliste abarbeiten, schwächster Block nochmal</td>
+<td>gezielt</td>
+</tr>
+<tr>
+<td>16.12.</td>
+<td><strong>Probetest 2024W</strong> unter 90 min, Checkliste</td>
+<td>Test 1 2024W komplett</td>
+</tr>
+</tbody></table>
+</section><section class="extra" id="aufgaben-zum-ueben"><h2 class="sec-h">Aufgaben zum Üben</h2><h3 id="aufgaben-zum-a1-zahlendarstellung-1">A1 – Zahlendarstellung</h3>
+<p>Pflicht: Test 1 2025W A1 und 2024W A1.</p>
+<ul>
+<li><a href="../gds/beispiel-U1-1.html">GDS U1.1</a> – Zahlenumwandlungen ins Binär-, Hexadezimal- und Ternärsystem <em>(Zahlendarstellung (Restwert- und Multiplikationsmethode))</em></li>
+<li><a href="../gds/beispiel-U1-2.html">GDS U1.2</a> – Basiswechsel ohne Umweg über den Wert (9→3, 16→2, 4→16) <em>(Zahlendarstellung (Gruppierung bei Basen b und bᵏ))</em></li>
+<li><a href="../gds/beispiel-U1-3.html">GDS U1.3</a> – Schriftliches Rechnen im Binärsystem (+, −, ·, :) <em>(Zahlendarstellung (Binärarithmetik))</em></li>
+<li><a href="../gds/beispiel-U1-4.html">GDS U1.4</a> – 12-Bit-Darstellungen negativer Zahlen (VuB, EK, ZK, Exzess) <em>(Zahlendarstellung (Vorzeichen/Betrag, Komplemente, Exzess))</em></li>
+<li><a href="../gds/beispiel-U1-5.html">GDS U1.5</a> – −(Z1 + Z2) in Vorzeichen/Betrag, Zweierkomplement und Exzess <em>(Zahlendarstellung (Rechnen in Kodierungen))</em></li>
+<li><a href="../gds/beispiel-U1-6.html">GDS U1.6</a> – Rundungsfehler beim Abschneiden auf 2 Binär-Nachkommastellen <em>(Numerik (absoluter/relativer Rundungsfehler))</em></li>
+<li><a href="../gds/beispiel-U1-7.html">GDS U1.7</a> – Zahlen im IEEE-754-Single-Format codieren <em>(Gleitpunktzahlen (IEEE 754 Single Precision))</em></li>
+<li><a href="../gds/beispiel-U1-8.html">GDS U1.8</a> – Codewörter eines 10-Bit-Gleitpunktformats decodieren <em>(Gleitpunktzahlen (Decodieren, Sonderfälle))</em></li>
+<li><a href="../gds/beispiel-T1-2025-1.html">GDS T1-2025.1</a> – Test 1 2025W, A1: Bitfolge interpretieren, Einerkomplement, Exzess <em>(Zahlendarstellung (Vorzeichen/Betrag, Komplemente, Exzess, Festpunkt, Gleitpunkt))</em></li>
+<li><a href="../gds/beispiel-T1-2024-1.html">GDS T1-2024.1</a> – Test 1 2024W, A1: Bitfolge 10101100 deuten, Einerkomplement, Exzess <em>(Zahlendarstellung (vorzeichenlos, Vorzeichen/Betrag, Komplemente, Exzess, Festpunkt))</em></li>
+<li><a href="../gds/beispiel-T1-2023-1.html">GDS T1-2023.1</a> – Test 1 2023W, A1: Bitfolge 11010100 in fünf Codierungen, Exzess (36)₁₆ <em>(Zahlendarstellung (Vorzeichen/Betrag, Exzess, Zweierkomplement, Festpunkt, Gleitpunkt))</em></li>
+</ul>
+<h3 id="aufgaben-zum-a2-gleitpunkt-und-numerik-2">A2 – Gleitpunkt und Numerik</h3>
+<p>Pflicht: Test 1 2025W A2. Rechne die Addition mit GRS einmal komplett selbst.</p>
+<ul>
+<li><a href="../gds/beispiel-U2-1.html">GDS U2.1</a> – Festpunktdarstellung – Interpretieren, Rechnen, Codieren <em>(Numerik (Festpunktdarstellung, Vorzeichen-Betrag))</em></li>
+<li><a href="../gds/beispiel-U2-2.html">GDS U2.2</a> – Struktur von F(2, 11, −14, 15, true) – Grenzen, Anzahlen, Abstände <em>(Numerik (Gleitpunkt-Zahlensysteme, ulp))</em></li>
+<li><a href="../gds/beispiel-U2-3.html">GDS U2.3</a> – Decodierung von 16-Bit-Gleitpunkt-Codewörtern <em>(Numerik (IEEE-754-Codierung, Sonderwerte))</em></li>
+<li><a href="../gds/beispiel-U2-4.html">GDS U2.4</a> – Rundungsverfahren auf Präzision p = 11 <em>(Numerik (Runden: truncate, gerichtet, round to nearest))</em></li>
+<li><a href="../gds/beispiel-U2-5.html">GDS U2.5</a> – Gleitpunkt-Addition und -Subtraktion mit Guard, Round, Sticky <em>(Numerik (Gleitpunkt-Arithmetik, round to even))</em></li>
+<li><a href="../gds/beispiel-U2-6.html">GDS U2.6</a> – Gleitpunkt-Multiplikation mit Guard, Round, Sticky <em>(Numerik (Gleitpunkt-Arithmetik, round to even))</em></li>
+<li><a href="../gds/beispiel-U2-7.html">GDS U2.7</a> – Gleitpunkt-Sonderfälle – Unterlauf, Denormalisierung, Überlauf, NaN <em>(Numerik (IEEE-754-Sonderfälle))</em></li>
+<li><a href="../gds/beispiel-U2-8.html">GDS U2.8</a> – Genauigkeit von float – Summation, Absorption, Assoziativität <em>(Numerik (Rundungsfehler, Absorption, Pseudo-Arithmetik))</em></li>
+<li><a href="../gds/beispiel-T1-2025-2.html">GDS T1-2025.2</a> – Test 1 2025W, A2: IEEE 754 aus Oktalzahl, Festpunktfehler, Addition mit GRS <em>(Numerik (IEEE 754, Rundungsfehler, Gleitpunktaddition mit Guard/Round/Sticky))</em></li>
+<li><a href="../gds/beispiel-T1-2024-2.html">GDS T1-2024.2</a> – Test 1 2024W, A2: Gleitpunkt-Addition mit GRS, ∞ · D, Mini-Format <em>(Numerik (Gleitpunktaddition, Sonderwerte, Gleitpunktformat F(2,3,0,1,false)))</em></li>
+<li><a href="../gds/beispiel-T1-2023-2.html">GDS T1-2023.2</a> – Test 1 2023W, A2: IEEE 754 aus Basis-4-Zahl, Addition mit GRS <em>(Numerik (IEEE 754 Single, Gleitpunktaddition mit Guard/Round/Sticky))</em></li>
+</ul>
+<h3 id="aufgaben-zum-a3-codierung-und-informationstheorie-3">A3 – Codierung und Informationstheorie</h3>
+<p>Pflicht: Test 1 2025W A3. Hamming codieren <strong>und</strong> korrigieren können.</p>
+<ul>
+<li><a href="../gds/beispiel-U3-1.html">GDS U3.1</a> – NRZ-L, NRZ-M und NRZ-S aus einem Pegelverlauf ablesen <em>(Leitungscodes (NRZ-Varianten))</em></li>
+<li><a href="../gds/beispiel-U3-2.html">GDS U3.2</a> – Luhn-Prüfziffer berechnen und Zahlendreher prüfen <em>(Prüfziffern (Luhn-Algorithmus))</em></li>
+<li><a href="../gds/beispiel-U3-3.html">GDS U3.3</a> – ISBN-10- und ISBN-13-Prüfziffer berechnen <em>(Prüfziffern (ISBN-10, ISBN-13))</em></li>
+<li><a href="../gds/beispiel-U3-4.html">GDS U3.4</a> – Distanzmatrix, Hamming-Abstand und Paritätsbit <em>(Fehlererkennende Codes (Hamming-Distanz, Parität))</em></li>
+<li><a href="../gds/beispiel-U3-5.html">GDS U3.5</a> – Hamming-Code mit sechs Datenbits – codieren und korrigieren <em>(Fehlerkorrigierende Codes (Hamming-Code))</em></li>
+<li><a href="../gds/beispiel-U3-6.html">GDS U3.6</a> – Lineare und zyklische Codes erkennen <em>(Arten von Codes (Blockcode, linear, zyklisch))</em></li>
+<li><a href="../gds/beispiel-U3-7.html">GDS U3.7</a> – Huffman-Code konstruieren, codieren, decodieren <em>(Informationstheorie (Huffman-Code, Redundanz))</em></li>
+<li><a href="../gds/beispiel-U3-8.html">GDS U3.8</a> – Informationsgehalt, Entropie und Redundanz zweier Codes <em>(Informationstheorie (Entropie, mittlere Wortlänge, Redundanz))</em></li>
+<li><a href="../gds/beispiel-T1-2025-3.html">GDS T1-2025.3</a> – Test 1 2025W, A3: Hamming-Code für 2 Datenbits, Huffman und Redundanz <em>(Codierung und Informationstheorie (Hamming-Code, Huffman-Code, Redundanz))</em></li>
+<li><a href="../gds/beispiel-T1-2024-3.html">GDS T1-2024.3</a> – Test 1 2024W, A3: Codearten, Entropie, Artikelnummern, Polynomcode <em>(Codierung und Informationstheorie (Block-/lineare/zyklische Codes, Informationsgehalt, Redundanz, CRC))</em></li>
+<li><a href="../gds/beispiel-T1-2023-3.html">GDS T1-2023.3</a> – Test 1 2023W, A3: Hamming-Code codieren/korrigieren, Polynomcode prüfen <em>(Codierung (Hamming-Code, Korrekturindikator, Polynomcode/CRC))</em></li>
+</ul>
+<h3 id="aufgaben-zum-a4-aussagenlogik-4">A4 – Aussagenlogik</h3>
+<p>Pflicht: Test 1 2025W A4.</p>
+<ul>
+<li><a href="../gds/beispiel-U4-1.html">GDS U4.1</a> – Inferenzregeln – gültig oder ungültig? <em>(Logik (Inferenzen, Syllogismen))</em></li>
+<li><a href="../gds/beispiel-U4-2.html">GDS U4.2</a> – Syntax aussagenlogischer Formeln – korrekt oder nicht? <em>(Aussagenlogik (Syntax, induktive Definition))</em></li>
+<li><a href="../gds/beispiel-U4-3.html">GDS U4.3</a> – Interpretationen auswerten und logische Konsequenz prüfen <em>(Aussagenlogik (Semantik, Konsequenzrelation))</em></li>
+<li><a href="../gds/beispiel-U4-4.html">GDS U4.4</a> – Einzelne Sätze aussagenlogisch modellieren <em>(Aussagenlogik (Modellierung natürlicher Sprache))</em></li>
+<li><a href="../gds/beispiel-U4-5.html">GDS U4.5</a> – Roboter-Module – Sachverhalt modellieren, Modelle bestimmen <em>(Aussagenlogik (Modellierung, Modelle einer Formelmenge))</em></li>
+<li><a href="../gds/beispiel-U4-6.html">GDS U4.6</a> – Kofaktoren, Shannon-Zerlegung und ITE-Terme <em>(Boolesche Funktionen (Shannon-Zerlegung, ITE))</em></li>
+<li><a href="../gds/beispiel-T1-2025-4.html">GDS T1-2025.4</a> – Test 1 2025W, A4: Weasley-Rätsel formalisieren, Formeln klassifizieren <em>(Aussagenlogik (Modellierung, Wahrheitstabelle, gültig/erfüllbar/widerlegbar/unerfüllbar))</em></li>
+<li><a href="../gds/beispiel-U5-2.html">GDS U5.2</a> – Gültig, erfüllbar, widerlegbar, unerfüllbar – sechs Formeln <em>(Aussagenlogik (semantische Eigenschaften von Formeln))</em></li>
+<li><a href="../gds/beispiel-U5-3.html">GDS U5.3</a> – Normalformen erkennen; KDNF/KKNF und DNF/KNF von (A⇔B)∨¬C <em>(Aussagenlogik (NNF, DNF, KNF, kanonische Normalformen))</em></li>
+<li><a href="../gds/beispiel-U5-4.html">GDS U5.4</a> – Museumssicherung – aussagenlogisch modellieren <em>(Aussagenlogik (Modellierung, Wahrheitstabelle, Modelle))</em></li>
+</ul>
+<h3 id="aufgaben-zum-a5-bdds-normalformen-schaltnetze-5">A5 – BDDs, Normalformen, Schaltnetze</h3>
+<p>Pflicht: Test 1 2025W A5 und 2023W A5 (Schaltnetz).</p>
+<ul>
+<li><a href="../gds/beispiel-U4-7.html">GDS U4.7</a> – BDD mit der Bead-Methode – Einfluss der Variablenreihenfolge <em>(Binäre Entscheidungsdiagramme (Bead-Methode, DNF/KNF))</em></li>
+<li><a href="../gds/beispiel-U4-8.html">GDS U4.8</a> – BDD mit Don&#39;t-Cares – gierige und geduldige Festlegung <em>(Binäre Entscheidungsdiagramme (Don&#39;t-Cares, Bead-Methode))</em></li>
+<li><a href="../gds/beispiel-U5-1.html">GDS U5.1</a> – BDD aus Bead mit Don&#39;t-Cares (gierig) und ITE-Term <em>(Binäre Entscheidungsdiagramme (Bead-Methode, Don&#39;t-Cares, ITE))</em></li>
+<li><a href="../gds/beispiel-U5-5.html">GDS U5.5</a> – Schaltnetz auf AND/OR/NOT mit zwei Eingängen umbauen <em>(Digitalschaltungen (Gatterumwandlung, XOR auflösen))</em></li>
+<li><a href="../gds/beispiel-U5-6.html">GDS U5.6</a> – Schaltnetz nur aus 1-Bit-Halbaddierern aufbauen <em>(Digitalschaltungen (Standardbaugruppen, Halbaddierer))</em></li>
+<li><a href="../gds/beispiel-T1-2025-5.html">GDS T1-2025.5</a> – Test 1 2025W, A5: BDD-Äquivalenz, Normalformen, Bead mit Don&#39;t-Cares <em>(Darstellung boolescher Funktionen (BDD, ITE, NNF/DNF/KNF, Bead-Methode))</em></li>
+<li><a href="../gds/beispiel-T1-2024-4.html">GDS T1-2024.4</a> – Test 1 2024W, A4: Normalformen, KDNF/KKNF, BDD lesen und mit Beads bauen <em>(Boolesche Funktionen (NNF/DNF/KNF, kanonische Normalformen, Bead-Methode))</em></li>
+<li><a href="../gds/beispiel-T1-2024-5.html">GDS T1-2024.5</a> – Test 1 2024W, A5: Schaltnetz-Umformungen, 2-zu-4-Decoder aus 1-zu-2-Decodern <em>(Digitalschaltungen (Gatter, Negationskreise, Decoder-Kaskadierung))</em></li>
+<li><a href="../gds/beispiel-T1-2023-4.html">GDS T1-2023.4</a> – Test 1 2023W, A4: Normalformen, KDNF/KKNF mit ⇐ und ≢, BDDs mit Beads <em>(Boole&#39;sche Funktionen (Normalformen, Wahrheitstabelle, Bead-Methode))</em></li>
+<li><a href="../gds/beispiel-T1-2023-5.html">GDS T1-2023.5</a> – Test 1 2023W, A5: Schaltnetz-Umformungen, Schaltnetz aus Wahrheitstabelle <em>(Digitalschaltungen (Umformungen mit NAND/XOR, KV-Diagramm, Gatterentwurf))</em></li>
+</ul>
+<h3 id="aufgaben-zum-aelterer-test-2022w-6">Älterer Test 2022W</h3>
+<p>Dieser Test ist anders gegliedert, nämlich in zehn Aufgaben. Er eignet sich als zusätzliche Übung.</p>
+<ul>
+<li><a href="../gds/beispiel-T1-2022-1.html">GDS T1-2022.1</a> – Test 1 2022W, Aufgabe 1: Wahr/falsch zu Zahlendarstellung und IEEE 754 <em>(Zahlendarstellung (Ankreuzfragen: IEEE 754, Exzess, Komplemente))</em></li>
+<li><a href="../gds/beispiel-T1-2022-2.html">GDS T1-2022.2</a> – Test 1 2022W, Aufgabe 2: Bitfolge 11010100 in sechs Codierungen <em>(Zahlendarstellung (vorzeichenlos, Vorzeichen/Betrag, Exzess, Zweierkomplement, Festpunkt, Gleitpunkt))</em></li>
+<li><a href="../gds/beispiel-T1-2022-3.html">GDS T1-2022.3</a> – Test 1 2022W, Aufgabe 3: (B5)₁₆ in Exzessdarstellung mit Exzess (36)₁₆ <em>(Zahlendarstellung (Exzessdarstellung, Hexadezimal/Binär))</em></li>
+<li><a href="../gds/beispiel-T1-2022-4.html">GDS T1-2022.4</a> – Test 1 2022W, Aufgabe 4: (3310.31)₄ binär, Mantisse runden, Rundungsfehler <em>(Numerik (Basisumrechnung, Gleitpunktformat F(2,11,−14,15), round away from zero))</em></li>
+<li><a href="../gds/beispiel-T1-2022-5.html">GDS T1-2022.5</a> – Test 1 2022W, Aufgabe 5: 2⁴ + 2² + 2⁻³ im IEEE 754 Single-Format <em>(Numerik (IEEE 754 Single Precision codieren))</em></li>
+<li><a href="../gds/beispiel-T1-2022-6.html">GDS T1-2022.6</a> – Test 1 2022W, Aufgabe 6: Gleitpunkt → hexadezimal, Addition mit GRS <em>(Numerik (Format F(2,11,−14,15), Hexadezimaldarstellung, Gleitpunktaddition))</em></li>
+<li><a href="../gds/beispiel-T1-2022-7.html">GDS T1-2022.7</a> – Test 1 2022W, Aufgabe 7: NRZ-L ablesen, NRZ-M erzeugen <em>(Codierung (Leitungscodes NRZ-L und NRZ-M))</em></li>
+<li><a href="../gds/beispiel-T1-2022-8.html">GDS T1-2022.8</a> – Test 1 2022W, Aufgabe 8: Polynomcode mit G(x) = x⁴ + x³ + x prüfen <em>(Codierung (Polynomcode/CRC, Fehlererkennung))</em></li>
+<li><a href="../gds/beispiel-T1-2022-9.html">GDS T1-2022.9</a> – Test 1 2022W, Aufgabe 9: Hamming-Code – Prüfbits, Gleichung, Codieren, Prüfen <em>(Codierung (Hamming-Code, Prüfgleichungen, Korrekturindikator))</em></li>
+<li><a href="../gds/beispiel-T1-2022-10.html">GDS T1-2022.10</a> – Test 1 2022W, Aufgabe 10: Huffman-Code für die Bahnleitzentrale <em>(Informationstheorie (Huffman-Code, Entropie, mittlere Wortlänge, Redundanz))</em></li>
+</ul>
+</section><section class="extra" id="checkliste"><h2 class="sec-h">Checkliste</h2><ul>
+<li>Ich kann eine 8-Bit-Folge als vorzeichenlos, Vorzeichen-Betrag, Einer-, Zweierkomplement und Exzess-<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span> deuten.</li>
+<li>Ich rechne zwischen Basis 2, 4, 8 und 16 um, ohne Umweg über dezimal.</li>
+<li>Ich kann eine Zahl ins IEEE-754-Format bringen (Vorzeichen, Exponent mit Bias, Mantisse ohne führende 1).</li>
+<li>Ich addiere zwei Gleitpunktzahlen mit Exponentenangleich, Guard/Round/Sticky und Round-to-nearest-even.</li>
+<li>Ich erkenne ±0, ±∞, NaN und denormalisierte Zahlen am Bitmuster.</li>
+<li>Ich kann einen Hamming-Code aufstellen, ein Wort codieren und einen Einzelfehler finden und korrigieren.</li>
+<li>Ich baue einen Huffman-Baum und berechne mittlere Codewortlänge, Entropie und Redundanz.</li>
+<li>Ich kann einen Polynomcode (CRC) mit Polynomdivision prüfen.</li>
+<li>Ich formalisiere einen Text in Aussagenlogik und gebe die Bedeutung jeder Variable an.</li>
+<li>Ich klassifiziere eine Formel als gültig, erfüllbar, widerlegbar oder unerfüllbar und begründe das mit Modell oder Gegenbeispiel.</li>
+<li>Ich bestimme KDNF/KKNF semantisch (Wahrheitstabelle) und DNF/KNF algebraisch mit Gesetzen.</li>
+<li>Ich baue ein BDD mit der gierigen Bead-Methode und belege Don&#39;t-Cares sinnvoll.</li>
+<li>Ich forme ein Schaltnetz auf Grundgatter mit höchstens 2 Eingängen um.</li>
+</ul>
+</section><section class="extra" id="typische-fehler"><h2 class="sec-h">Typische Fehler</h2><div class="box box-achtung"><div class="box-title">Häufige Punktverluste</div><div class="box-body"><ul>
+<li>Exzess-<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span> und Bias verwechselt: Der Wert ist Bitmuster minus <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span>, nicht plus.</li>
+<li>Beim Zweierkomplement die Wertebereiche vergessen: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">-2^{n-1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span></span></span></span> bis <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2^{n-1}-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>.</li>
+<li>IEEE: die führende 1 mitgespeichert oder den Bias falsch (bei 32 Bit 127).</li>
+<li>Rundung: Sticky-Bit vergessen, oder bei Gleichstand nicht auf gerade gerundet.</li>
+<li>Hamming: Prüfbits an falschen Positionen. Prüfbits stehen an den Zweierpotenzen.</li>
+<li>Huffman: bei der Redundanz Entropie und mittlere Länge vertauscht (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mi>L</mi><mo>−</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">R = L - H</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span></span></span></span>).</li>
+<li>Logik: Wahr/Falsch ohne Begründung kostet die Punkte, auch wenn die Antwort stimmt.</li>
+<li>Bead-Methode: Leserichtung falsch. Wie in der VO beginnt das Lesen bei der Zeile 1…1.</li>
+</ul>
+</div></div>
+</section><section class="extra" id="am-tag-davor-und-im-test"><h2 class="sec-h">Am Tag davor und im Test</h2><ul>
+<li><strong>Am Tag davor:</strong> keinen neuen Stoff mehr. Checkliste durchgehen, je eine Aufgabe pro Block kurz durchrechnen, früh schlafen.</li>
+<li><strong>Mitnehmen:</strong> Studierendenausweis, Lichtbildausweis, zwei Kugelschreiber. Taschenrechner und Unterlagen sind nicht erlaubt.</li>
+<li><strong>Im Test:</strong> Erst 2 Minuten alle Aufgaben überfliegen, dann mit dem sichersten Block beginnen. Nach 16 Minuten weiter zur nächsten Aufgabe und offene Teile markieren. Bitmuster mit Feldgrenzen schreiben (<code>1 | 1000 0010 | 0100…</code>). Bei jeder Wahr/Falsch-Frage einen Satz Begründung schreiben.</li>
+<li><strong>Am Ende:</strong> Vorzeichen, Bias und die Bitanzahl kontrollieren.</li>
+</ul>
+</section></article></div>
+<aside class="ex-rail"><nav class="toc"><div class="rail-title">Auf dieser Seite</div><ol><li><a href="#ueberblick">Überblick</a></li><li><a href="#stoff-und-gewichtung">Stoff und Gewichtung</a></li><li><a href="#lernplan">Lernplan</a></li><li><a href="#aufgaben-zum-ueben">Aufgaben zum Üben</a></li><li><a href="#checkliste">Checkliste</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#am-tag-davor-und-im-test">Am Tag davor und im Test</a></li></ol></nav>
+<div class="rail-box"><div class="rail-title">Weitere Anleitungen GDS</div><ol class="guide-list"><li><a href="gds-einstiegstest.html">GDS – Einstiegstest (TUWEL-Übungen UE1 + UE2)</a></li><li><a href="gds-test2.html">GDS – Test 2 und Ersatztest 2</a></li><li><a href="gds-tuwel-ue1-negative-zahlen.html">GDS – TUWEL-Übung UE1: Darstellung negativer Zahlen (Einstiegstest)</a></li><li><a href="gds-tuwel-ue1-zahlendarstellung.html">GDS – TUWEL-Übung UE1: Zahlendarstellung (Einstiegstest)</a></li><li><a href="gds-tuwel-ue2-fest-gleitkomma.html">GDS – TUWEL-Übung UE2: Fest- und Gleitkommadarstellung (Einstiegstest)</a></li><li><a href="gds-tuwel-ue2-ieee.html">GDS – TUWEL-Übung UE2: Rechnen im IEEE-Gleitkommaformat (Einstiegstest)</a></li><li><a href="gds-tuwel-ue3-codierung.html">GDS – TUWEL-Übung UE3: Codierungs- und Informationstheorie</a></li><li><a href="gds-tuwel-ue3-hammingcode.html">GDS – TUWEL-Übung UE3: Hammingcode</a></li><li><a href="gds-tuwel-ue3-huffman.html">GDS – TUWEL-Übung UE3: Huffmancode und mehr</a></li><li><a href="gds-tuwel-ue4-boolesche-funktionen.html">GDS – TUWEL-Übung UE4: Darstellung Boolescher Funktionen</a></li><li><a href="gds-tuwel-ue4-aussagenlogik.html">GDS – TUWEL-Übung UE4: Grundlagen Aussagenlogik</a></li><li><a href="gds-tuwel-ue4-interpretation.html">GDS – TUWEL-Übung UE4: Interpretation, Modell, Konsequenz</a></li></ol></div></aside></div></main>
+<footer class="sitefoot"><div class="sitefoot-inner"><span><b>Rechenweg</b> – selbst gerechnete Lösungsvorschläge zu den Übungsaufgaben WS 2026/27. Ohne Gewähr.</span><span class="keys"><kbd>/</kbd> Suche · <kbd>←</kbd><kbd>→</kbd> blättern · <kbd>L</kbd> Lösung · <kbd>S</kbd> Schritt · <kbd>V</kbd> verstanden</span></div></footer>
+<div class="search" id="search" hidden><div class="search-backdrop" data-close-search></div>
+<div class="search-panel" role="dialog"><div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search-input" type="search" placeholder="Nummer („171“, „ana 63“) oder Stichwort („Dijkstra“, „Induktion“) …" autocomplete="off"><kbd data-close-search>Esc</kbd></div>
+<ol class="search-results" id="search-results"></ol><div class="search-hint">↑ ↓ auswählen · Enter öffnen · Esc schließen</div></div></div>
+<script src="../assets/index.js?v=6ae4f5f5"></script><script src="../assets/app.js?v=6ae4f5f5"></script>
+</body></html>

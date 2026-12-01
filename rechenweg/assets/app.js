@@ -142,8 +142,19 @@
   if (mm) {
     var kurs = mm.getAttribute('data-minimap'), kap = +mm.getAttribute('data-kap'), curId = mm.getAttribute('data-current'), C = IDX[kurs];
     if (C) {
+      // Lange Nummern (alte Tests wie T1-2022S1.3) nach Test/Gruppe gruppieren, im Kästchen nur die Aufgabe
+      var grp = function (n) {
+        var m = /^T\d-(\d{4})([SW]?)([A-Za-z]?\d*)\.(\d+)$/.exec(n);
+        if (!m) return null;
+        var g = m[1] + m[2], r = m[3];
+        if (r === 'b') g += ' (b)'; else if (r) g += ' · Gruppe ' + r;
+        return { g: g, a: m[4] };
+      };
+      var last = null;
       mm.innerHTML = C.items.filter(function (i) { return i.k === kap; }).map(function (i) {
-        return '<a href="beispiel-' + i.s + SX + '.html" data-id="' + kurs + '/' + i.id + '" title="' + escH(title(i)) + '"' + (i.id === curId ? ' class="cur"' : '') + '>' + escH(i.n) + '</a>';
+        var p = grp(i.n), head = '';
+        if (p && p.g !== last) { head = '<div class="mm-group">' + escH(p.g) + '</div>'; last = p.g; }
+        return head + '<a href="beispiel-' + i.s + SX + '.html" data-id="' + kurs + '/' + i.id + '" title="' + escH(title(i)) + '"' + (i.id === curId ? ' class="cur"' : '') + '>' + escH(p ? p.a : i.n) + '</a>';
       }).join('');
       cur = C.items.filter(function (i) { return i.id === curId; })[0];
       if (cur) jset('rw-last', { kurs: kurs, s: cur.s, n: cur.n, t: cur.t, te: cur.te, kurz: C.kurz, farbe: C.farbe });
@@ -171,7 +182,7 @@
   function applyFilter() {
     var q = norm(tf.value), toks = q ? q.split(' ') : [], any = false;
     document.querySelectorAll('.page-course .chapter').forEach(function (ch) {
-      if (ch.id === 'material' || ch.id === 'organisation') { ch.hidden = !!q || mode !== 'all'; return; }
+      if (ch.id === 'material' || ch.id === 'organisation' || ch.id === 'uebungsplan') { ch.hidden = !!q || mode !== 'all'; return; }
       var vis = 0;
       ch.querySelectorAll('.tile').forEach(function (t) {
         var ok = true, nr = t.getAttribute('data-nr'), hay = norm(t.getAttribute('data-q'));
@@ -288,7 +299,8 @@
     ec.addEventListener('change', fillK);
     document.getElementById('ex-start').addEventListener('click', function () {
       var chs = Array.prototype.map.call(ek.selectedOptions, function (o) { return +o.value; });
-      var pool = IDX[ec.value].items.filter(function (i) { return !chs.length || chs.indexOf(i.k) >= 0; }).slice();
+      var nrs = (setup.getAttribute('data-nr') || '').split(',').filter(Boolean);
+      var pool = IDX[ec.value].items.filter(function (i) { return nrs.length ? nrs.indexOf(i.n) >= 0 : (!chs.length || chs.indexOf(i.k) >= 0); }).slice();
       var n = Math.min(+document.getElementById('ex-count').value || 5, pool.length), items = [];
       while (items.length < n) items.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
       jset('rw-exam', { kurs: ec.value, items: items, start: Date.now(), dur: +document.getElementById('ex-min').value || 100, r: {} }); show();
@@ -304,7 +316,18 @@
       store('rw-exam', null); show();
     });
     document.getElementById('ex-cancel').addEventListener('click', function () { store('rw-exam', null); show(); });
-    fillK(); show();
+    fillK();
+    var qs = new URLSearchParams(location.search);   // Vorbelegung aus einer Lernanleitung: ?kurs=gds&kap=4,5&n=5&min=90
+    if (qs.get('kurs') && IDX[qs.get('kurs')] && !jget('rw-exam', null)) {
+      ec.value = qs.get('kurs'); fillK();
+      var ks = (qs.get('kap') || '').split(',').filter(Boolean).map(Number);
+      Array.prototype.forEach.call(ek.options, function (o) { o.selected = ks.indexOf(+o.value) >= 0; });
+      if (qs.get('n')) document.getElementById('ex-count').value = qs.get('n');
+      if (qs.get('min')) document.getElementById('ex-min').value = qs.get('min');
+      if (qs.get('nr')) { setup.setAttribute('data-nr', qs.get('nr')); setup.insertAdjacentHTML('afterbegin', '<p class="ex-nr"><b>Nur angesagte Übungsaufgaben:</b> ' + qs.get('nr').split(',').join(', ') + '</p>'); ec.addEventListener('change', function () { setup.removeAttribute('data-nr'); var p = setup.querySelector('.ex-nr'); if (p) p.remove(); }); }
+      setup.classList.add('preset');
+    }
+    show();
   }
 
   /* ---------- Termine (Startseite, Kursseiten, Termin-Seite) ---------- */
@@ -326,15 +349,20 @@
   function renderTermine() {
     var now = new Date(), past = document.getElementById('t-past'), flt = (document.querySelector('[data-tfilter].on') || {}).getAttribute ? document.querySelector('[data-tfilter].on').getAttribute('data-tfilter') : '';
     document.querySelectorAll('[data-termine]').forEach(function (ol) {
-      var k = ol.getAttribute('data-termine') || flt, lim = +ol.getAttribute('data-limit') || 5, showPast = past && past.checked;
-      var list = TER.filter(function (t) { return (!k || t.k === k) && (showPast || tdate(t.bis || t.von) >= now || ol.closest('.org')); });
+      var k = ol.getAttribute('data-termine') || flt, lim = +ol.getAttribute('data-limit') || 5, showPast = past && past.checked, kat = ol.getAttribute('data-kat') || '';
+      var KAT = { pruefung: ['test', 'pruefung'], pflicht: ['abgabe', 'anmeldung', 'frist'], uebung: ['uebung'], wichtig: ['test', 'pruefung', 'abgabe', 'anmeldung', 'frist'] };
+      var list = TER.filter(function (t) { return (!k || t.k === k) && (!kat || KAT[kat].indexOf(t.art) >= 0) && (showPast || tdate(t.bis || t.von) >= now || ol.closest('.org')); });
       if (!ol.closest('.org') && !showPast) list = list.filter(function (t) { return tdate(t.bis || t.von) >= now; });
       list = list.slice(0, lim);
       ol.innerHTML = list.length ? list.map(function (t) {
         var C = IDX[t.k] || {}, isPast = tdate(t.bis || t.von) < now;
-        var title = t.link ? '<a href="' + UP + t.link + '">' + escH(t.titel) + '</a>' : escH(t.titel);
+        var gd = (window.RW_GUIDES || []).filter(function (g) { return g.k === t.k && g.d && g.d.slice(0, 10) === t.von.slice(0, 10); })[0];
+        var href2 = gd ? 'lernen/' + gd.s + '.html' : t.link;
+        var title = href2 ? '<a href="' + UP + href2 + '">' + escH(t.titel) + '</a>' : escH(t.titel);
+        if (gd) title += ' <a class="t-guide" href="' + UP + 'lernen/' + gd.s + '.html">Lernanleitung →</a>';
         return '<li class="t-' + t.art + (isPast ? ' is-past' : '') + '" style="--c:' + (C.farbe || '#334155') + '"><span class="course-badge">' + escH(C.kurz || '') + '</span><span class="t-main"><b>' + title + '</b><small>' + fmt(t) + (t.info ? ' · ' + escH(t.info) : '') + '</small></span>' + countdown(t, now) + '</li>';
       }).join('') : '<li class="t-empty">Keine anstehenden Termine.</li>';
+      if (!list.length && ol.closest('.org-dates')) { ol.hidden = true; var pt = ol.previousElementSibling, nx = ol.nextElementSibling; if (pt && pt.classList.contains('rail-title') && !(nx && nx.classList.contains('pflicht'))) pt.hidden = true; }
     });
   }
   if (document.querySelector('[data-termine]')) {
@@ -356,6 +384,12 @@
       var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([L.join('\r\n')], { type: 'text/calendar' })); a.download = 'termine-ws2026.ics'; a.click();
     });
   }
+
+  /* ---------- Countdown-Badges ---------- */
+  document.querySelectorAll('[data-countdown]').forEach(function (el) {
+    var v = el.getAttribute('data-countdown'); if (!v) { el.remove(); return; }
+    el.outerHTML = countdown({ von: v }, new Date());
+  });
 
   /* ---------- Tastatur ---------- */
   document.addEventListener('keydown', function (e) {

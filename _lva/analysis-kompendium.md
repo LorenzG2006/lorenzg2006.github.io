@@ -1,6 +1,6 @@
 ---
 title: "Analysis für Informatik und Wirtschaftsinformatik – Kompendium"
-kuerzel: Analysis
+kuerzel: ANA
 lva_nr: "104.634"
 typ: VU
 semester: 2026W
@@ -8,7 +8,7 @@ ects: 6
 sws: 4.0
 status: laufend
 tiss: "https://tiss.tuwien.ac.at/course/courseDetails.xhtml?courseNr=104634&semester=2026W"
-excerpt: "Analysis ausführlich: Lernquellen, Lernplan bis Ende Jänner und die Stoffzusammenfassung von den reellen Zahlen bis zu Differentialgleichungen, mit Standardbeweisen und eigenen Beispielen."
+excerpt: "ANA ausführlich: Lernquellen, Lernplan bis Ende Jänner und die Stoffzusammenfassung von den reellen Zahlen bis zu Differentialgleichungen, mit Standardbeweisen und eigenen Beispielen."
 math: true
 unlisted: true       # Entwurf, parallel zur kurzen LVA-Seite
 ---
@@ -26,8 +26,9 @@ Die Stoffzusammenfassung unten ist **nicht mit den Folien oder dem Skript der LV
 | **Vortragender** | Wallner; [LVA-Seite](https://dmg.tuwien.ac.at/mwallner/lv/WS26/ana/) |
 | **Vorlesung** | Mi 8:00–10:00, EI 8 Pötzl HS, bis Mi 27.01.; LectureTube-Livestream und Aufzeichnungen (Link in TUWEL) |
 | **Buch** | Drmota, Gittenberger, Karigl, Panholzer: *Mathematik für Informatik*, Heldermann, 4. Aufl. 2014 (dasselbe wie ADM). Vorausgesetzt werden 1.1, 1.3, 1.4, Funktionen sowie 3.2 (lineare Abbildungen) und 3.4 (Gauß) |
-| **1. Test (45 min)** | in Übungseinheit 6, Woche 23.–27.11.2026; keine Hilfsmittel, alle Rechenschritte begründen; Probeangabe: Musterübungstest (Kollision mit GDS-Test 1 am Do 26.11. beachten) |
-| **2. Test (45 min)** | in Übungseinheit 11, Woche 18.–22.01.2027 |
+| **Gruppe** | Mittwochsgruppe |
+| **1. Test (45 min)** | im Rahmen der 6. Übungseinheit: **Mi 25.11.2026** (vorbei); Stoff der Übungen 1–5 sowie der dazugehörende VO-Stoff. Angesagte Aufgaben: Ü1 2, 10, 16, 33 · Ü2 23, 38, 59, 62 · Ü3 65, 73, 81, 83 · Ü4 70, 85, 100, 117 · Ü5 105, 123, 132, E5.2. Keine Hilfsmittel, alle Rechenschritte begründen; Probeangabe: Musterübungstest |
+| **2. Test (45 min)** | in Übungseinheit 11, voraussichtlich **Mi 20.01.2027** (Woche 18.–22.01.2027) |
 | **Prüfung** | 29.01.2027, 15–17 Uhr; Wiederholung 30.04.2027. 100 min, meist 3 praktische und 2 theoretische Aufgaben, keine Hilfsmittel |
 | **Punkte** | VO 40 + UE max. 12 (Kreuzerl 2, Tafel 2, besserer Test 8) |
 | **Zulassung zur Prüfung** | mindestens 60 % angekreuzt, Tafelleistung positiv, UE mindestens 5 Punkte |
@@ -102,13 +103,13 @@ Der Plan folgt der Reihenfolge der Aufgabensammlung Analysis WS26 (Nummern in Kl
 | Woche | Stoff (Kapitel hier) | Aufgaben | Termin |
 |---|---|---|---|
 | 16.–22.11. | 3 Reihen und Konvergenzkriterien, Potenzreihen; Probetest 45 min | 63–96, 97–106 | Vorbereitung Test 1 |
-| 23.–29.11. | Test; danach Landau-Symbole, exp/ln, 4 Stetigkeit | 107–142 | **Analysis-Test 1** (Übungseinheit 6), GDS-Test 1 Do 26.11. |
+| 23.–29.11. | Test; danach Landau-Symbole, exp/ln, 4 Stetigkeit | 107–142 | **ANA-Test 1** (Übungseinheit 6), GDS-Test 1 Do 26.11. |
 | 30.11.–06.12. | 5 Differentialrechnung, Kurvendiskussion | 143–179 | – |
 | 07.–13.12. | 6 Taylor, 5 L'Hospital | 180–224 | – |
 | 14.–20.12. | 7 Riemann-Integral, Hauptsatz, Substitution, partielle Integration | 225–246 | – |
 | 21.12.–06.01. | 7 Integrationsrechnung, uneigentliche Integrale, Integralkriterium | 247–313 | Beweisliste bis Kap. 7 |
 | 07.–17.01. | 8 metrische Räume, mehrdimensionale Analysis, Extrema; 9 DGL | 314–407, 408–430 | – |
-| 18.–24.01. | Test; Numerik; erste Altprüfung unter 100 min | 431–434 | **Analysis-Test 2** (Übungseinheit 11) |
+| 18.–24.01. | Test; Numerik; erste Altprüfung unter 100 min | 431–434 | **ANA-Test 2** (Übungseinheit 11) |
 | 25.–29.01. | 2–3 Altprüfungen unter 100 min, Theorieliste auswendig | Altprüfungen | **Prüfung** Fr 29.01., 15–17 Uhr |
 
 **Wochenroutine**
@@ -279,7 +280,7 @@ Probe für $$z_0$$: $$(\sqrt2 + i\sqrt2)^2 = 2 + 4i - 2 = 4i$$, und $$(4i)^2 = -
 
 #### Zahlen am Computer: Gleitkommasysteme und Rundung
 
-Im Computer gibt es keine reellen Zahlen, sondern ein endliches **Gleitkommasystem** $$F(b, p, e_{\min}, e_{\max})$$: Zahlen der Form $$\pm m_0.m_1 \dots m_{p-1} \cdot b^{e}$$ mit Basis $$b$$, $$p$$ Mantissenstellen und $$e_{\min} \le e \le e_{\max}$$. Normalisiert heißt $$m_0 \ne 0$$. Die Details (Anzahl der Zahlen, denormalisierte Zahlen, IEEE 754) stehen im GDS-Kompendium; eine Analysis-Übungsaufgabe zum Gleitkommasystem behandelt dasselbe Thema.
+Im Computer gibt es keine reellen Zahlen, sondern ein endliches **Gleitkommasystem** $$F(b, p, e_{\min}, e_{\max})$$: Zahlen der Form $$\pm m_0.m_1 \dots m_{p-1} \cdot b^{e}$$ mit Basis $$b$$, $$p$$ Mantissenstellen und $$e_{\min} \le e \le e_{\max}$$. Normalisiert heißt $$m_0 \ne 0$$. Die Details (Anzahl der Zahlen, denormalisierte Zahlen, IEEE 754) stehen im GDS-Kompendium; eine ANA-Übungsaufgabe zum Gleitkommasystem behandelt dasselbe Thema.
 
 Analytisch wichtig ist eine einzige Abschätzung. Eine Rundung $$\square: \mathbb R \to F$$ zur nächstgelegenen Zahl hat im normalisierten Bereich den relativen Fehler
 
@@ -1580,11 +1581,11 @@ Die Fixpunktgleichung gilt nur, **falls** der Grenzwert existiert. Hier ist $$a_
 
 ## Offene Punkte
 
-- Genauen Tag von Test 1 und Test 2 in meiner Übungsgruppe nachsehen (Übungseinheit 6 bzw. 11).
-- Altprüfungen besorgen (VoWi oder Kolleg:innen).
+- Test 2 in Übungseinheit 11 (Mittwochsgruppe, voraussichtlich Mi 20.01.2027) in TUWEL bestätigen.
+- Altprüfungen besorgen (TUWEL oder Kolleg:innen).
 - Abschnittsnummern im eigenen Buchexemplar abgleichen; Kapitel 4–8 des Buchs sind nicht verifiziert.
 - Notation und Reihenfolge mit den Folien abgleichen (z. B. ob $$\mathbb N$$ mit $$0$$ beginnt, Schreibweise für Grenzwerte und Restglied).
-- Gleitkomma-Abschnitt mit der Analysis-Übungsaufgabe dazu (Nr. 432) und dem GDS-Stoff abstimmen.
+- Gleitkomma-Abschnitt mit der ANA-Übungsaufgabe dazu (Nr. 432) und dem GDS-Stoff abstimmen.
 
 ## Quellen
 

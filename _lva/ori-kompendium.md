@@ -1,6 +1,6 @@
 ---
 title: "Orientierung Informatik und Wirtschaftsinformatik – Kompendium"
-kuerzel: Orientierung
+kuerzel: ORI
 lva_nr: "180.766"
 typ: VU
 semester: 2026W
@@ -8,7 +8,7 @@ ects: 1
 sws: 1.0
 status: laufend
 tiss: "https://tiss.tuwien.ac.at/course/courseDetails.xhtml?courseNr=180766&semester=2026W"
-excerpt: "Orientierung ausführlich: TU Wien und Fakultät, Studienaufbau, erfolgreich studieren, wissenschaftliches Arbeiten, Ethik und Berufsfelder."
+excerpt: "ORI ausführlich: TU Wien und Fakultät, Studienaufbau, erfolgreich studieren, wissenschaftliches Arbeiten, Ethik und Berufsfelder."
 math: true
 unlisted: true       # Entwurf, parallel zur kurzen LVA-Seite
 ---
@@ -310,7 +310,7 @@ Schon die erste Hausübung ist ein kleines Stück wissenschaftliches Arbeiten: e
 - **Ehrlichkeit:** keine erfundenen oder geschönten Daten, Ergebnisse vollständig berichten.
 - **Nachvollziehbarkeit:** Methoden, Daten und Annahmen so beschreiben, dass andere es prüfen können.
 - **Fremdes kennzeichnen:** jede übernommene Idee, jedes Zitat, jede Abbildung mit Quelle.
-- **Eigene Leistung:** Abgaben sind eigene Arbeit. Abgeschriebene Lösungen gelten als Täuschung (MathA etwa bewertet sie mit null Punkten).
+- **Eigene Leistung:** Abgaben sind eigene Arbeit. Abgeschriebene Lösungen gelten als Täuschung (MATHA etwa bewertet sie mit null Punkten).
 - **Hilfsmittel offenlegen:** auch KI-Werkzeuge, soweit die LVA sie erlaubt. Die Regeln der jeweiligen LVA gehen vor.
 
 #### Recherche

@@ -92,7 +92,7 @@ Die Folien listen nur die Themen, nicht ihre Aufteilung auf die Tests. Die Zuord
 
 | Thema (Test laut TUWEL) | Deutsch / Übung |
 |---|---|
-| Zahlendarstellung, Zweierkomplement, Gleitkomma IEEE 754, Numerik (T1) | TUWEL-Übung 1–2, Loviscach; Analysis-Aufgabe 432 (Gleitkommasystem) |
+| Zahlendarstellung, Zweierkomplement, Gleitkomma IEEE 754, Numerik (T1) | TUWEL-Übung 1–2, Loviscach; ANA-Aufgabe 432 (Gleitkommasystem) |
 | Kodierung, Information, Entropie, Huffman, Fehlererkennung und -korrektur (T1) | Großraumübung |
 | Aussagenlogik, Normalformen, Resolution (T1) | Serlo Logik; ADM 77–87 |
 | BDDs (T1) | Folien |
@@ -113,11 +113,11 @@ Die Termine stammen aus TISS und TUWEL, der Teststoff aus der TUWEL-Ankündigung
 |---|---|---|---|
 | 07.–13.11. | Wiederholung Zahlendarstellung, Kodierung, Information | TISS-Gruppenanmeldung bis 13.11.; Großraumübungen 3–4 nachrechnen | Gruppe gesichert |
 | 14.–20.11. | Aussagenlogik, Normalformen, BDDs | Kreuzerlblatt (Abgabe Fr 23:59 vor der Übungswoche) | – |
-| 21.–26.11. | Test-1-Stoff wiederholen; alte Tests 2022W–2025W unter 90 min | Fehlerliste aus den Probetests; Übung 5 (23./25.11.) | **Test 1 Do 26.11., 18 Uhr** (Kollision mit Analysis-Test 1 in derselben Woche beachten) |
+| 21.–26.11. | Test-1-Stoff wiederholen; alte Tests 2022W–2025W unter 90 min | Fehlerliste aus den Probetests; Übung 5 (23./25.11.) | **Test 1 Do 26.11., 18 Uhr** (Kollision mit ANA-Test 1 in derselben Woche beachten) |
 | 27.11.–06.12. | Digitalschaltungen, Prädikatenlogik | Kreuzerlblatt 6 (Abgabe Fr 04.12.) | ADM-Test 1 (02./07.12.) |
 | 07.–17.12. | Endliche Automaten | Kreuzerlblatt 7 (Abgabe Fr 11.12.); ggf. Ersatztest 1 | Ersatztest 1 Do 17.12., 14 Uhr (nur bei Bedarf) |
 | Weihnachtsferien | Reguläre Sprachen, kontextfreie Grammatiken | Kreuzerlblatt 8 (Abgabe Fr 08.01.) | – |
-| 07.–20.01. | Petri-Netze; 2–3 alte Tests (Teil 2) | Fehlerliste | Analysis-Test 2 (18.–22.01.) |
+| 07.–20.01. | Petri-Netze; 2–3 alte Tests (Teil 2) | Fehlerliste | ANA-Test 2 (18.–22.01.) |
 | 21.01. | – | – | **Test 2 Do 21.01., 18 Uhr** |
 | bis 05.02. | nur bei Bedarf | – | Ersatztest 2 Fr 05.02., 12 Uhr |
 
