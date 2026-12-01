@@ -34,3 +34,233 @@
     }
   }
 }
+
+/* ==========================================================================
+   TU-Seiten (LVA + Kompendium): organisierter, ohne Profilspalte
+   ========================================================================== */
+
+/* Steckbrief als kompakte Kennzahlen-Leiste statt hoher Tabelle */
+.lva-steckbrief {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin: 0.5em 0 1.5em;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+    padding: 0.35em 0.8em;
+    border: 1px solid var(--global-border-color);
+    border-radius: 999px;
+    font-size: $type-size-6;
+    line-height: 1.4;
+    white-space: nowrap;
+
+    b {
+      color: var(--global-text-color-light);
+      font-weight: 400;
+      margin-right: 0.3em;
+    }
+  }
+}
+
+/* Sprungleiste zu den Abschnitten */
+.lva-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin: 0 0 1.5em;
+
+  a {
+    padding: 0.25em 0.75em;
+    border-radius: 999px;
+    background: var(--global-border-color);
+    color: var(--global-text-color);
+    font-size: $type-size-6;
+    text-decoration: none !important;
+
+    &:hover {
+      background: var(--global-link-color);
+      color: #fff;
+    }
+  }
+}
+
+/* „Auf einen Blick“: Schlüssel–Wert-Raster statt Tabelle mit leerem Kopf */
+.lva-facts {
+  display: grid;
+  grid-template-columns: minmax(9em, max-content) 1fr;
+  gap: 0;
+  margin: 0 0 1.5em;
+  border: 1px solid var(--global-border-color);
+  border-radius: $border-radius;
+  font-size: $type-size-6;
+
+  dt, dd {
+    margin: 0;
+    padding: 0.55em 0.9em;
+    border-bottom: 1px solid var(--global-border-color);
+  }
+
+  dt {
+    font-weight: 700;
+  }
+
+  dt:last-of-type, dd:last-of-type {
+    border-bottom: none;
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+
+    dt {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+  }
+}
+
+/* Tabellen auf schmalen Bildschirmen scrollbar statt abgeschnitten */
+.page--lva table {
+  display: block;
+  overflow-x: auto;
+  font-size: $type-size-6;
+}
+
+/* Abschnittsüberschriften ruhiger, mehr Ordnung */
+.page--lva h2 {
+  margin-top: 1.8em;
+  padding-bottom: 0.3em;
+  font-size: $type-size-4;
+}
+
+/* Inhaltsverzeichnis im Kompendium: schlank, sticky, nur Hauptpunkte offen */
+.page--lva .sidebar__right {
+  @include breakpoint($large) {
+    position: sticky;
+    top: calc(#{$masthead-height} + 1em);
+    max-height: calc(100vh - #{$masthead-height} - 2em);
+    overflow-y: auto;
+    margin-bottom: 1em;
+  }
+}
+
+.page--lva .toc {
+  text-transform: none;
+  letter-spacing: 0;
+  background: transparent;
+  box-shadow: none;
+
+  .nav__title {
+    padding: 0.4em 0.8em;
+    font-size: $type-size-7;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+}
+
+.page--lva .toc__menu {
+  a {
+    padding: 0.3rem 0.8rem;
+    font-size: $type-size-7;
+    font-weight: 600;
+    border-bottom: none;
+  }
+
+  > li {
+    border-bottom: 1px solid var(--global-border-color);
+  }
+
+  li ul > li a {
+    padding: 0.15rem 0.8rem 0.15rem 1.6rem;
+    font-weight: 400;
+  }
+
+  /* Unterpunkte nur beim aktiven/überfahrenen Hauptpunkt zeigen */
+  @include breakpoint($large) {
+    > li > ul { display: none; }
+    > li:hover > ul,
+    > li:focus-within > ul { display: block; }
+  }
+}
+
+/* TU-Seiten: Feinschliff – zentriert ohne Profilspalte, lesbares Inhaltsverzeichnis */
+#main:has(.page--lva) {
+  max-width: 1100px;
+
+  .page {
+    float: none;
+    width: 100%;
+    margin: 0 auto;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .page__inner-wrap {
+    max-width: none;
+  }
+}
+
+.lva-facts {
+  dt, dd {
+    font-size: $type-size-6;
+    line-height: 1.5;
+  }
+
+  dt {
+    color: var(--global-text-color-light);
+  }
+}
+
+.lva-nav a {
+  background: transparent;
+  border: 1px solid var(--global-border-color);
+  color: var(--global-link-color);
+
+  &:hover {
+    border-color: var(--global-link-color);
+  }
+}
+
+.page--lva table {
+  display: table;
+  width: 100%;
+
+  @media (max-width: 700px) {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+.page--lva .toc {
+  border: 1px solid var(--global-border-color);
+
+  .nav__title {
+    background: transparent;
+    color: var(--global-text-color-light);
+    border-bottom: 1px solid var(--global-border-color);
+  }
+}
+
+.page--lva .toc__menu a {
+  color: var(--global-text-color);
+
+  &:hover {
+    color: var(--global-link-color);
+    background: transparent;
+  }
+}
+
+/* Inhaltsverzeichnis über Hinweiskästen, mobil keine Überbreite */
+.page--lva .sidebar__right { z-index: 30; }
+.page--lva .toc { background: var(--global-bg-color); }
+.page--lva { overflow-wrap: anywhere; }
+@media (max-width: 700px) { #main:has(.page--lva) { padding-left: 1em; padding-right: 1em; } .page--lva .lva-facts { grid-template-columns: 1fr; } }
+
+@media (max-width: 700px) {
+  .page--lva .lva-nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .page--lva .lva-nav a { flex: 0 0 auto; }
+  .page--lva table th, .page--lva table td { overflow-wrap: normal; word-break: normal; }
+  .page--lva table td:first-child, .page--lva table th:first-child { white-space: nowrap; }
+}

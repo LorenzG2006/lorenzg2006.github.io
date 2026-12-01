@@ -301,7 +301,7 @@ defaults:
       type: lva
     values:
       layout: lva
-      author_profile: true
+      author_profile: false
       lang: de
 
 
