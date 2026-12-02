@@ -7,6 +7,7 @@ semester: 2026W
 ects: 5.5
 sws: 4.0
 status: laufend
+steop: true
 tiss: "https://tiss.tuwien.ac.at/course/courseDetails.xhtml?courseNr=187B12&semester=2026W"
 excerpt: "DWI ausführlich: Lernquellen, Lernplan und eine Zusammenfassung der Denkweisen der Informatik, vom Beweisen über das Entwerfen bis zum Experiment."
 math: true

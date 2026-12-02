@@ -7,6 +7,7 @@ semester: 2026W
 ects: 9
 sws: 6.0
 status: laufend      # laufend | abgeschlossen
+steop: true
 tiss: "https://tiss.tuwien.ac.at/course/courseDetails.xhtml?courseNr=104633&semester=2026W"
 excerpt: "ADM im Wintersemester 2026: Inhalt, was ich gelernt habe, eigene Übungen."
 ---
@@ -64,7 +65,7 @@ Die Links führen zur ausführlichen Lösung in Rechenweg (Login).
 - **Cheat Sheet:** [ADM Cheat Sheet – Übungen 1–6](/rechenweg/material/adm/ADM_Cheat_Sheet_Uebungen_1-6.pdf) – alle Begriffe, Sätze und Verfahren für Test 1 (PDF, Login nötig)
 - **Rechenweg:** [614 ausführlich gerechnete Lösungen](/rechenweg/adm/index.html) mit eigenem PDF pro Aufgabe, Karteikarten und Prüfungsmodus (Login nötig – Angaben und Lösungen laufender Übungen sind nicht öffentlich)
 - **Alte Tests:** [49 Aufgaben aus den Tests 2022S und 2022W](/rechenweg/adm/index.html#kap-15) ausführlich gerechnet, Generalprobe in der [Anleitung zu Test 1](/rechenweg/lernen/adm-test1.html) (Login nötig)
-- **Grundlagen:** [EIMA-Kompendium](/tuwien/eima-kompendium/) für Logik, Mengen, Relationen, Induktion
+- **Grundlagen:** [EIMA-Skript-Kompendium](/tuwien/eima-kompendium/) für Logik, Mengen, Relationen, Induktion
 
 ## Stoff und Stand {#stoff}
 

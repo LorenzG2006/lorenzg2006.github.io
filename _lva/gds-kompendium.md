@@ -7,6 +7,7 @@ semester: 2026W
 ects: 6
 sws: 4.0
 status: laufend
+steop: true
 tiss: "https://tiss.tuwien.ac.at/course/courseDetails.xhtml?courseNr=192134&semester=2026W"
 excerpt: "GDS ausführlich: Organisation, Lernquellen, Lernplan bis zu den Tests und die komplette Stoffzusammenfassung mit durchgerechneten Beispielen."
 math: true

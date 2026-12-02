@@ -7,6 +7,7 @@ semester: 2026W
 ects: 5.5
 sws: 4.0
 status: laufend      # laufend | abgeschlossen
+steop: true
 tiss: "https://tiss.tuwien.ac.at/course/courseDetails.xhtml?courseNr=185A91&semester=2026W"
 excerpt: "EP1 im Wintersemester 2026: Inhalt, was ich gelernt habe, eigene Übungen."
 ---

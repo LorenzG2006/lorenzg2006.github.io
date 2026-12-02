@@ -1,13 +1,15 @@
 ---
-title: "Einführung in das mathematische Arbeiten – Kompendium"
+title: "Mathematisches Arbeiten für Informatik und Wirtschaftsinformatik – Skript-Kompendium"
 kuerzel: EIMA
-lva_nr: "101.672"
+lva_nr: "104.631"
 typ: VU
 semester: 2026W
-ects: 0              # nicht belegt; LVA 2025W hatte 1 SWS
-status: Selbststudium (nicht belegt)
-tiss: "https://tiss.tuwien.ac.at/course/courseDetails.xhtml?courseNr=101672&semester=2025W"
-excerpt: "EIMA ausführlich: Lernquellen, Lernplan und die komplette Stoffzusammenfassung mit allen Standardbeweisen."
+ects: 2
+sws: 2.5
+status: laufend
+steop: true
+tiss: "https://tiss.tuwien.ac.at/course/courseDetails.xhtml?courseNr=104631&semester=2026W"
+excerpt: "EIMA, Skript ausführlich: Lernquellen, Lernplan und die komplette Stoffzusammenfassung mit allen Standardbeweisen."
 math: true
 unlisted: true       # Entwurf, parallel zur kurzen LVA-Seite
 ---
@@ -18,13 +20,10 @@ unlisted: true       # Entwurf, parallel zur kurzen LVA-Seite
 
 EIMA ist das Fundament für die Theoriefragen in **ADM** und **Analysis**: Was ist ein Beweis, wie funktionieren Logik, Mengen, Relationen und Funktionen, und wie baut man die natürlichen Zahlen samt Induktion sauber auf. Grundlage ist das Skript von **Harald Woracek, *Einführung in das mathematische Arbeiten***, 1. Auflage (2018 druckfehlerkorrigiert, 2019W/2022W ergänzt von M. Goldstern), 101 Seiten in 3 Kapiteln. Die Nummerierung unten folgt exakt diesem Skript (EIMA22).
 
-Für das Wintersemester 2026/27 gibt es keine eigene LVA-Seite. Der Block (Anfang Oktober) ist vermutlich schon vorbei. Ob EIMA formal belegt ist oder das Skript nur im Selbststudium für ADM und Analysis dient, ist offen. Der Lernplan unten ist deshalb als Selbststudium parallel zu ADM und Analysis angelegt.
-{: .notice--warning}
+Dieses Kompendium gehört zur LVA **EIMA** (VU 104.631 *Mathematisches Arbeiten für Informatik und Wirtschaftsinformatik*, 2 ECTS, StEOP). Es fasst das Skript Kapitel für Kapitel zusammen. Organisation, Termine und die zehn Themen der LVA stehen im [EIMA-Kompendium](/tuwien/matha-kompendium/) und auf der [LVA-Seite](/tuwien/mathematisches-arbeiten/).
+{: .notice--info}
 
-| **LVA** | VU 101.672 Einführung in das mathematische Arbeiten, 1 SWS |
-| **Zuletzt dokumentiert** | WS 2025/26, Praetorius/Hilbert: tägliche Vorlesung 02.–14.10., 2 Pflichtübungen in den Slots von LinAlg 1 und Analysis 1 |
-| **Prüfung** | laut LVA-Seite keine Abschlussprüfung |
-| **Skript zur LVA 2025W** | eigenes Skript Praetorius (Abschnitte 1–9); Woracek-Skript als Zusatzskript |
+| **LVA** | VU 104.631 Mathematisches Arbeiten für Informatik und Wirtschaftsinformatik, 2,5 SWS, 2 ECTS, StEOP |
 
 ### Wofür ich welches Kapitel brauche
 
@@ -836,8 +835,6 @@ Im Schritt von $$n = 1$$ auf $$n = 2$$: Man nimmt die Pferde $$1, \dots, n$$ und
 
 ## Offene Punkte
 
-- In TISS klären, ob EIMA 2026W belegt ist und ob es eine Leistungsfeststellung gibt.
-- Übungsblätter EIMA 2025W von der LVA-Seite laden.
 - Vorschlag für den Einstieg: mit 2.3–2.5 (Äquivalenzrelationen, Partitionen, Bijektivität) anfangen, weil das direkt in ADM-Test 1 kommt.
 
 ## Quellen

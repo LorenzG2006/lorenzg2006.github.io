@@ -47,8 +47,8 @@ Jede Lehrveranstaltung hat eine eigene Seite mit Steckbrief, Terminen, Übungspl
     {% assign key = l.url | split: "/" | last %}{% assign d = site.data.lva | where: "seite", key | first %}
     <tr>
       <td><span class="tu-badge">{{ l.kuerzel }}</span></td>
-      <td><a href="{{ l.url | relative_url }}">{{ l.title }}</a><span class="tu-meta">{{ l.typ }} {{ l.lva_nr }} · {% if l.ects and l.ects != 0 %}{{ l.ects }} ECTS{% else %}ohne ECTS{% endif %}</span></td>
-      <td class="tu-links">{% if d.kompendium %}<a href="{{ '/tuwien/' | append: d.kompendium | append: '/' | relative_url }}">Kompendium</a>{% endif %}{% if d.rechenweg_url %}<a href="{{ d.rechenweg_url }}">Rechenweg</a>{% endif %}{% if d.lernapp_url %}<a href="{{ d.lernapp_url }}">Lern-App</a>{% endif %}</td>
+      <td><a href="{{ l.url | relative_url }}">{{ l.title }}</a><span class="tu-meta">{{ l.typ }} {{ l.lva_nr }} · {% if l.ects and l.ects != 0 %}{{ l.ects }} ECTS{% else %}ohne ECTS{% endif %}{% if l.steop %} · StEOP{% endif %}</span></td>
+      <td class="tu-links">{% if d.kompendium %}<a href="{{ '/tuwien/' | append: d.kompendium | append: '/' | relative_url }}">Kompendium</a>{% endif %}{% if d.skript %}<a href="{{ '/tuwien/' | append: d.skript | append: '/' | relative_url }}">Skript</a>{% endif %}{% if d.rechenweg_url %}<a href="{{ d.rechenweg_url }}">Rechenweg</a>{% endif %}{% if d.lernapp_url %}<a href="{{ d.lernapp_url }}">Lern-App</a>{% endif %}</td>
     </tr>
   {% endfor %}
     <tr><td></td><th>Summe: {{ sum_ects }} ECTS</th><td></td></tr>
@@ -56,8 +56,7 @@ Jede Lehrveranstaltung hat eine eigene Seite mit Steckbrief, Terminen, Übungspl
 </table>
 {% endfor %}
 
-{% assign eima = site.data.lva | where: "id", "eima" | first %}
-Zusätzlich im **Selbststudium**: <span class="tu-badge">{{ eima.kuerzel }}</span> {{ eima.name }} ({{ eima.nr }}), die Vertiefung zu MATHA: [Kompendium](/tuwien/{{ eima.kompendium }}/) · [Beweise und Selbsttest in Rechenweg]({{ eima.rechenweg_url }}).
+Alle Lehrveranstaltungen außer dem Angleichungskurs Python (AKPY) gehören zur **StEOP** (Studieneingangs- und Orientierungsphase).
 
 ## So lerne ich {#lernsystem}
 

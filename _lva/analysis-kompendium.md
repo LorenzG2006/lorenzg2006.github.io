@@ -7,6 +7,7 @@ semester: 2026W
 ects: 6
 sws: 4.0
 status: laufend
+steop: true
 tiss: "https://tiss.tuwien.ac.at/course/courseDetails.xhtml?courseNr=104634&semester=2026W"
 excerpt: "ANA ausführlich: Lernquellen, Lernplan bis Ende Jänner und die Stoffzusammenfassung von den reellen Zahlen bis zu Differentialgleichungen, mit Standardbeweisen und eigenen Beispielen."
 math: true

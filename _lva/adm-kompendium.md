@@ -7,6 +7,7 @@ semester: 2026W
 ects: 9
 sws: 6.0
 status: laufend
+steop: true
 tiss: "https://tiss.tuwien.ac.at/course/courseDetails.xhtml?courseNr=104633&semester=2026W"
 excerpt: "ADM ausführlich: Lernquellen, Lernplan und die komplette Stoffzusammenfassung von Zahlentheorie bis Codierungstheorie mit Standardbeweisen und durchgerechneten Beispielen."
 math: true
@@ -79,7 +80,7 @@ Primärquellen sind Vorlesung, Folien und die Aufgabensammlung. Die externen Que
 | Aufgabensammlung „ADM.pdf“ | DE | Übungsaufgaben auf Prüfungsniveau |
 | [Serlo *Mathe für Nicht-Freaks*](https://de.wikibooks.org/wiki/Mathe_f%C3%BCr_Nicht-Freaks) | DE | Grundlagen, Induktion, lineare Algebra auf Deutsch |
 | Modler, Kreh: *Tutorium Analysis 1 und Lineare Algebra 1* und *Tutorium Analysis 2 und Lineare Algebra 2* (Springer) | DE | lineare Algebra von Studierenden für Studierende erklärt, viele Beispiele |
-| [EIMA-Kompendium](/tuwien/eima-kompendium/) | DE | Logik, Mengen, Relationen, Funktionen, Induktion ausführlich mit Beweisen |
+| [EIMA-Skript-Kompendium](/tuwien/eima-kompendium/) | DE | Logik, Mengen, Relationen, Funktionen, Induktion ausführlich mit Beweisen |
 | [GDS-Kompendium](/tuwien/gds-kompendium/) | DE | Codierungstheorie, Hamming-Abstand, Boolesche Logik |
 
 ### Thema → Quellen
@@ -493,7 +494,7 @@ Die Ziffern erhält man durch fortgesetzte Division mit Rest: $$a_0 = n \bmod g$
 
 ### 2 Logik und Beweise
 
-Dieses Kapitel ist bewusst kurz. Logik, Quantoren, Mengen und Induktion stehen mit allen Beweisen ausführlich im [EIMA-Kompendium](/tuwien/eima-kompendium/). Hier steht das, was ich für ADM-Aufgaben direkt brauche.
+Dieses Kapitel ist bewusst kurz. Logik, Quantoren, Mengen und Induktion stehen mit allen Beweisen ausführlich im [EIMA-Skript-Kompendium](/tuwien/eima-kompendium/). Hier steht das, was ich für ADM-Aufgaben direkt brauche.
 
 #### Aussagenlogik
 
@@ -627,7 +628,7 @@ Anfang mit drei Fällen: $$8 = 3 + 5$$, $$9 = 3 \cdot 3$$, $$10 = 2 \cdot 5$$. S
 
 ### 3 Mengen, Relationen, Funktionen
 
-Die Grundlagen (Mengenoperationen, Äquivalenzrelation und Partition, Bijektivität und Umkehrfunktion) sind im [EIMA-Kompendium](/tuwien/eima-kompendium/) mit allen Beweisen ausgeführt. Hier liegt der Schwerpunkt auf Rechnen, Ordnungen und Mächtigkeit.
+Die Grundlagen (Mengenoperationen, Äquivalenzrelation und Partition, Bijektivität und Umkehrfunktion) sind im [EIMA-Skript-Kompendium](/tuwien/eima-kompendium/) mit allen Beweisen ausgeführt. Hier liegt der Schwerpunkt auf Rechnen, Ordnungen und Mächtigkeit.
 
 #### Mengen
 
@@ -1890,5 +1891,5 @@ Nach Lagrange nur Teiler von $$15$$: $$1, 3, 5, 15$$. Ordnung $$1$$ hat nur das 
 - Aufgabensammlung „ADM.pdf“ zur LVA 104.633
 - [TISS: LVA 104.633](https://tiss.tuwien.ac.at/course/courseDetails.xhtml?courseNr=104633&semester=2026W)
 - [Serlo *Mathe für Nicht-Freaks*](https://de.wikibooks.org/wiki/Mathe_f%C3%BCr_Nicht-Freaks)
-- [EIMA-Kompendium](/tuwien/eima-kompendium/) und [GDS-Kompendium](/tuwien/gds-kompendium/) auf dieser Seite
+- [EIMA-Skript-Kompendium](/tuwien/eima-kompendium/) und [GDS-Kompendium](/tuwien/gds-kompendium/) auf dieser Seite
 

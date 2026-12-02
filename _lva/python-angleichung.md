@@ -1,6 +1,6 @@
 ---
 title: "Angleichungskurs Python-Programmierung"
-kuerzel: PY
+kuerzel: AKPY
 lva_nr: "120.130"
 typ: UE
 semester: 2026W
@@ -8,7 +8,7 @@ ects: 1.0
 sws: 1.0
 status: laufend      # laufend | abgeschlossen
 tiss: "https://tiss.tuwien.ac.at/course/courseDetails.xhtml?courseNr=120130&semester=2026W"
-excerpt: "PY im Wintersemester 2026: Inhalt, was ich gelernt habe, eigene Übungen."
+excerpt: "AKPY im Wintersemester 2026: Inhalt, was ich gelernt habe, eigene Übungen."
 ---
 
 ## Worum geht's

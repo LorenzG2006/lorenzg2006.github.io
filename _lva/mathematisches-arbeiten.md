@@ -1,14 +1,15 @@
 ---
 title: "Mathematisches Arbeiten für Informatik und Wirtschaftsinformatik"
-kuerzel: MATHA
+kuerzel: EIMA
 lva_nr: "104.631"
 typ: VU
 semester: 2026W
 ects: 2
 sws: 2.5
 status: laufend      # laufend | abgeschlossen
+steop: true
 tiss: "https://tiss.tuwien.ac.at/course/courseDetails.xhtml?courseNr=104631&semester=2026W"
-excerpt: "MATHA im Wintersemester 2026: Inhalt, was ich gelernt habe, eigene Übungen."
+excerpt: "EIMA im Wintersemester 2026: Inhalt, was ich gelernt habe, eigene Übungen."
 ---
 
 ## Worum geht's
@@ -22,7 +23,7 @@ Das Werkzeug für die anderen Mathe-LVAs: wie man mathematische Aussagen, Defini
 ## Auf einen Blick {#blick}
 
 <dl class="lva-facts">
-<dt>LVA</dt><dd>VU 104.631, 2,5 SWS, 2 ECTS</dd>
+<dt>LVA</dt><dd>VU 104.631, 2,5 SWS, 2 ECTS, StEOP</dd>
 <dt>Aufbau</dt><dd>10 Themen, zu jedem eine Vorlesung (Fr 9–10 Uhr) und eine Übungseinheit in Präsenz</dd>
 <dt>Anwesenheit</dt><dd>mindestens 8 von 10 Übungseinheiten</dd>
 <dt>Hausübungen</dt><dd>3 Blätter in TUWEL, je maximal 10 Punkte</dd>
@@ -36,8 +37,8 @@ Werden ergänzt, sobald sie in TISS/TUWEL feststehen.
 ## Lernmaterial {#material}
 
 - **Lernanleitungen** (Stoff, Lernplan, Übungsreihenfolge, Checkliste): [EIMA – Selbsttest und Beweisliste](/rechenweg/lernen/eima-selbsttest.html)
-- **Kompendium:** [MATHA-Kompendium](/tuwien/matha-kompendium/)
-- **Vertiefung:** [EIMA-Kompendium](/tuwien/eima-kompendium/) – Einführung in das mathematische Arbeiten: Logik, Mengen, Funktionen, Beweise, Induktion
+- **Kompendium:** [EIMA-Kompendium](/tuwien/matha-kompendium/) – Organisation und die zehn Themen
+- **Skript:** [EIMA-Skript-Kompendium](/tuwien/eima-kompendium/) – das Skript „Einführung in das mathematische Arbeiten“: Logik, Mengen, Funktionen, Beweise, Induktion
 - **Rechenweg:** [EIMA-Beweise und Selbsttest](/rechenweg/eima/index.html) – alle Sätze der Beweisliste vollständig bewiesen (Login nötig)
 
 ## Übungseinheiten und Hausübungen {#stand}

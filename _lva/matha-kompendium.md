@@ -1,14 +1,15 @@
 ---
 title: "Mathematisches Arbeiten für Informatik und Wirtschaftsinformatik – Kompendium"
-kuerzel: MATHA
+kuerzel: EIMA
 lva_nr: "104.631"
 typ: VU
 semester: 2026W
 ects: 2
 sws: 2.5
 status: laufend
+steop: true
 tiss: "https://tiss.tuwien.ac.at/course/courseDetails.xhtml?courseNr=104631&semester=2026W"
-excerpt: "MATHA ausführlich: Organisation, Lernquellen, Lernplan und eine Stoffzusammenfassung der zehn Themen mit vielen eigenen Beispielen."
+excerpt: "EIMA ausführlich: Organisation, Lernquellen, Lernplan und eine Stoffzusammenfassung der zehn Themen mit vielen eigenen Beispielen."
 math: true
 unlisted: true       # Entwurf, parallel zur kurzen LVA-Seite
 ---
@@ -17,7 +18,7 @@ unlisted: true       # Entwurf, parallel zur kurzen LVA-Seite
 
 ## Überblick
 
-MATHA ist das Handwerkszeug für alle anderen Mathe-LVAs: mathematische Texte genau lesen, Aussagen formalisieren, Definitionen auf Wohldefiniertheit prüfen, Gleichungen und Ungleichungen sauber umformen und Beweise lesbar aufschreiben. Eine Abschlussprüfung im klassischen Sinn gibt es nicht. Bewertet wird, ob ich regelmäßig in der Übung war und bei den Hausübungen genug Punkte gesammelt habe.
+EIMA ist das Handwerkszeug für alle anderen Mathe-LVAs: mathematische Texte genau lesen, Aussagen formalisieren, Definitionen auf Wohldefiniertheit prüfen, Gleichungen und Ungleichungen sauber umformen und Beweise lesbar aufschreiben. Eine Abschlussprüfung im klassischen Sinn gibt es nicht. Bewertet wird, ob ich regelmäßig in der Übung war und bei den Hausübungen genug Punkte gesammelt habe.
 
 ### Organisation (laut LVA-Information)
 
@@ -67,7 +68,7 @@ Primärquelle ist das **Skriptum der LVA** in TUWEL, ein Kapitel pro Thema. Die 
 | Skriptum der LVA (TUWEL), Aufzeichnung (LectureTube) | DE | Primärquelle, Notation, Woche für Woche |
 | Präsenzbeispiele der Übung (TUWEL, nach der Übung) | DE | genau die Aufgabentypen der LVA |
 | H. Schichl, R. Steinbauer: *Einführung in das mathematische Arbeiten*, 3. Aufl., Springer 2018, mit Webseite und Videos | DE | ausführliches Lehrbuch; über die TU-Bibliothek eventuell als E-Book |
-| H. Woracek: *Einführung in das mathematische Arbeiten*, TU-Skriptum (PDF) | DE | Logik, Mengen, Funktionen, Induktion in der Tiefe; zusammengefasst im [EIMA-Kompendium](/tuwien/eima-kompendium/) |
+| H. Woracek: *Einführung in das mathematische Arbeiten*, TU-Skriptum (PDF) | DE | Logik, Mengen, Funktionen, Induktion in der Tiefe; zusammengefasst im [EIMA-Skript-Kompendium](/tuwien/eima-kompendium/) |
 | M. Goldstern: *Die Sprache der Mathematik* | DE | Notation, Lesen und Schreiben von Mathematik |
 | A. Beutelspacher: *Das ist o.B.d.A. trivial!*, 9. Aufl. | DE | mathematische Sprache und Notation (Buch) |
 | D. Grieser: *Mathematisches Problemlösen und Beweisen*, 2. Aufl. | DE | Problemlösen und Beweisen (Buch) |
@@ -115,7 +116,7 @@ Stand: Mitte November 2026, Übung 3 ist vorbei. Die Termine stehen in TISS. Ich
 
 ## Teil B – Stoffzusammenfassung
 
-Jedes Kapitel hat Definitionen, eigene durchgerechnete Beispiele, Stolperfallen und „Wo ist der Fehler?“-Aufgaben. Mit **(B)** markierte Sätze sind kleine Standardbeweise, die ich ohne Vorlage können will. Beweise und Lösungen sind zum Aufklappen. Wo das [EIMA-Kompendium](/tuwien/eima-kompendium/) ein Thema ausführlich hat, halte ich mich kurz und verweise dorthin.
+Jedes Kapitel hat Definitionen, eigene durchgerechnete Beispiele, Stolperfallen und „Wo ist der Fehler?“-Aufgaben. Mit **(B)** markierte Sätze sind kleine Standardbeweise, die ich ohne Vorlage können will. Beweise und Lösungen sind zum Aufklappen. Wo das [EIMA-Skript-Kompendium](/tuwien/eima-kompendium/) ein Thema ausführlich hat, halte ich mich kurz und verweise dorthin.
 
 Der Stoff ist nicht mit Folien und Skriptum abgeglichen. Belegt ist nur Kapitel 3 (Prädikate, Quantoren, Formalisieren, Wohldefiniertheit) aus Übung 3. Die Themen 1–2 und 4–10 sind eine plausible Schätzung. Notation und Reihenfolge mit dem Skriptum abgleichen.
 {: .notice--warning}
@@ -370,7 +371,7 @@ $$
 \neg \forall x \in M\ A(x) \Leftrightarrow \exists x \in M\ \neg A(x), \qquad \neg \exists x \in M\ A(x) \Leftrightarrow \forall x \in M\ \neg A(x).
 $$
 
-**Reihenfolge.** Gleiche Quantoren darf man vertauschen, verschiedene nicht. Über $$\mathbb Z$$: $$\forall x\ \exists y\ x + y = 0$$ ist wahr ($$y = -x$$ hängt von $$x$$ ab). $$\exists y\ \forall x\ x + y = 0$$ ist falsch (ein einziges $$y$$ für alle $$x$$ gibt es nicht). Mehr dazu im [EIMA-Kompendium](/tuwien/eima-kompendium/).
+**Reihenfolge.** Gleiche Quantoren darf man vertauschen, verschiedene nicht. Über $$\mathbb Z$$: $$\forall x\ \exists y\ x + y = 0$$ ist wahr ($$y = -x$$ hängt von $$x$$ ab). $$\exists y\ \forall x\ x + y = 0$$ ist falsch (ein einziges $$y$$ für alle $$x$$ gibt es nicht). Mehr dazu im [EIMA-Skript-Kompendium](/tuwien/eima-kompendium/).
 
 #### Formalisieren: mit und ohne Hilfsprädikat
 
@@ -907,7 +908,7 @@ Gegenbeispiel $$a = 0$$, $$b = 1$$, $$c = 0$$, $$d = 5$$: $$0 < -4$$ ist falsch.
 
 ### 8 Direkte und indirekte Beweise
 
-Ein Beweis ist eine Kette von Schritten, die jeweils durch eine Definition, einen bekannten Satz oder eine logische Regel gerechtfertigt sind. Welche Technik passt, hängt von der Form der Behauptung ab. Die Übersichtstabelle steht im [EIMA-Kompendium](/tuwien/eima-kompendium/) (Werkzeugkasten).
+Ein Beweis ist eine Kette von Schritten, die jeweils durch eine Definition, einen bekannten Satz oder eine logische Regel gerechtfertigt sind. Welche Technik passt, hängt von der Form der Behauptung ab. Die Übersichtstabelle steht im [EIMA-Skript-Kompendium](/tuwien/eima-kompendium/) (Werkzeugkasten).
 
 #### Die Techniken an je einem Beispiel
 
@@ -1110,7 +1111,7 @@ Das ist die falsche Richtung. Zu zeigen ist $$A(n) \Rightarrow A(n+1)$$. Aus $$A
 <details class="beweis" markdown="1">
 <summary>3. „Alle Pferde haben dieselbe Farbe.“</summary>
 
-Der IS funktioniert nicht von $$n = 1$$ auf $$n = 2$$: Die beiden Gruppen mit je einem Pferd überlappen nicht. Ausführlich im [EIMA-Kompendium](/tuwien/eima-kompendium/), Selbsttest 5.
+Der IS funktioniert nicht von $$n = 1$$ auf $$n = 2$$: Die beiden Gruppen mit je einem Pferd überlappen nicht. Ausführlich im [EIMA-Skript-Kompendium](/tuwien/eima-kompendium/), Selbsttest 5.
 
 </details>
 
@@ -1279,7 +1280,7 @@ Quadrieren ist nur eine Folgerung. Probe: $$x = 2$$ passt ($$\sqrt 4 = 2$$), $$x
 - LVA-Information 104.631 (Organisation, Beurteilung, Literatur, FAQ), WS 2026/27
 - Präsenzaufgaben Übung 3 (Skriptum Kapitel 3), Stand 09.11.2026, nur als Themenquelle
 - H. Schichl, R. Steinbauer: *Einführung in das mathematische Arbeiten*, 3. Aufl., Springer 2018
-- H. Woracek: *Einführung in das mathematische Arbeiten*, Skriptum TU Wien; dazu das [EIMA-Kompendium](/tuwien/eima-kompendium/)
+- H. Woracek: *Einführung in das mathematische Arbeiten*, Skriptum TU Wien; dazu das [EIMA-Skript-Kompendium](/tuwien/eima-kompendium/)
 - M. Goldstern: *Die Sprache der Mathematik*
 - A. Beutelspacher: *Das ist o.B.d.A. trivial!*, 9. Aufl., Vieweg+Teubner 2009
 - G. Polya: *How to Solve It*, 2nd ed., Princeton University Press 1957

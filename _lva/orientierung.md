@@ -7,6 +7,7 @@ semester: 2026W
 ects: 1
 sws: 1.0
 status: laufend      # laufend | abgeschlossen
+steop: true
 tiss: "https://tiss.tuwien.ac.at/course/courseDetails.xhtml?courseNr=180766&semester=2026W"
 excerpt: "ORI im Wintersemester 2026: Inhalt, was ich gelernt habe, eigene Übungen."
 ---

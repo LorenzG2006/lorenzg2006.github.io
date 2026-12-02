@@ -7,6 +7,7 @@ semester: 2026W
 ects: 6
 sws: 4.0
 status: laufend      # laufend | abgeschlossen
+steop: true
 tiss: "https://tiss.tuwien.ac.at/course/courseDetails.xhtml?courseNr=192134&semester=2026W"
 excerpt: "GDS im Wintersemester 2026: Inhalt, was ich gelernt habe, eigene Übungen."
 ---

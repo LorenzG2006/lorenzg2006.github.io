@@ -7,6 +7,7 @@ semester: 2026W
 ects: 5.5
 sws: 4.0
 status: laufend
+steop: true
 tiss: "https://tiss.tuwien.ac.at/course/courseDetails.xhtml?courseNr=185A91&semester=2026W"
 excerpt: "EP1 ausführlich: Kompetenzstufen, Lernquellen, Lernplan bis Ende Jänner und der komplette Java-Grundstoff mit geprüften Codebeispielen und eigenen Übungsaufgaben."
 math: true
